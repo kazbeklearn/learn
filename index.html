@@ -1840,6 +1840,16 @@
 
     // Включаем LOCAL persistence — сессия живёт даже после закрытия браузера
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+    // Вход через аккаунт Казбэк (токен приходит в адресе после #)
+    (function () {
+    const m = location.hash.match(/kazbekToken=([^&]+)/);
+    if (!m) return;
+    const token = decodeURIComponent(m[1]);
+    history.replaceState(null, "", location.pathname + location.search);
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {})
+        .then(() => auth.signInWithCustomToken(token))
+        .catch(e => { console.error(e); showToast("Не удалось войти через Казбэк", true); });
+})();
 
     // Оффлайн кеш Firestore — ускоряет повторные запросы
     db.enablePersistence({ synchronizeTabs: true }).catch(()=>{});
