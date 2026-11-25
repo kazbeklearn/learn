@@ -1434,6 +1434,39 @@
         </div>
         <div id="profilePanel" class="tab-content hidden w-full">
             <div class="bg-white rounded-2xl p-5 relative overflow-hidden">
+                <!-- Почта аккаунта (подтверждается кодом из письма) -->
+                <div id="emailBlock" class="rounded-2xl p-4 mb-4" style="position:relative;z-index:1;background:#f0f6ff;">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="font-bold text-sm text-gray-800"><i class="fas fa-envelope mr-1 text-blue-600"></i> Почта аккаунта</div>
+                        <span id="emailBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Проверяем…</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-3">Нужна, чтобы подтвердить, что аккаунт ваш, когда вы привязываете его на сайте Казбэк.</p>
+ 
+                    <div id="emailView">
+                        <div id="emailCurrent" class="text-sm font-semibold text-gray-700 mb-2">—</div>
+                        <button id="emailChangeBtn" type="button" class="text-sm font-bold text-blue-700 bg-white rounded-xl px-4 py-2 hover:bg-blue-50 transition-all">Привязать почту</button>
+                    </div>
+ 
+                    <div id="emailInputStep" class="hidden space-y-2">
+                        <input id="emailInput" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"
+                            class="w-full border-2 border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:border-blue-400 bg-white">
+                        <div class="flex gap-2">
+                            <button id="emailSendBtn" type="button" class="flex-1 bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-all">Отправить код</button>
+                            <button id="emailCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-500 hover:bg-gray-50">Отмена</button>
+                        </div>
+                    </div>
+ 
+                    <div id="emailCodeStep" class="hidden space-y-2">
+                        <p id="emailCodeHint" class="text-xs text-gray-500"></p>
+                        <input id="emailCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"
+                            class="w-full text-center text-2xl font-black tracking-widest border-2 border-gray-200 rounded-xl p-3 focus:outline-none focus:border-blue-400 bg-white" style="letter-spacing:0.3em;">
+                        <button id="emailConfirmBtn" type="button" class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-all">Подтвердить</button>
+                        <div class="flex justify-between">
+                            <button id="emailResendBtn" type="button" class="text-xs font-bold text-blue-700">Отправить код ещё раз</button>
+                            <button id="emailBackBtn" type="button" class="text-xs font-bold text-gray-500">Другая почта</button>
+                        </div>
+                    </div>
+                </div>
                 <!-- Баннер: сверху, к аватарке и имени плавно растворяется в белый -->
                 <div id="profileBanner" class="hidden" style="position:absolute;top:0;left:0;right:0;height:150px;pointer-events:none;">
                     <img id="profileBannerImg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
@@ -5094,6 +5127,88 @@
         await initAvatar();
         applyEquippedItems();
     };
+    /* ===== ПОЧТА АККАУНТА: подтверждение кодом из письма ===== */
+    const KAZBEK_API = "https://kazbek-api.mstf1029mir.workers.dev";
+ 
+    async function kzApi(action, extra = {}) {
+        const token = await auth.currentUser.getIdToken();
+        const res = await fetch(KAZBEK_API, {
+            method: "POST",
+            headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+            body: JSON.stringify({ action, ...extra })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { const e = new Error(data.error || "failed"); e.code = data.error || "failed"; throw e; }
+        return data;
+    }
+ 
+    const EMAIL_ERR = {
+        invalid_email: "Проверьте адрес почты",
+        rate_limited: "Подождите минуту перед повторной отправкой",
+        quota: "Сегодня отправлено слишком много писем. Попробуйте завтра",
+        send_failed: "Не удалось отправить письмо. Попробуйте позже",
+        bad_code: "Неверный код. Проверьте письмо",
+        expired: "Код устарел. Запросите новый",
+        too_many_attempts: "Слишком много неверных попыток. Запросите новый код",
+        unauthorized: "Войдите в аккаунт заново и повторите"
+    };
+    const emailErr = e => EMAIL_ERR[e.code] || "Не удалось выполнить действие. Попробуйте ещё раз";
+    const $e = id => document.getElementById(id);
+    let emailTyped = "";
+ 
+    function emailShow(step) { // view | input | code
+        $e("emailView").classList.toggle("hidden", step !== "view");
+        $e("emailInputStep").classList.toggle("hidden", step !== "input");
+        $e("emailCodeStep").classList.toggle("hidden", step !== "code");
+    }
+    function emailRender(s) {
+        const ok = !!s.verified;
+        const badge = $e("emailBadge");
+        badge.textContent = ok ? "Подтверждена" : "Не привязана";
+        badge.className = "text-xs font-bold px-2 py-0.5 rounded-full " + (ok ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-600");
+        $e("emailCurrent").textContent = ok ? s.email : "Почта не привязана";
+        $e("emailChangeBtn").textContent = ok ? "Изменить почту" : "Привязать почту";
+        emailShow("view");
+    }
+    async function loadEmailStatus() {
+        $e("emailBadge").textContent = "Проверяем…";
+        try { emailRender(await kzApi("learn_email_status")); }
+        catch (e) { $e("emailBadge").textContent = "Нет связи"; $e("emailCurrent").textContent = "Не удалось проверить почту"; emailShow("view"); }
+    }
+    async function emailSendCode(btn) {
+        const old = btn.textContent; btn.disabled = true; btn.textContent = "Отправляем…";
+        try {
+            const r = await kzApi("learn_email_send", { email: emailTyped });
+            $e("emailCodeHint").textContent = "Код отправлен на " + r.email + ". Он действует 10 минут.";
+            $e("emailCodeInput").value = "";
+            emailShow("code");
+            showToast("Код отправлен на почту");
+        } catch (e) { showToast(emailErr(e), true); }
+        finally { btn.disabled = false; btn.textContent = old; }
+    }
+ 
+    $e("emailChangeBtn").addEventListener("click", () => { $e("emailInput").value = ""; emailShow("input"); $e("emailInput").focus(); });
+    $e("emailCancelBtn").addEventListener("click", () => emailShow("view"));
+    $e("emailBackBtn").addEventListener("click", () => emailShow("input"));
+    $e("emailSendBtn").addEventListener("click", () => {
+        const email = $e("emailInput").value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showToast("Проверьте адрес почты", true); return; }
+        emailTyped = email;
+        emailSendCode($e("emailSendBtn"));
+    });
+    $e("emailResendBtn").addEventListener("click", () => emailSendCode($e("emailResendBtn")));
+    $e("emailConfirmBtn").addEventListener("click", async () => {
+        const code = $e("emailCodeInput").value.trim();
+        if (!/^\d{6}$/.test(code)) { showToast("Введите 6 цифр из письма", true); return; }
+        const btn = $e("emailConfirmBtn"); btn.disabled = true;
+        try { emailRender(await kzApi("learn_email_confirm", { code })); showToast("Почта подтверждена"); }
+        catch (e) { showToast(emailErr(e), true); }
+        finally { btn.disabled = false; }
+    });
+    $e("emailCodeInput").addEventListener("keydown", e => { if (e.key === "Enter") $e("emailConfirmBtn").click(); });
+ 
+    // при входе в аккаунт проверяем статус почты; при выходе сбрасываем блок
+    auth.onAuthStateChanged(u => { if (u) loadEmailStatus(); else { emailRender({ verified: false }); $e("emailBadge").textContent = "Проверяем…"; } });
 </script>
 </body>
 </html>
