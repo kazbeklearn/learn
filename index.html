@@ -371,12 +371,14 @@
             /* Модалки — красивые центрированные */
             #mentorTaskModal,
             #sendNotifModal,
+            #settingsModal,
             #awardsModal {
                 align-items: center !important;
                 padding: 20px !important;
             }
             #mentorTaskModal > div,
             #sendNotifModal > div,
+            #settingsModal > div,
             #awardsModal > div {
                 border-radius: 24px !important;
                 max-height: 80vh !important;
@@ -1267,8 +1269,8 @@
         <div style="max-width:420px;margin:0 auto;">
             <!-- Email -->
             <div class="auth-input-wrap">
-                <i class="fas fa-envelope left-ic"></i>
-                <input type="email" id="loginEmail" class="auth-input" placeholder="Email" autocomplete="email">
+                <i class="fas fa-user left-ic"></i>
+                <input type="text" id="loginEmail" class="auth-input" placeholder="Логин" autocomplete="username" autocapitalize="none" spellcheck="false">
             </div>
             <!-- Пароль -->
             <div class="auth-input-wrap" style="margin-bottom:20px;">
@@ -1434,39 +1436,11 @@
         </div>
         <div id="profilePanel" class="tab-content hidden w-full">
             <div class="bg-white rounded-2xl p-5 relative overflow-hidden">
-                <!-- Почта аккаунта (подтверждается кодом из письма) -->
-                <div id="emailBlock" class="rounded-2xl p-4 mb-4" style="position:relative;z-index:1;background:#f0f6ff;">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <div class="font-bold text-sm text-gray-800"><i class="fas fa-envelope mr-1 text-blue-600"></i> Почта аккаунта</div>
-                        <span id="emailBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Проверяем…</span>
-                    </div>
-                    <p class="text-xs text-gray-500 mb-3">Нужна, чтобы подтвердить, что аккаунт ваш, когда вы привязываете его на сайте Казбэк.</p>
- 
-                    <div id="emailView">
-                        <div id="emailCurrent" class="text-sm font-semibold text-gray-700 mb-2">—</div>
-                        <button id="emailChangeBtn" type="button" class="text-sm font-bold text-blue-700 bg-white rounded-xl px-4 py-2 hover:bg-blue-50 transition-all">Привязать почту</button>
-                    </div>
- 
-                    <div id="emailInputStep" class="hidden space-y-2">
-                        <input id="emailInput" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"
-                            class="w-full border-2 border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:border-blue-400 bg-white">
-                        <div class="flex gap-2">
-                            <button id="emailSendBtn" type="button" class="flex-1 bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-all">Отправить код</button>
-                            <button id="emailCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-500 hover:bg-gray-50">Отмена</button>
-                        </div>
-                    </div>
- 
-                    <div id="emailCodeStep" class="hidden space-y-2">
-                        <p id="emailCodeHint" class="text-xs text-gray-500"></p>
-                        <input id="emailCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"
-                            class="w-full text-center text-2xl font-black tracking-widest border-2 border-gray-200 rounded-xl p-3 focus:outline-none focus:border-blue-400 bg-white" style="letter-spacing:0.3em;">
-                        <button id="emailConfirmBtn" type="button" class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-all">Подтвердить</button>
-                        <div class="flex justify-between">
-                            <button id="emailResendBtn" type="button" class="text-xs font-bold text-blue-700">Отправить код ещё раз</button>
-                            <button id="emailBackBtn" type="button" class="text-xs font-bold text-gray-500">Другая почта</button>
-                        </div>
-                    </div>
-                </div>
+                <!-- Шестерёнка: дополнительные настройки -->
+                <button id="openSettingsBtn" type="button" title="Дополнительные настройки" class="w-9 h-9 rounded-full bg-white/90 text-gray-600 shadow flex items-center justify-center hover:bg-white" style="position:absolute;top:10px;left:10px;z-index:4;">
+                    <i class="fas fa-cog"></i>
+                    <span id="settingsDot" class="hidden" style="position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;"></span>
+                </button>
                 <!-- Баннер: сверху, к аватарке и имени плавно растворяется в белый -->
                 <div id="profileBanner" class="hidden" style="position:absolute;top:0;left:0;right:0;height:150px;pointer-events:none;">
                     <img id="profileBannerImg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
@@ -1786,6 +1760,50 @@
 </div>
 
 <!-- МОДАЛКА: НАГРАДЫ -->
+<div id="settingsModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+    <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
+        <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
+            <h2 class="font-extrabold text-xl text-gray-900">⚙️ Дополнительные настройки</h2>
+            <button id="closeSettingsBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-5 pb-8 space-y-3">
+<div id="emailBlock" class="rounded-2xl p-4" style="background:#f0f6ff;">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="font-bold text-sm text-gray-800"><i class="fas fa-envelope mr-1 text-blue-600"></i> Почта</div>
+                        <span id="emailBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Проверяем…</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-3">Нужна, чтобы подтвердить, что аккаунт ваш, когда вы привязываете его на сайте Казбэк. Если почта уже привязана, её можно изменить.</p>
+ 
+                    <div id="emailView">
+                        <div id="emailCurrent" class="text-sm font-semibold text-gray-700 mb-2">—</div>
+                        <button id="emailChangeBtn" type="button" class="text-sm font-bold text-blue-700 bg-white rounded-xl px-4 py-2 hover:bg-blue-50 transition-all">Привязать почту</button>
+                    </div>
+ 
+                    <div id="emailInputStep" class="hidden space-y-2">
+                        <input id="emailInput" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"
+                            class="w-full border-2 border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:border-blue-400 bg-white">
+                        <div class="flex gap-2">
+                            <button id="emailSendBtn" type="button" class="flex-1 bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-all">Отправить код</button>
+                            <button id="emailCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-gray-500 hover:bg-gray-50">Отмена</button>
+                        </div>
+                    </div>
+ 
+                    <div id="emailCodeStep" class="hidden space-y-2">
+                        <p id="emailCodeHint" class="text-xs text-gray-500"></p>
+                        <p class="text-xs text-amber-700 bg-amber-50 rounded-lg p-2">Наши письма очень часто помещаются в папку "Спам", поэтому не забудьте проверить и ее в приложении вашего почтового ящика.</p>
+                        <input id="emailCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"
+                            class="w-full text-center text-2xl font-black tracking-widest border-2 border-gray-200 rounded-xl p-3 focus:outline-none focus:border-blue-400 bg-white" style="letter-spacing:0.3em;">
+                        <button id="emailConfirmBtn" type="button" class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-all">Подтвердить</button>
+                        <div class="flex justify-between">
+                            <button id="emailResendBtn" type="button" class="text-xs font-bold text-blue-700">Отправить код ещё раз</button>
+                            <button id="emailBackBtn" type="button" class="text-xs font-bold text-gray-500">Другая почта</button>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>
+
 <div id="awardsModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
@@ -1906,6 +1924,13 @@
         if (ls) { ls.style.opacity='0'; ls.style.transition='opacity 0.25s'; setTimeout(()=>ls.remove(),260); }
     }
 
+    /* ===== ЛОГИН ВМЕСТО EMAIL ===== */
+    // Firebase требует формат email, поэтому к логину дописывается служебный домен.
+    // Тот же домен укажите в переменной LEARN_LOGIN_DOMAIN в Cloudflare.
+    const LOGIN_DOMAIN = "kazbek.local";
+    const toAuthEmail = v => { v = String(v || "").trim(); return v.includes("@") ? v : v.toLowerCase() + "@" + LOGIN_DOMAIN; };
+    const fromAuthEmail = v => { v = String(v || ""); const suf = "@" + LOGIN_DOMAIN; return v.toLowerCase().endsWith(suf) ? v.slice(0, -suf.length) : v; };
+
     /* ===== ОБРАБОТЧИКИ ВХОДА ===== */
     function doLogin() {
         const email = (document.getElementById('loginEmail')?.value || '').trim();
@@ -1913,7 +1938,7 @@
         const btn   = document.getElementById('loginBtn');
         const err   = document.getElementById('loginError');
         if (!email || !pass) {
-            if (err) { err.textContent = 'Заполните Email и пароль'; err.classList.remove('hidden'); }
+            if (err) { err.textContent = 'Заполните логин и пароль'; err.classList.remove('hidden'); }
             ['loginEmail','loginPassword'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
@@ -1925,9 +1950,9 @@
         }
         if (btn) { btn.disabled = true; btn.textContent = 'Вход...'; }
         if (err) err.classList.add('hidden');
-        auth.signInWithEmailAndPassword(email, pass)
+        auth.signInWithEmailAndPassword(toAuthEmail(email), pass)
             .catch(() => {
-                if (err) { err.textContent = 'Неверный email или пароль'; err.classList.remove('hidden'); }
+                if (err) { err.textContent = 'Неверный логин или пароль'; err.classList.remove('hidden'); }
                 if (btn) { btn.disabled = false; btn.textContent = 'Войти'; }
                 const passEl = document.getElementById('loginPassword');
                 if (passEl) {
@@ -2178,7 +2203,7 @@
         const initial = userDisplayName.charAt(0).toUpperCase();
         document.getElementById("userDisplayName").innerText = userDisplayName;
         document.getElementById("profileName").innerText = userDisplayName;
-        document.getElementById("profileEmail").innerText = user.email;
+        document.getElementById("profileEmail").innerText = fromAuthEmail(user.email);
         document.getElementById("profileRole").innerText = userRole === "mentor" ? "Наставник" : "Простолюдин";
         document.getElementById("profileClass").innerText = userClass || "—";
         document.getElementById("greetingAvatar").innerHTML = initial;
@@ -2449,6 +2474,9 @@
 
     /* ===== СИСТЕМА УВЕДОМЛЕНИЙ ===== */
     let unreadNotifCount = 0;
+    // Состояние почты: известно ли и подтверждена ли (для системного уведомления и красной точки)
+    let emailState = { known: false, verified: false };
+    const emailPromptActive = () => emailState.known && !emailState.verified;
 
     function updateNotifBadge(count) {
         unreadNotifCount = count;
@@ -2495,21 +2523,31 @@
                 console.error("Notif load error:", e);
             }
 
-            const allNotifs = [SYSTEM_NOTIF, ...fbDocs].slice(0, 51);
+            // Просьба привязать почту — самое первое, пока почта не подтверждена
+            const EMAIL_NOTIF = {
+                id: '__email_prompt__',
+                type: 'alert',
+                title: 'Привяжите почту',
+                body: 'Почта нужна, чтобы подтвердить аккаунт при привязке к сайту Казбэк. Нажмите, чтобы открыть настройки и привязать её.',
+                senderName: 'Казбэк Learn',
+                isSystem: true,
+                isEmailPrompt: true
+            };
+            const allNotifs = [...(emailPromptActive() ? [EMAIL_NOTIF] : []), SYSTEM_NOTIF, ...fbDocs].slice(0, 52);
 
             let unread = 0;
             container.innerHTML = "";
 
             allNotifs.forEach((n, idx) => {
                 const isUnread = !sessionReadSet.has(n.id);
-                if (isUnread && !n.isSystem) unread++;
+                if ((isUnread && !n.isSystem) || n.isEmailPrompt) unread++;
 
                 const iconMap = { info: { icon: 'fa-info', cls: 'info' }, alert: { icon: 'fa-exclamation-triangle', cls: 'alert' }, success: { icon: 'fa-check', cls: 'success' } };
                 const iconData = iconMap[n.type] || iconMap.info;
                 const timeStr = n.createdAt?.toDate ? formatNotifTime(n.createdAt.toDate()) : (n.isSystem ? 'Системное' : 'Только что');
 
                 const card = document.createElement("div");
-                card.className = `notif-card ${isUnread && !n.isSystem ? 'unread' : ''}`;
+                card.className = `notif-card ${(isUnread && !n.isSystem) || n.isEmailPrompt ? 'unread' : ''}`;
                 card.style.animationDelay = `${idx * 0.04}s`;
                 card.dataset.id = n.id;
                 card.innerHTML = `
@@ -2519,7 +2557,7 @@
                         <div class="notif-body">${escapeHtml(n.body || "")}</div>
                         <div class="notif-time">${timeStr}${n.senderName ? ` · от ${escapeHtml(n.senderName)}` : ''}</div>
                     </div>
-                    ${isUnread && !n.isSystem ? '<div class="notif-unread-dot"></div>' : ''}
+                    ${(isUnread && !n.isSystem) || n.isEmailPrompt ? '<div class="notif-unread-dot"></div>' : ''}
                     ${!n.isSystem && userRole === 'mentor' && n.senderId === currentUserObj.uid ? `<button class="delete-notif-btn" data-id="${n.id}" style="background:none;border:none;color:#ef4444;font-size:1.1rem;cursor:pointer;padding:4px 6px;flex-shrink:0;border-radius:8px;">🗑</button>` : ''}`;
 
                 const delBtn = card.querySelector('.delete-notif-btn');
@@ -2537,6 +2575,7 @@
                     });
                 }
                 card.addEventListener("click", () => {
+                    if (n.isEmailPrompt) { openSettings(); return; } // не помечаем прочитанным — исчезнет после подтверждения
                     if (!sessionReadSet.has(n.id)) {
                         sessionReadSet.add(n.id);
                         if (!n.isSystem) persistReadSet();
@@ -2568,12 +2607,13 @@
         if (!currentUserObj) return;
         const cards = document.querySelectorAll(".notif-card.unread");
         cards.forEach(c => {
+            if (c.dataset.id === '__email_prompt__') return;
             sessionReadSet.add(c.dataset.id);
             c.classList.remove("unread");
             c.querySelector(".notif-unread-dot")?.remove();
         });
         persistReadSet();
-        updateNotifBadge(0);
+        updateNotifBadge(emailPromptActive() ? 1 : 0);
         showToast("Все уведомления прочитаны");
     });
 
@@ -2661,8 +2701,9 @@
             const snap = await db.collection("notifications").where("target", "in", targets).get();
             let unread = 0;
             snap.forEach(doc => { if (!sessionReadSet.has(doc.id)) unread++; });
+            if (emailPromptActive()) unread++;
             updateNotifBadge(unread);
-        } catch(e) {}
+        } catch(e) { if (emailPromptActive()) updateNotifBadge(1); }
     }
 
     /* ===== ВКЛАДКИ ЗАДАНИЙ ===== */
@@ -5161,6 +5202,16 @@
         $e("emailInputStep").classList.toggle("hidden", step !== "input");
         $e("emailCodeStep").classList.toggle("hidden", step !== "code");
     }
+    function openSettings() { $e("settingsModal").classList.remove("hidden"); }
+    function closeSettings() { $e("settingsModal").classList.add("hidden"); }
+    // применяет состояние почты: красная точка на шестерёнке, уведомление, значок
+    function emailApplyState(known, verified) {
+        emailState = { known, verified };
+        $e("settingsDot").classList.toggle("hidden", !emailPromptActive());
+        checkUnreadNotifs();
+        const list = $e("notificationsListContainer");
+        if (list && list.offsetParent !== null) loadNotifications();
+    }
     function emailRender(s) {
         const ok = !!s.verified;
         const badge = $e("emailBadge");
@@ -5169,11 +5220,12 @@
         $e("emailCurrent").textContent = ok ? s.email : "Почта не привязана";
         $e("emailChangeBtn").textContent = ok ? "Изменить почту" : "Привязать почту";
         emailShow("view");
+        emailApplyState(true, ok);
     }
     async function loadEmailStatus() {
         $e("emailBadge").textContent = "Проверяем…";
         try { emailRender(await kzApi("learn_email_status")); }
-        catch (e) { $e("emailBadge").textContent = "Нет связи"; $e("emailCurrent").textContent = "Не удалось проверить почту"; emailShow("view"); }
+        catch (e) { $e("emailBadge").textContent = "Нет связи"; $e("emailCurrent").textContent = "Не удалось проверить почту"; emailShow("view"); emailApplyState(false, false); }
     }
     async function emailSendCode(btn) {
         const old = btn.textContent; btn.disabled = true; btn.textContent = "Отправляем…";
@@ -5187,6 +5239,9 @@
         finally { btn.disabled = false; btn.textContent = old; }
     }
  
+    $e("openSettingsBtn").addEventListener("click", openSettings);
+    $e("closeSettingsBtn").addEventListener("click", closeSettings);
+    $e("settingsModal").addEventListener("click", e => { if (e.target === $e("settingsModal")) closeSettings(); });
     $e("emailChangeBtn").addEventListener("click", () => { $e("emailInput").value = ""; emailShow("input"); $e("emailInput").focus(); });
     $e("emailCancelBtn").addEventListener("click", () => emailShow("view"));
     $e("emailBackBtn").addEventListener("click", () => emailShow("input"));
@@ -5208,7 +5263,7 @@
     $e("emailCodeInput").addEventListener("keydown", e => { if (e.key === "Enter") $e("emailConfirmBtn").click(); });
  
     // при входе в аккаунт проверяем статус почты; при выходе сбрасываем блок
-    auth.onAuthStateChanged(u => { if (u) loadEmailStatus(); else { emailRender({ verified: false }); $e("emailBadge").textContent = "Проверяем…"; } });
+    auth.onAuthStateChanged(u => { if (u) loadEmailStatus(); else { emailRender({ verified: false }); emailApplyState(false, false); $e("emailBadge").textContent = "Проверяем…"; closeSettings(); } });
 </script>
 </body>
 </html>
