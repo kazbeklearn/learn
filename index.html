@@ -1927,9 +1927,24 @@
     /* ===== ЛОГИН ВМЕСТО EMAIL ===== */
     // Firebase требует формат email, поэтому к логину дописывается служебный домен.
     // Тот же домен укажите в переменной LEARN_LOGIN_DOMAIN в Cloudflare.
-    const LOGIN_DOMAIN = "kazbek.local";
-    const toAuthEmail = v => { v = String(v || "").trim(); return v.includes("@") ? v : v.toLowerCase() + "@" + LOGIN_DOMAIN; };
-    const fromAuthEmail = v => { v = String(v || ""); const suf = "@" + LOGIN_DOMAIN; return v.toLowerCase().endsWith(suf) ? v.slice(0, -suf.length) : v; };
+    const LOGIN_DOMAIN = "kzbk.com";
+    const B32 = "abcdefghijklmnopqrstuvwxyz234567";
+    function loginToLocal(v) {
+        v = String(v || "").trim().toLowerCase();
+        if (/^[a-z0-9]([a-z0-9._-]{0,38}[a-z0-9])?$/.test(v) && !v.includes("..") && !v.startsWith("x-")) return v;
+        let bits = "", out = "";
+        for (const b of new TextEncoder().encode(v)) bits += b.toString(2).padStart(8, "0");
+        for (let i = 0; i < bits.length; i += 5) out += B32[parseInt(bits.slice(i, i + 5).padEnd(5, "0"), 2)];
+        return "x-" + out;
+    }
+    function localToLogin(l) {
+        if (!l.startsWith("x-")) return l;
+        let bits = ""; for (const c of l.slice(2)) bits += B32.indexOf(c).toString(2).padStart(5, "0");
+        const bytes = []; for (let i = 0; i + 8 <= bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
+        try { return new TextDecoder().decode(new Uint8Array(bytes)); } catch (e) { return l; }
+    }
+    const toAuthEmail = v => { v = String(v || "").trim(); return v.includes("@") ? v : loginToLocal(v) + "@" + LOGIN_DOMAIN; };
+    const fromAuthEmail = v => { v = String(v || ""); const suf = "@" + LOGIN_DOMAIN; return v.toLowerCase().endsWith(suf) ? localToLogin(v.slice(0, -suf.length)) : v; };
 
     /* ===== ОБРАБОТЧИКИ ВХОДА ===== */
     function doLogin() {
@@ -5171,9 +5186,18 @@
     /* ===== ПОЧТА АККАУНТА: подтверждение кодом из письма ===== */
     const KAZBEK_API = "https://kazbek-api.mstf1029mir.workers.dev";
  
+    async function fetchRetry(url, opts, tries = 3, timeoutMs = 9000) {
+        let last;
+        for (let i = 0; i < tries; i++) {
+            try { return await fetch(url, { ...opts, signal: AbortSignal.timeout(timeoutMs) }); }
+            catch (e) { last = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); }
+        }
+        throw last;
+    }
+
     async function kzApi(action, extra = {}) {
         const token = await auth.currentUser.getIdToken();
-        const res = await fetch(KAZBEK_API, {
+        const res = await fetchRetry(KAZBEK_API, {
             method: "POST",
             headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
             body: JSON.stringify({ action, ...extra })
@@ -5185,7 +5209,7 @@
  
     const EMAIL_ERR = {
         invalid_email: "Проверьте адрес почты",
-        rate_limited: "Подождите минуту перед повторной отправкой",
+        rate_limited: "Код уже отправлен — проверьте почту (и папку «Спам») или подождите минуту и запросите снова",
         quota: "Сегодня отправлено слишком много писем. Попробуйте завтра",
         send_failed: "Не удалось отправить письмо. Попробуйте позже",
         bad_code: "Неверный код. Проверьте письмо",
