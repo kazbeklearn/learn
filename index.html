@@ -30,6 +30,15 @@
         @keyframes starBurst { 0%{transform:scale(0) rotate(-30deg);opacity:0} 60%{transform:scale(1.3) rotate(5deg);opacity:1} 100%{transform:scale(1) rotate(0deg);opacity:1} }
         @keyframes ripple { 0%{transform:scale(0);opacity:0.6} 100%{transform:scale(2.5);opacity:0} }
         
+
+        /* ===== Плавное открытие/закрытие окон (работает с любым переключением класса hidden) ===== */
+        .modal-anim { transition: opacity .28s ease, visibility 0s linear 0s; opacity: 1; visibility: visible; }
+        .modal-anim.hidden { display: flex !important; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .24s ease, visibility 0s linear .24s; }
+        .modal-anim > * { transition: transform .34s cubic-bezier(.2,.85,.25,1), opacity .28s ease; animation: none !important; }
+        .modal-anim.hidden > * { transform: translateY(28px) scale(.97); opacity: 0; transition: transform .24s ease-in, opacity .2s ease; }
+        #classScreen.modal-anim.hidden { transform: translateY(16px); }
+        #classScreen.modal-anim { transition: opacity .28s ease, transform .3s ease, visibility 0s linear 0s; }
+        @media (prefers-reduced-motion: reduce) { .modal-anim, .modal-anim > * { transition: none !important; } }
         .animate-fade-slide-up { animation: fadeSlideUp 0.3s ease-out forwards; }
         .animate-scale-in { animation: scaleIn 0.25s cubic-bezier(0.34,1.56,0.64,1) forwards; }
         .animate-slide-right { animation: slideInRight 0.35s ease-out forwards; }
@@ -1281,7 +1290,7 @@
             <button id="loginBtn" class="auth-btn" type="button">Войти</button>
         </div>
         <p style="text-align:center;margin-top:18px;font-size:0.82rem;color:#94a3b8;">
-            Вопросы: <a href="mailto:mustafinamir10378@gmail.com" style="color:#1862CF;font-weight:700;text-decoration:underline;text-underline-offset:2px;">mustafinamir10378@gmail.com</a>
+            Вопросы: <a href="mailto:kazbekcentre7@gmail.com" style="color:#1862CF;font-weight:700;text-decoration:underline;text-underline-offset:2px;">kazbekcentre7@gmail.com</a>
         </p>
         <div id="loginError" class="hidden" style="color:#ef4444;font-size:0.84rem;text-align:center;margin-top:10px;font-weight:600;"></div>
     </div>
@@ -1436,9 +1445,9 @@
         </div>
         <div id="profilePanel" class="tab-content hidden w-full">
             <div class="bg-white rounded-2xl p-5 relative overflow-hidden">
-                <!-- Шестерёнка: дополнительные настройки -->
-                <button id="openSettingsBtn" type="button" title="Дополнительные настройки" class="w-9 h-9 rounded-full bg-white/90 text-gray-600 shadow flex items-center justify-center hover:bg-white" style="position:absolute;top:10px;left:10px;z-index:4;">
-                    <i class="fas fa-cog"></i>
+                <!-- Карандаш: настройки -->
+                <button id="openSettingsBtn" type="button" title="Настройки" class="w-9 h-9 rounded-full bg-white/90 text-gray-600 shadow flex items-center justify-center hover:bg-white" style="position:absolute;top:10px;left:10px;z-index:4;">
+                    <i class="fas fa-pencil-alt"></i>
                     <span id="settingsDot" class="hidden" style="position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;"></span>
                 </button>
                 <!-- Баннер: сверху, к аватарке и имени плавно растворяется в белый -->
@@ -1446,21 +1455,11 @@
                     <img id="profileBannerImg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
                     <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,0.12) 35%,rgba(255,255,255,0.78) 74%,#fff 100%);"></div>
                 </div>
-                <div id="bannerControls" class="hidden flex" style="position:absolute;top:10px;right:10px;z-index:3;gap:6px;">
-                    <button id="changeBannerBtn" title="Сменить баннер" class="w-8 h-8 rounded-full bg-white/85 text-gray-700 shadow flex items-center justify-center hover:bg-white"><i class="fas fa-image text-xs"></i></button>
-                    <button id="removeBannerBtn" title="Убрать баннер" class="w-8 h-8 rounded-full bg-white/85 text-red-500 shadow flex items-center justify-center hover:bg-white"><i class="fas fa-trash text-xs"></i></button>
-                </div>
-                <div id="addBannerBar" class="flex justify-end mb-2" style="position:relative;z-index:2;">
-                    <button id="addBannerBtn" class="text-xs font-semibold text-gray-400 hover:text-blue-600 transition-colors"><i class="fas fa-image mr-1"></i>Добавить баннер</button>
-                </div>
                 <input type="file" id="bannerFileInput" accept="image/*" class="hidden">
                 <!-- Аватар + выйти в одну строку -->
                 <div id="profileHeaderRow" class="flex items-center gap-4 mb-4" style="position:relative;z-index:1;">
                     <div class="relative flex-shrink-0">
                         <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center text-2xl font-bold text-blue-700 overflow-hidden" id="profileAvatar"></div>
-                        <button id="changeAvatarBtn" class="absolute -bottom-1 -right-1 w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs shadow-md hover:bg-blue-700" title="Изменить фото">
-                            <i class="fas fa-camera" style="font-size:0.6rem;"></i>
-                        </button>
                         <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
                     </div>
                     <div class="flex-1 min-w-0">
@@ -1475,26 +1474,14 @@
                 </div>
 
                 <!-- Кнопки ученика -->
-                <div class="student-only hidden grid grid-cols-3 gap-2 mb-4" style="position:relative;z-index:1;">
+                <div class="student-only hidden grid grid-cols-2 gap-2 mb-4" style="position:relative;z-index:1;">
                     <button id="awardsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-amber-50 text-amber-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-amber-100" style="min-height:70px;">
                         <i class="fas fa-trophy text-xl"></i>
                         <span class="text-xs font-bold">Достижения</span>
                     </button>
-                    <button id="customizeBtn" class="flex flex-col items-center justify-center gap-1.5 bg-purple-50 text-purple-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-purple-100" style="min-height:70px;">
-                        <i class="fas fa-palette text-xl"></i>
-                        <span class="text-xs font-bold">Украшения</span>
-                    </button>
                     <button id="myClassBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
                         <i class="fas fa-users text-xl"></i>
                         <span class="text-xs font-bold">Мой класс</span>
-                    </button>
-                </div>
-
-                <!-- Кнопки учителя -->
-                <div class="mentor-only hidden mb-4" style="position:relative;z-index:1;">
-                    <button id="customizeBtnMentor" class="flex items-center justify-center gap-2 bg-purple-50 text-purple-700 py-2.5 px-4 rounded-2xl font-semibold transition-all hover:bg-purple-100 w-full">
-                        <i class="fas fa-palette"></i>
-                        <span class="text-sm font-bold">Украшения профиля</span>
                     </button>
                 </div>
 
@@ -1523,7 +1510,7 @@
 </div>
 
 <!-- МОДАЛКА: О ПЛАТФОРМЕ -->
-<div id="aboutModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+<div id="aboutModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center">
     <div class="bg-white rounded-2xl max-w-md w-full mx-4 overflow-hidden animate-scale-in">
         <div class="bg-white border-b px-5 py-4 flex justify-between items-center">
             <h2 class="font-bold text-xl">О «Казбэк Learn»</h2>
@@ -1536,7 +1523,7 @@
 </div>
 
 <!-- МОДАЛКА: ЗАДАНИЕ ДЛЯ УЧИТЕЛЯ (список учеников) -->
-<div id="mentorTaskModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+<div id="mentorTaskModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <!-- Шапка -->
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
@@ -1568,7 +1555,7 @@
 </div>
 
 <!-- МОДАЛКА: ОТПРАВИТЬ УВЕДОМЛЕНИЕ (только наставник) -->
-<div id="sendNotifModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+<div id="sendNotifModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up p-5 pb-8">
         <div class="flex items-center justify-between mb-4">
             <h2 class="font-extrabold text-lg text-gray-900">Новое уведомление</h2>
@@ -1622,7 +1609,7 @@
 </div>
 
 <!-- МОДАЛКА: УКРАШЕНИЯ ПРОФИЛЯ (бесплатно) -->
-<div id="customizeModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+<div id="customizeModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:88vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-2 flex-shrink-0">
             <h2 class="font-extrabold text-xl text-gray-900">🎨 Украшения профиля</h2>
@@ -1661,7 +1648,7 @@
 </div>
 
 <!-- МОДАЛКА: КОД ЗАДАНИЯ / QR -->
-<div id="inviteModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+<div id="inviteModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6">
         <div class="flex items-center justify-between mb-4">
             <h3 class="font-extrabold text-lg text-gray-900">📎 Код задания</h3>
@@ -1679,7 +1666,7 @@
 </div>
 
 <!-- МОДАЛКА: ВВОД КОДА ЗАДАНИЯ (для ученика) -->
-<div id="enterCodeModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+<div id="enterCodeModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6">
         <div class="flex items-center justify-between mb-4">
             <h3 class="font-extrabold text-lg text-gray-900">🔑 Войти по коду</h3>
@@ -1697,7 +1684,7 @@
 </div>
 
 <!-- ОКНО: МОЙ КЛАСС (на весь экран) -->
-<div id="classScreen" class="fixed inset-0 hidden flex flex-col" style="z-index:45;background:linear-gradient(180deg,#f3f6fc 0%,#eef2fa 100%);">
+<div id="classScreen" class="modal-anim fixed inset-0 hidden flex flex-col" style="z-index:45;background:linear-gradient(180deg,#f3f6fc 0%,#eef2fa 100%);">
     <div class="flex items-center gap-3 px-4 pt-4 pb-3 flex-shrink-0">
         <button id="closeClassScreenBtn" title="Назад" class="w-11 h-11 rounded-full bg-white shadow flex items-center justify-center text-gray-600 hover:bg-gray-50 flex-shrink-0"><i class="fas fa-arrow-left"></i></button>
         <div class="min-w-0">
@@ -1710,7 +1697,7 @@
 </div>
 
 <!-- МОДАЛКА: ПОДТВЕРЖДЕНИЕ ВЫХОДА -->
-<div id="logoutConfirmModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+<div id="logoutConfirmModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6 text-center">
         <div class="text-4xl mb-3">👋</div>
         <h3 class="font-extrabold text-lg text-gray-900 mb-2">Выйти из аккаунта?</h3>
@@ -1723,7 +1710,7 @@
 </div>
 
 <!-- МОДАЛКА: ПОДТВЕРЖДЕНИЕ НАЧАЛА ЗАДАНИЯ -->
-<div id="startTaskModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+<div id="startTaskModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up p-5 pb-8">
         <h3 class="font-extrabold text-lg text-gray-900 mb-1">Начать задание?</h3>
         <p class="text-sm text-gray-500 mb-4">Паузу взять нельзя. Убедитесь что готовы.</p>
@@ -1736,7 +1723,7 @@
 </div>
 
 <!-- МОДАЛКА: ИСТОРИЯ ПОПЫТОК -->
-<div id="attemptsHistoryModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+<div id="attemptsHistoryModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:80vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
             <h2 class="font-extrabold text-lg text-gray-900">🔁 История попыток</h2>
@@ -1747,7 +1734,7 @@
 </div>
 
 <!-- МОДАЛКА: ПУБЛИЧНЫЙ ПРОФИЛЬ -->
-<div id="publicProfileModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+<div id="publicProfileModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:82vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-4 pb-2 flex-shrink-0">
             <h2 class="font-extrabold text-lg text-gray-900">Профиль</h2>
@@ -1760,14 +1747,28 @@
 </div>
 
 <!-- МОДАЛКА: НАГРАДЫ -->
-<div id="settingsModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+<div id="settingsModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
-            <h2 class="font-extrabold text-xl text-gray-900">⚙️ Дополнительные настройки</h2>
+            <h2 class="font-extrabold text-xl text-gray-900">⚙️ Настройки</h2>
             <button id="closeSettingsBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
         </div>
         <div class="flex-1 overflow-y-auto px-5 pb-8 space-y-3">
-<div id="emailBlock" class="rounded-2xl p-4" style="background:#f0f6ff;">
+<div>
+                <div class="text-xs font-extrabold uppercase tracking-wide text-gray-400 mb-2 px-1">Внешний вид</div>
+                <div class="bg-gray-50 rounded-2xl p-3 space-y-2">
+                    <button id="changeAvatarBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 text-left"><i class="fas fa-camera text-blue-600 w-5 text-center"></i>Сменить аватарку</button>
+                    <div id="addBannerBar"><button id="addBannerBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 text-left"><i class="fas fa-image text-blue-600 w-5 text-center"></i>Добавить баннер</button></div>
+                    <div id="bannerControls" class="hidden space-y-2">
+                        <button id="changeBannerBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 text-left"><i class="fas fa-image text-blue-600 w-5 text-center"></i>Сменить баннер</button>
+                        <button id="removeBannerBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-red-500 text-left"><i class="fas fa-trash w-5 text-center"></i>Убрать баннер</button>
+                    </div>
+                    <button id="customizeBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 text-left"><i class="fas fa-palette text-purple-600 w-5 text-center"></i>Рамка, значок и титул</button>
+                </div>
+            </div>
+            <div>
+                <div class="text-xs font-extrabold uppercase tracking-wide text-gray-400 mb-2 px-1">Другое</div>
+                <div id="emailBlock" class="rounded-2xl p-4" style="background:#f0f6ff;">
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <div class="font-bold text-sm text-gray-800"><i class="fas fa-envelope mr-1 text-blue-600"></i> Почта</div>
                         <span id="emailBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Проверяем…</span>
@@ -1800,11 +1801,12 @@
                         </div>
                     </div>
                 </div>
+            </div>
         </div>
     </div>
 </div>
 
-<div id="awardsModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+<div id="awardsModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
             <h2 class="font-extrabold text-xl text-gray-900">🏅 Мои достижения</h2>
@@ -1817,7 +1819,7 @@
 </div>
 
 <!-- МОДАЛКА: СЕРТИФИКАТ ОЛИМПИАДЫ -->
-<div id="certModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+<div id="certModal" class="modal-anim fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-lg animate-scale-in overflow-hidden">
         <div class="flex items-center justify-between px-5 py-4 border-b">
             <h2 class="font-extrabold text-lg">🏆 Получить сертификат</h2>
@@ -5197,11 +5199,14 @@
 
     async function kzApi(action, extra = {}) {
         const token = await auth.currentUser.getIdToken();
-        const res = await fetchRetry(KAZBEK_API, {
-            method: "POST",
-            headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-            body: JSON.stringify({ action, ...extra })
-        });
+        let res;
+        try {
+            res = await fetchRetry(KAZBEK_API, {
+                method: "POST",
+                headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+                body: JSON.stringify({ action, ...extra })
+            });
+        } catch (err) { const e = new Error("network"); e.code = "network"; throw e; }
         const data = await res.json().catch(() => ({}));
         if (!res.ok) { const e = new Error(data.error || "failed"); e.code = data.error || "failed"; throw e; }
         return data;
@@ -5249,7 +5254,7 @@
     async function loadEmailStatus() {
         $e("emailBadge").textContent = "Проверяем…";
         try { emailRender(await kzApi("learn_email_status")); }
-        catch (e) { $e("emailBadge").textContent = "Нет связи"; $e("emailCurrent").textContent = "Не удалось проверить почту"; emailShow("view"); emailApplyState(false, false); }
+        catch (e) { console.error("email status:", e); const net = e.code === "network"; $e("emailBadge").textContent = net ? "Нет связи" : "Ошибка: " + (e.code || "?"); $e("emailCurrent").textContent = net ? "Не удалось связаться с сервером" : "Сервер ответил ошибкой"; emailShow("view"); emailApplyState(false, false); }
     }
     async function emailSendCode(btn) {
         const old = btn.textContent; btn.disabled = true; btn.textContent = "Отправляем…";
@@ -5264,6 +5269,8 @@
     }
  
     $e("openSettingsBtn").addEventListener("click", openSettings);
+    // «Рамка, значок и титул» открывает окно украшений поверх — настройки закрываем
+    $e("customizeBtn")?.addEventListener("click", closeSettings);
     $e("closeSettingsBtn").addEventListener("click", closeSettings);
     $e("settingsModal").addEventListener("click", e => { if (e.target === $e("settingsModal")) closeSettings(); });
     $e("emailChangeBtn").addEventListener("click", () => { $e("emailInput").value = ""; emailShow("input"); $e("emailInput").focus(); });
