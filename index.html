@@ -6,6 +6,8 @@
     <title>Казбэк Learn</title>
     <link rel="icon" type="image/png" href="img1/favicon.png">
     <link rel="shortcut icon" href="img1/favicon.png">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -1288,6 +1290,8 @@
             </div>
             <!-- Войти -->
             <button id="loginBtn" class="auth-btn" type="button">Войти</button>
+            <!-- Вход по QR: только на телефонах/планшетах с камерой -->
+            <button id="qrLoginBtn" type="button" style="display:none;width:100%;margin-top:10px;padding:14px;border-radius:16px;border:2px solid #1862CF;background:#fff;color:#1862CF;font-weight:800;font-size:1rem;cursor:pointer;"><i class="fas fa-qrcode" style="margin-right:8px;"></i>Войти по QR</button>
         </div>
         <p style="text-align:center;margin-top:18px;font-size:0.82rem;color:#94a3b8;">
             Вопросы: <a href="mailto:kazbekcentre7@gmail.com" style="color:#1862CF;font-weight:700;text-decoration:underline;text-underline-offset:2px;">kazbekcentre7@gmail.com</a>
@@ -1764,6 +1768,7 @@
             </div>
             <div>
                 <div class="text-xs font-extrabold uppercase tracking-wide text-gray-400 mb-2 px-1">Другое</div>
+                <button id="qrShowBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 text-left" style="margin-bottom:10px;"><i class="fas fa-qrcode text-blue-600 w-5 text-center"></i>QR-код для входа на другом устройстве</button>
                 <div id="emailBlock" class="rounded-2xl p-4" style="background:#f0f6ff;">
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <div class="font-bold text-sm text-gray-800"><i class="fas fa-envelope mr-1 text-blue-600"></i> Почта</div>
@@ -1801,6 +1806,26 @@
             <button id="logoutAllBtn" type="button" class="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 active:scale-[0.99] transition-all text-white font-bold rounded-2xl py-3.5"><i class="fas fa-sign-out-alt"></i>Выйти</button>
         </div>
     </div>
+</div>
+
+<div id="qrShowModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 text-center">
+        <h3 class="font-extrabold text-lg text-gray-900 mb-1">Вход на другом устройстве</h3>
+        <p class="text-xs text-gray-500 mb-4">На другом телефоне откройте Казбэк Learn, нажмите «Войти по QR» и наведите камеру на код.</p>
+        <div id="qrBox" class="mx-auto mb-3 flex items-center justify-center bg-white rounded-2xl border border-gray-100" style="width:244px;height:244px;"></div>
+        <div id="qrTimerText" class="text-sm font-bold text-gray-700 mb-2">&nbsp;</div>
+        <p class="text-xs text-red-500 mb-4">Никому не показывайте этот код — по нему можно войти в ваш аккаунт. Он одноразовый.</p>
+        <div class="flex gap-2">
+            <button id="qrRefreshBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all">Обновить</button>
+            <button id="qrShowCloseBtn" type="button" class="flex-1 py-2.5 rounded-2xl border-2 border-gray-200 text-gray-600 font-bold hover:bg-gray-50 transition-all">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<div id="qrScanModal" class="modal-anim fixed inset-0 hidden flex flex-col items-center justify-center p-4" style="z-index:9000;background:#000;">
+    <video id="qrVideo" playsinline muted style="width:100%;max-width:420px;aspect-ratio:3/4;object-fit:cover;border-radius:24px;background:#111;"></video>
+    <p id="qrScanStatus" style="color:#fff;font-size:0.9rem;margin-top:16px;text-align:center;padding:0 16px;">Наведите камеру на QR-код</p>
+    <button id="qrScanCloseBtn" type="button" style="margin-top:16px;padding:12px 32px;border-radius:16px;background:rgba(255,255,255,0.15);color:#fff;font-weight:700;border:none;cursor:pointer;">Отмена</button>
 </div>
 
 <div id="awardsModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
@@ -5291,8 +5316,114 @@
     });
     $e("emailCodeInput").addEventListener("keydown", e => { if (e.key === "Enter") $e("emailConfirmBtn").click(); });
  
+
+    /* ===== ВХОД ПО QR (только телефоны) ===== */
+    async function qrSignIn(token) {
+        showToast("Входим…");
+        try {
+            const res = await fetchRetry(KAZBEK_API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "learn_qr_redeem", token })
+            });
+            const d = await res.json().catch(() => ({}));
+            if (!res.ok || !d.customToken) { const e = new Error(d.error || "failed"); e.code = d.error || "failed"; throw e; }
+            await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+            await auth.signInWithCustomToken(d.customToken);
+        } catch (e) {
+            console.error("qr login:", e);
+            showToast(e.code === "qr_invalid" ? "QR-код устарел или уже использован. Создайте новый" : "Не удалось войти по QR. Попробуйте ещё раз", true);
+        }
+    }
+    // сканирование камерой телефона (обычным приложением «Камера») открывает ссылку с #qr=…
+    (function () {
+        const m = location.hash.match(/[#&]qr=([A-Za-z0-9_-]{43})/);
+        if (!m) return;
+        history.replaceState(null, "", location.pathname + location.search);
+        qrSignIn(m[1]);
+    })();
+
+    // — показать QR (на устройстве, где уже выполнен вход) —
+    let qrTick = null, qrExpireAt = 0;
+    function qrStop() { clearInterval(qrTick); qrTick = null; }
+    async function qrRefresh() {
+        qrStop();
+        const box = $e("qrBox"), label = $e("qrTimerText");
+        box.innerHTML = '<i class="fas fa-spinner fa-spin text-2xl text-gray-400"></i>';
+        label.textContent = "\u00a0";
+        try {
+            const r = await kzApi("learn_qr_create");
+            if (typeof QRCode === "undefined") throw new Error("qr lib");
+            box.innerHTML = "";
+            new QRCode(box, { text: location.origin + location.pathname + "#qr=" + r.token, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+            qrExpireAt = Date.now() + r.expiresIn * 1000;
+            const upd = () => {
+                const left = Math.max(0, Math.ceil((qrExpireAt - Date.now()) / 1000));
+                if (left === 0) { qrStop(); box.innerHTML = '<div class="text-sm text-gray-400 px-6">Код устарел. Нажмите «Обновить»</div>'; label.textContent = "Время вышло"; }
+                else label.textContent = "Действует ещё " + left + " с";
+            };
+            upd(); qrTick = setInterval(upd, 500);
+        } catch (e) {
+            console.error("qr create:", e);
+            box.innerHTML = '<div class="text-sm text-red-500 px-6">Не удалось создать код. Проверьте интернет и нажмите «Обновить»</div>';
+        }
+    }
+    function qrShowClose() { qrStop(); $e("qrShowModal").classList.add("hidden"); }
+    $e("qrShowBtn").addEventListener("click", () => { closeSettings(); $e("qrShowModal").classList.remove("hidden"); qrRefresh(); });
+    $e("qrRefreshBtn").addEventListener("click", qrRefresh);
+    $e("qrShowCloseBtn").addEventListener("click", qrShowClose);
+    $e("qrShowModal").addEventListener("click", e => { if (e.target === $e("qrShowModal")) qrShowClose(); });
+
+    // — сканировать (на экране входа, только на телефонах) —
+    let scanStream = null, scanTimer = 0;
+    const scanSetStatus = t => { $e("qrScanStatus").textContent = t; };
+    function qrScanClose() {
+        clearTimeout(scanTimer);
+        if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+        $e("qrVideo").srcObject = null;
+        $e("qrScanModal").classList.add("hidden");
+    }
+    async function qrScanOpen() {
+        $e("qrScanModal").classList.remove("hidden");
+        scanSetStatus("Запускаем камеру…");
+        try {
+            scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+        } catch (e) { scanSetStatus("Нет доступа к камере. Разрешите её в настройках браузера и попробуйте снова."); return; }
+        const video = $e("qrVideo");
+        video.srcObject = scanStream;
+        try { await video.play(); } catch (e) {}
+        scanSetStatus("Наведите камеру на QR-код");
+        const detector = ("BarcodeDetector" in window) ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
+        const cv = document.createElement("canvas"), ctx = cv.getContext("2d", { willReadFrequently: true });
+        const loop = async () => {
+            if (!scanStream) return;
+            let raw = null;
+            if (video.readyState >= 2 && video.videoWidth) {
+                try {
+                    if (detector) { const r = await detector.detect(video); raw = r[0] && r[0].rawValue; }
+                    else if (window.jsQR) {
+                        const w = 480, h = Math.round(480 * video.videoHeight / video.videoWidth);
+                        cv.width = w; cv.height = h; ctx.drawImage(video, 0, 0, w, h);
+                        const r = jsQR(ctx.getImageData(0, 0, w, h).data, w, h); raw = r && r.data;
+                    }
+                } catch (e) {}
+            }
+            if (raw) {
+                const m = String(raw).match(/[#&]qr=([A-Za-z0-9_-]{43})/);
+                if (m) { qrScanClose(); qrSignIn(m[1]); return; }
+                scanSetStatus("Это не QR-код Казбэк Learn");
+            }
+            scanTimer = setTimeout(loop, 150);
+        };
+        loop();
+    }
+    $e("qrScanCloseBtn").addEventListener("click", qrScanClose);
+    $e("qrLoginBtn").addEventListener("click", qrScanOpen);
+    // кнопка только на телефонах/планшетах (основной указатель — палец) с камерой
+    if (window.matchMedia("(pointer: coarse)").matches && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) $e("qrLoginBtn").style.display = "block";
+
     // при входе в аккаунт проверяем статус почты; при выходе сбрасываем блок
-    auth.onAuthStateChanged(u => { if (u) loadEmailStatus(); else { emailRender({ verified: false }); emailApplyState(false, false); $e("emailBadge").textContent = "Проверяем…"; closeSettings(); } });
+    auth.onAuthStateChanged(u => { if (u) loadEmailStatus(); else { emailRender({ verified: false }); emailApplyState(false, false); $e("emailBadge").textContent = "Проверяем…"; closeSettings(); qrShowClose(); } });
 </script>
 </body>
 </html>
