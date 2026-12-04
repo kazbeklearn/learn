@@ -1111,7 +1111,7 @@
 
     <!-- Экран загрузки — показывается пока Firebase проверяет сессию -->
     <div id="loadingScreen" style="position:fixed;inset:0;z-index:9999;background:#eaf3ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
-        <img src="img1/logo.png" style="height:80px;width:auto;object-fit:contain;" onerror="this.style.display='none'">
+        <img src="img1/logo.png" style="height:36px;width:auto;max-width:80vw;object-fit:contain;" onerror="this.style.display='none'">
         <div style="display:flex;gap:8px;">
             <div style="width:10px;height:10px;border-radius:50%;background:#1862CF;animation:loadDot 1.2s ease-in-out infinite;"></div>
             <div style="width:10px;height:10px;border-radius:50%;background:#1862CF;animation:loadDot 1.2s ease-in-out 0.2s infinite;"></div>
@@ -1237,7 +1237,7 @@
 
         <!-- Логотип -->
         <div class="auth-logo pt-10 pb-1 relative z-10">
-            <img src="img1/logo.png" alt="Казбэк Learn" style="height:80px;width:auto;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 4px 12px rgba(24,98,207,0.2));" onerror="this.style.display='none'">
+            <img src="img1/logo.png" alt="Казбэк Learn" style="height:36px;width:auto;max-width:86%;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 4px 12px rgba(24,98,207,0.2));" onerror="this.style.display='none'">
         </div>
 
         <!-- Заголовок -->
@@ -1304,7 +1304,7 @@
 <div id="mainApp" class="hidden min-h-screen flex flex-col">
     <div class="white-header py-2 px-4 sticky top-0 z-20 bg-white" id="mainHeader" style="display:grid;grid-template-columns:44px 1fr 44px;align-items:center;">
         <div></div>
-        <img id="mainLogo" src="img1/logo.png" alt="Логотип" class="logo-img h-14 w-auto object-contain" style="justify-self:center;" onerror="this.onerror=null; this.style.display='none'">
+        <img id="mainLogo" src="img1/logo.png" alt="Логотип" class="logo-img w-auto object-contain" style="justify-self:center;height:28px;max-width:100%;" onerror="this.onerror=null; this.style.display='none'">
         <div style="display:flex;justify-content:flex-end;">
             <!-- Колокольчик для учителя в шапке -->
             <button id="headerNotifBtn" class="mentor-only hidden relative w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all">
@@ -1450,7 +1450,7 @@
         <div id="profilePanel" class="tab-content hidden w-full">
             <div class="bg-white rounded-2xl p-5 relative overflow-hidden">
                 <!-- Карандаш: настройки -->
-                <button id="openSettingsBtn" type="button" title="Настройки" class="w-9 h-9 rounded-full bg-white/90 text-gray-600 shadow flex items-center justify-center hover:bg-white" style="position:absolute;top:10px;left:10px;z-index:4;">
+                <button id="openSettingsBtn" type="button" title="Настройки" class="w-9 h-9 rounded-full bg-white/90 text-gray-600 shadow flex items-center justify-center hover:bg-white" style="position:absolute;top:10px;right:10px;z-index:4;">
                     <i class="fas fa-pencil-alt"></i>
                     <span id="settingsDot" class="hidden" style="position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;"></span>
                 </button>
