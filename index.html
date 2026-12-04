@@ -3785,14 +3785,18 @@
         document.getElementById("sendNotifModal")?.classList.remove("hidden");
     });
     let certTaskTitle = '';
-    // Шаблон: 900×1272px (A4 portrait, судя по пропорциям картинки ~1:1.41)
-    // Поля (в % от размера шаблона, измерены по картинке):
-    //   Имя/Фамилия:   центр по X, Y ≈ 52.5% (над линией, подпись «имя и фамилия»)
-    //   Название урока: центр по X, Y ≈ 66%  (над «название урока»)
-    //   Название олимпиады: X ≈ 62%, Y ≈ 73.5% (строчка «За прохождение ___»)
-    //   Дата:           X ≈ 22%,  Y ≈ 82%
-
-    const CERT_TEMPLATE_SRC = "img1/1000031286.png";
+    // Шаблон img1/certificate.png — 1055×1491. Координаты полей измерены по пикселям шаблона:
+    //   Имя и фамилия:  линия y=746,  x от 101 до 962  (центр 531.5)
+    //   Название урока: линия y=1001, x от 119 до 930  (центр 524.5)
+    //   Дата:           линия y=1206, x от 219 до 366  (центр 292.5)
+    // Текст центрируется по линии, ставится чуть выше неё и сам уменьшается, чтобы не выйти за её края.
+    const CERT_TEMPLATE_SRC = "img1/certificate.png";
+    const CERT_FIELDS = {
+        name:   { x1: 101, x2: 962, y: 746,  gap: 15, size: 56, min: 28, weight: "bold" },
+        lesson: { x1: 119, x2: 930, y: 1001, gap: 14, size: 40, min: 22, weight: "bold" },
+        date:   { x1: 219, x2: 366, y: 1206, gap: 7,  size: 26, min: 16, weight: "bold" }
+    };
+    const CERT_COLOR = "#1a3a8f";
     let certTemplateImage = null;
 
     function loadCertTemplate() {
@@ -3803,6 +3807,23 @@
             img.onerror = () => resolve(null);
             img.src = CERT_TEMPLATE_SRC;
         });
+    }
+
+    // Рисует текст по центру линии; при нехватке места уменьшает шрифт, затем обрезает с «…»
+    function drawCertField(ctx, text, f, sx, sy) {
+        const maxW = (f.x2 - f.x1 - 16) * sx;
+        let size = f.size * sy;
+        const font = px => `${f.weight} ${px}px Arial, sans-serif`;
+        ctx.font = font(size);
+        while (ctx.measureText(text).width > maxW && size > f.min * sy) { size -= 1; ctx.font = font(size); }
+        if (ctx.measureText(text).width > maxW) {
+            while (text.length > 1 && ctx.measureText(text + "…").width > maxW) text = text.slice(0, -1);
+            text = text.trimEnd() + "…";
+        }
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = CERT_COLOR;
+        ctx.fillText(text, ((f.x1 + f.x2) / 2) * sx, (f.y - f.gap) * sy);
     }
 
     function openCertModal() {
@@ -3820,53 +3841,21 @@
     async function renderCertPreview(name) {
         const canvas = document.getElementById("certCanvas");
         const ctx = canvas.getContext("2d");
-
         const tmpl = await loadCertTemplate();
 
-        // Размеры canvas по шаблону
-        const W = tmpl ? tmpl.naturalWidth : 900;
-        const H = tmpl ? tmpl.naturalHeight : 1272;
+        const W = tmpl ? tmpl.naturalWidth : 1055;
+        const H = tmpl ? tmpl.naturalHeight : 1491;
         canvas.width = W;
         canvas.height = H;
+        if (tmpl) ctx.drawImage(tmpl, 0, 0, W, H);
+        else { ctx.fillStyle = "#e8f0fc"; ctx.fillRect(0, 0, W, H); }
 
-        // Рисуем фоновый шаблон
-        if (tmpl) {
-            ctx.drawImage(tmpl, 0, 0, W, H);
-        } else {
-            ctx.fillStyle = "#e8f0fc";
-            ctx.fillRect(0, 0, W, H);
-        }
-
-        // === КООРДИНАТЫ полей (точно по шаблону 1055×1491, выверены визуально) ===
+        // координаты заданы для шаблона 1055×1491 — масштабируем, если размер другой
+        const sx = W / 1055, sy = H / 1491;
         const today = new Date().toLocaleDateString("ru-RU", {day:"2-digit", month:"2-digit", year:"numeric"});
-
-        // --- ИМЯ И ФАМИЛИЯ — по центру, над подписью «(имя и фамилия)» ---
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#1a3a8f";
-        const nameFontSize = name.length > 28 ? Math.max(32, 52 - (name.length - 28) * 1.2) : 52;
-        ctx.font = `bold ${nameFontSize}px Arial, sans-serif`;
-        const nameMetrics = ctx.measureText(name || "Имя Фамилия");
-        const nameH = nameFontSize;
-        ctx.fillText(name || "Имя Фамилия", W * 0.5, 710 * (H / 1491) - nameH * 0.1);
-
-        // --- НАЗВАНИЕ УРОКА — по центру, над линией «(название урока)» ---
-        ctx.fillStyle = "#1a3a8f";
-        const titleFontSize = certTaskTitle.length > 35 ? Math.max(22, 36 - (certTaskTitle.length - 35)) : 36;
-        ctx.font = `bold ${titleFontSize}px Arial, sans-serif`;
-        ctx.fillText(certTaskTitle, W * 0.5, 905 * (H / 1491) - titleFontSize * 0.1);
-
-        // --- НАЗВАНИЕ ОЛИМПИАДЫ — после «За прохождение», на линии ---
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#1a3a8f";
-        const olFontSize = certTaskTitle.length > 32 ? Math.max(18, 28 - (certTaskTitle.length - 32) * 0.4) : 28;
-        ctx.font = `${olFontSize}px Arial, sans-serif`;
-        ctx.fillText(certTaskTitle, 380 * (W / 1055), 1053 * (H / 1491) - olFontSize * 0.1);
-
-        // --- ДАТА — после слова «Дата», на линии ---
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#1a3a8f";
-        ctx.font = `bold 26px Arial, sans-serif`;
-        ctx.fillText(today, 222 * (W / 1055), 1213 * (H / 1491));
+        drawCertField(ctx, (name || "").trim() || "Имя Фамилия", CERT_FIELDS.name, sx, sy);
+        drawCertField(ctx, (certTaskTitle || "").trim(), CERT_FIELDS.lesson, sx, sy);
+        drawCertField(ctx, today, CERT_FIELDS.date, sx, sy);
     }
 
     document.getElementById("certDownloadBtn")?.addEventListener("click", async () => {
