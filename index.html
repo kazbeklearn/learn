@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Казбэк Learn</title>
+    <meta name="theme-color" content="#e8edf5">
+    <script>try{if(localStorage.getItem("kz-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
     <link rel="icon" type="image/png" href="img1/favicon.png">
     <link rel="shortcut icon" href="img1/favicon.png">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -158,21 +160,46 @@
            в остальных браузерах остаётся обычное матовое стекло выше. */
         @media (max-width: 767px) {
             html.glass-refract .bottom-nav {
-                background: rgba(255,255,255,0.20) !important;
-                backdrop-filter: url(#navGlassFilter) blur(1.5px) saturate(190%) brightness(1.07) !important;
-                -webkit-backdrop-filter: url(#navGlassFilter) blur(1.5px) saturate(190%) brightness(1.07) !important;
+                background: rgba(255,255,255,0.10) !important;
+                backdrop-filter: url(#navGlassFilter) blur(1.5px) saturate(125%) !important;
+                -webkit-backdrop-filter: url(#navGlassFilter) blur(1.5px) saturate(125%) !important;
                 border: 1px solid rgba(255,255,255,0.35) !important;
                 box-shadow:
                     0 12px 34px rgba(15,23,42,0.18),
                     0 2px 8px rgba(15,23,42,0.08),
                     inset 1.5px 1.5px 1px rgba(255,255,255,0.95),
                     inset -1px -1px 1px rgba(255,255,255,0.6),
-                    inset 0 0 14px rgba(255,255,255,0.25) !important;
+                    inset 0 0 10px rgba(255,255,255,0.12) !important;
             }
             html.glass-refract #navIndicator {
-                background: rgba(255,255,255,0.38);
+                background: rgba(255,255,255,0.26);
                 box-shadow: inset 1px 1px 1px rgba(255,255,255,0.95), inset -1px -1px 1px rgba(255,255,255,0.5), 0 2px 10px rgba(24,98,207,0.18);
             }
+            /* без поддержки преломления — прозрачное стекло, а не матовое */
+            html:not(.glass-refract) .bottom-nav {
+                background: rgba(255,255,255,0.32) !important;
+                backdrop-filter: blur(6px) saturate(125%) !important;
+                -webkit-backdrop-filter: blur(6px) saturate(125%) !important;
+                border: 1px solid rgba(255,255,255,0.4) !important;
+                box-shadow: 0 12px 34px rgba(15,23,42,0.16), inset 1.5px 1.5px 1px rgba(255,255,255,0.9), inset -1px -1px 1px rgba(255,255,255,0.5) !important;
+            }
+        }
+
+        /* Переключатель «Задания / Олимпиады» — стеклянная плашка */
+        #taskSwitch { position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+        #taskSwitch .task-tab-btn { position: relative; z-index: 1; background: transparent; }
+        #taskThumb {
+            position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; z-index: 0; pointer-events: none;
+            border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(24,98,207,0.15);
+            scale: 1;
+            transition: transform .42s cubic-bezier(.22,1,.36,1), width .42s cubic-bezier(.22,1,.36,1), opacity .2s ease, scale .36s cubic-bezier(.34,1.56,.64,1);
+        }
+        #taskThumb.no-anim { transition: opacity .2s ease, scale .36s cubic-bezier(.34,1.56,.64,1); }
+        #taskThumb.dragging { transition: opacity .2s ease, scale .3s cubic-bezier(.34,1.56,.64,1); }
+        #taskSwitch { transition: scale .36s cubic-bezier(.34,1.56,.64,1); }
+        #taskSwitch.lens #taskThumb {
+            z-index: 2; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.55);
+            box-shadow: inset 1.5px 1.5px 1px rgba(255,255,255,0.95), inset -1px -1px 1px rgba(255,255,255,0.6), inset 0 0 10px rgba(255,255,255,0.25), 0 3px 10px rgba(24,98,207,0.18);
         }
 
         /* Liquid glass — хедер */
@@ -401,23 +428,6 @@
                 max-width: none !important;
             }
 
-            /* Модалки — красивые центрированные */
-            #mentorTaskModal,
-            #sendNotifModal,
-            #settingsModal,
-            #awardsModal {
-                align-items: center !important;
-                padding: 20px !important;
-            }
-            #mentorTaskModal > div,
-            #sendNotifModal > div,
-            #settingsModal > div,
-            #awardsModal > div {
-                border-radius: 24px !important;
-                max-height: 80vh !important;
-                margin: 0 !important;
-            }
-
             /* Таб-переключатель заданий — не на всю ширину */
             #tasksPanel > div:first-child {
                 max-width: 400px;
@@ -487,6 +497,19 @@
         .article-body { font-size:0.92rem; line-height:1.7; color:#374151; }
         .article-body h2 { font-size:1.15rem; font-weight:800; color:#0d2a5e; margin:12px 0 6px; }
         .article-body h3 { font-size:1rem; font-weight:700; color:#1e40af; margin:10px 0 4px; }
+        .pp-card { background:#fff; border-radius:28px; box-shadow:0 6px 24px rgba(24,98,207,.07); padding:18px; margin-top:14px; }
+        .imp-row { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+        .imp-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 14px; border-radius:999px; border:2px dashed #93c5fd; color:#1862CF; font-weight:800; font-size:.88rem; background:transparent; transition:background .2s; }
+        .imp-btn:active { background:#eff6ff; }
+        .imp-help { width:42px; height:42px; border-radius:50%; background:#eff6ff; color:#1862CF; font-size:1.1rem; flex-shrink:0; }
+        .imp-help-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:18px; padding:12px 14px; font-size:.8rem; color:#475569; margin-bottom:12px; line-height:1.5; }
+        .imp-help-box ul { margin:6px 0 8px 16px; list-style:disc; } .imp-help-box li { margin-bottom:3px; }
+        .imp-help-box code { background:#e2e8f0; border-radius:6px; padding:0 5px; font-size:.78rem; }
+        .imp-sample { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px; background:#1862CF; color:#fff; font-weight:700; font-size:.8rem; }
+        .mv-btn { width:30px; height:30px; border-radius:50%; background:#eef2ff; color:#1862CF; display:inline-flex; align-items:center; justify-content:center; font-size:.78rem; flex-shrink:0; }
+        .mv-btn:disabled { opacity:.3; } .mv-btn:active:not(:disabled) { transform:scale(.88); }
+        .kz-link { color:#1862CF; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
+        .notif-body, .info-block, .elem-question { overflow-wrap:anywhere; }
         .article-body img { max-width:100%; border-radius:12px; margin:8px 0; }
         .article-body p { margin-bottom:6px; }
         #articleBody:empty:before { content:attr(data-placeholder); color:#9ca3af; pointer-events:none; }
@@ -1117,6 +1140,136 @@
             padding: 3px 10px; border-radius: 100px;
             flex-shrink: 0;
         }
+    
+        /* ================= v2: новый дизайн ================= */
+        @keyframes cardIn { from { opacity:0; transform: translateY(18px) scale(.98); } to { opacity:1; transform:none; } }
+        @keyframes spin360 { to { transform: rotate(360deg); } }
+        @keyframes fadeUpSoft { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+
+        .tasks-head { display:flex; align-items:center; gap:10px; margin:12px 0; }
+        #taskSwitch { flex:1; gap:4px !important; padding:5px !important; margin:0 !important; border-radius:999px !important; background:rgba(255,255,255,.75) !important; border:1px solid rgba(255,255,255,.95); box-shadow:0 2px 14px rgba(24,98,207,.08); }
+        #taskSwitch .task-tab-btn { border-radius:999px !important; padding:12px 6px !important; font-size:.98rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; transition:color .3s ease; }
+        #taskSwitch .task-tab-btn.text-blue-700 { color:#fff !important; }
+        #taskThumb { border-radius:999px !important; background:linear-gradient(135deg,#1862CF,#2a74e6) !important; box-shadow:0 4px 14px rgba(24,98,207,.35) !important; border:none !important; }
+        #refreshTasksBtn { width:54px; height:54px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.95); color:#1862CF; font-size:1.2rem; box-shadow:0 2px 14px rgba(24,98,207,.08); transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
+        #refreshTasksBtn:active { transform: scale(.88); }
+        #refreshTasksBtn.spinning i { animation: spin360 .8s linear infinite; }
+
+        .tcard { background:#fff; border-radius:30px; padding:22px; box-shadow:0 6px 24px rgba(24,98,207,.07); animation: cardIn .55s cubic-bezier(.22,1,.36,1) both; transition: transform .25s ease, box-shadow .25s ease, background .4s ease; overflow:hidden; }
+        .tcard-cover { margin:-22px -22px 16px; width:calc(100% + 44px); max-width:none; height:170px; object-fit:cover; display:block; }
+        .tcard-title { font-weight:800; font-size:1.45rem; line-height:1.2; color:#0b1b3a; margin-bottom:14px; word-break:break-word; }
+        .tcard-sub { font-size:.95rem; color:#5b6b8a; line-height:1.5; margin:-6px 0 14px; }
+        .tchips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+        .tchip { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:8px 16px; font-weight:700; font-size:.92rem; }
+        .tres { display:flex; align-items:center; gap:14px; border-radius:26px; padding:16px 20px; margin-bottom:14px; }
+        .tres-ic { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.1rem; flex-shrink:0; }
+        .tres-l small { display:block; font-weight:700; font-size:.95rem; opacity:.9; }
+        .tres-l b { display:block; font-weight:800; font-size:1.3rem; line-height:1.15; }
+        .tres-pct { margin-left:auto; font-weight:800; font-size:2.1rem; letter-spacing:-.5px; }
+        .tbtn { display:block; width:100%; border-radius:22px; padding:16px; font-weight:800; font-size:1.12rem; text-align:center; border:none; cursor:pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+        .tbtn:active { transform: scale(.98); }
+        .tbtn.primary { background:linear-gradient(135deg,#1862CF,#2a74e6); color:#fff; box-shadow:0 6px 16px rgba(24,98,207,.3); }
+        .tbtn.soft { background:#eaf1ff; color:#1862CF; }
+        .tbtn[disabled] { cursor:not-allowed; }
+        .trow { display:flex; gap:8px; margin-top:10px; }
+        .tmini { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:18px; padding:12px; font-weight:700; font-size:.92rem; border:none; cursor:pointer; transition: transform .2s ease; }
+        .tmini:active { transform: scale(.96); }
+        /* срок истёк — карточка серая */
+        .tcard.expired { background:#e8ebf0; box-shadow:none; }
+        .tcard.expired .tcard-title { color:#6b7280; }
+        .tcard.expired .tchip { background:#d9dee6 !important; color:#6b7280 !important; }
+        .tcard.expired .tchip.danger { background:#fde2e2 !important; color:#dc2626 !important; }
+        .tcard.expired .tres { filter:grayscale(.55); opacity:.9; }
+        .tcard.expired .tbtn { background:#d3d9e2 !important; color:#6b7280 !important; box-shadow:none !important; }
+        .tcard.expired .tmini { background:#d9dee6 !important; color:#6b7280 !important; }
+
+        /* достижения */
+        .ach-sum { background:#fff; border-radius:30px; padding:24px; box-shadow:0 6px 24px rgba(24,98,207,.07); animation: cardIn .5s cubic-bezier(.22,1,.36,1) both; }
+        .ach-sum .big { font-weight:800; font-size:2.2rem; color:#0b1b3a; line-height:1.1; }
+        .ach-sum .sub { color:#5b6b8a; font-weight:700; margin:8px 0 16px; line-height:1.4; }
+        .ach-track { display:flex; gap:10px; align-items:center; }
+        .ach-fill { height:12px; border-radius:99px; background:#1862CF; transition:flex-grow .8s cubic-bezier(.22,1,.36,1); }
+        .ach-rest { height:12px; border-radius:99px; background:#dbe7fb; position:relative; flex:1; min-width:14px; }
+        .ach-rest::after { content:''; position:absolute; right:6px; top:50%; width:6px; height:6px; margin-top:-3px; border-radius:50%; background:#1862CF; }
+        .ach-item { display:flex; align-items:center; gap:16px; background:#fff; border-radius:28px; padding:16px 18px; box-shadow:0 4px 18px rgba(24,98,207,.05); animation: cardIn .5s cubic-bezier(.22,1,.36,1) both; }
+        .ach-ic { width:76px; height:76px; border-radius:22px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.9rem; background:linear-gradient(135deg,#1862CF,#2a74e6); }
+        .ach-item.locked .ach-ic { background:#cdd5e2; }
+        .ach-item.locked .ach-t { color:#7b8798; }
+        .ach-t { font-weight:800; font-size:1.2rem; color:#0b1b3a; line-height:1.2; }
+        .ach-d { font-weight:600; font-size:.95rem; color:#5b6b8a; margin-top:2px; line-height:1.3; }
+        .ach-st { margin-left:auto; flex-shrink:0; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; background:#16a34a; font-size:1rem; }
+        .ach-item.locked .ach-st { background:#e2e8f0; color:#94a3b8; }
+    
+        /* ===== v2: окно задания ===== */
+        #taskFullscreen { background: linear-gradient(180deg,#dbeafe 0%,#eaf2ff 30%,#f7faff 100%) !important; }
+        .task-fs-header { background: transparent !important; border-bottom: none !important; box-shadow: none !important; padding: max(14px, env(safe-area-inset-top)) 16px 10px !important; gap: 14px !important; }
+        .task-fs-title { text-align: left !important; font-family: inherit !important; font-size: 1.35rem !important; font-weight: 800 !important; color: #0b1b3a !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .progress-bar-container { background: transparent !important; padding: 4px 16px 10px !important; }
+        .progress-track, .progress-labels { display: none !important; }
+        .seg-bar { display: flex; gap: 10px; }
+        .seg { flex: 1; height: 14px; border-radius: 99px; background: #d6e4fb; position: relative; overflow: hidden; }
+        .seg::before { content: ''; position: absolute; inset: 0; border-radius: 99px; background: #1862CF; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+        .seg.on::before { transform: scaleX(1); }
+        .seg.end:not(.on)::after { content: ''; position: absolute; right: 7px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #1862CF; }
+        .pages-dots { background: transparent !important; border-bottom: none !important; justify-content: center; padding: 6px 16px 10px !important; gap: 10px !important; }
+        .page-dot { width: 42px !important; height: 42px !important; font-size: 1.05rem !important; font-weight: 800 !important; background: #fff !important; color: #64748b !important; border: none !important; box-shadow: 0 2px 8px rgba(24,98,207,.08); transition: transform .35s cubic-bezier(.34,1.56,.64,1), background .25s, color .25s !important; }
+        .page-dot.active { background: #1862CF !important; color: #fff !important; transform: scale(1.18) !important; }
+        .page-dot.completed { color: #16a34a !important; }
+        .task-fs-content { padding: 8px 16px 24px !important; gap: 14px !important; }
+        .task-fs-footer { margin: 0 14px max(14px, env(safe-area-inset-bottom)); padding: 10px !important; background: #fff !important; border-top: none !important; border-radius: 34px; box-shadow: 0 8px 30px rgba(15,23,42,.10); gap: 10px !important; }
+        .page-counter-label { display: none !important; }
+        .btn-prev, .btn-next, .btn-finish { flex: 1; justify-content: center; height: 58px; border-radius: 24px !important; font-size: 1.12rem !important; font-weight: 800 !important; padding: 0 !important; }
+        .btn-prev i, .btn-next i, .btn-finish i { display: none; }
+        .btn-prev { background: #eaf1ff !important; color: #1862CF !important; }
+        .btn-prev:disabled { background: #e5e7eb !important; color: #9ca3af !important; opacity: 1 !important; }
+        .btn-next, .btn-finish { transition: transform .2s ease; }
+        .btn-next:active, .btn-prev:active, .btn-finish:active { transform: scale(.97); }
+
+        .elem-card { border-radius: 30px !important; padding: 22px !important; border: none !important; box-shadow: 0 6px 24px rgba(24,98,207,.07) !important; background: #fff !important; }
+        .elem-card.correct-card, .elem-card.wrong-card { background: #fff !important; }
+        .elem-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+        .elem-label { color: #1862CF; font-weight: 800; font-size: 1.05rem; }
+        .elem-score { border-radius: 999px; padding: 7px 16px; font-weight: 800; font-size: 1rem; background: #eef2fb; color: #64748b; }
+        .elem-score.ok { background: #e8f9ee; color: #16a34a; } .elem-score.part { background: #fff6e0; color: #d97706; } .elem-score.bad { background: #fdeaea; color: #dc2626; }
+        .elem-question { font-size: 1.3rem !important; font-weight: 800 !important; color: #0b1b3a !important; line-height: 1.35 !important; margin-bottom: 16px !important; }
+        .choice-option { border-radius: 28px !important; border: 2.5px solid #dde4f0 !important; background: #fff !important; padding: 16px 20px !important; gap: 16px !important; margin-bottom: 12px !important; transition: border-color .25s, background .25s, transform .2s !important; }
+        .choice-option:hover { transform: none !important; border-color: #b9c8e4 !important; }
+        .choice-option:active { transform: scale(.985) !important; }
+        .choice-option::after { display: none !important; }
+        .choice-option.selected { border-color: #1862CF !important; background: #f1f6ff !important; }
+        .choice-option.correct-opt, .choice-option.show-correct { border-color: #16a34a !important; background: #effcf3 !important; animation: none !important; }
+        .choice-option.wrong-opt { border-color: #dc2626 !important; background: #fef2f2 !important; }
+        .choice-option-radio { width: 38px !important; height: 38px !important; border: 2.5px solid #cdd6e6 !important; transition: background .25s, border-color .25s, transform .3s cubic-bezier(.34,1.56,.64,1) !important; }
+        .choice-option-radio-dot { display: none !important; }
+        .choice-option-radio::after { font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; font-size: .95rem; color: #fff; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+        .choice-option.selected .choice-option-radio, .choice-option.correct-opt .choice-option-radio, .choice-option.wrong-opt .choice-option-radio { transform: scale(1.04); }
+        .choice-option.selected .choice-option-radio::after, .choice-option.correct-opt .choice-option-radio::after, .choice-option.wrong-opt .choice-option-radio::after { content: "\f00c"; opacity: 1; transform: none; }
+        .choice-option.wrong-opt .choice-option-radio::after { content: "\f00d"; }
+        .choice-option.correct-opt .choice-option-radio { border-color: #16a34a !important; background: #16a34a !important; }
+        .choice-option.show-correct .choice-option-radio { border-color: #16a34a !important; }
+        .choice-option-text { font-size: 1.15rem !important; font-weight: 800 !important; color: #0b1b3a !important; }
+        .textarea-ans { border-radius: 26px !important; border: 2.5px solid #dde4f0 !important; background: #fff !important; padding: 18px 20px !important; font-size: 1.15rem !important; font-weight: 700 !important; color: #0b1b3a !important; min-height: 130px !important; transition: border-color .25s, box-shadow .25s !important; }
+        .textarea-ans:focus { border-color: #1862CF !important; box-shadow: 0 0 0 4px rgba(24,98,207,.1); }
+        .answer-feedback { border-radius: 20px !important; padding: 12px 16px !important; }
+        .info-block { border-radius: 22px !important; }
+    
+        /* ===== v2: полноэкранные окна и стеклянная кнопка «назад» ===== */
+        .glass-back { width:46px; height:46px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#0b1b3a; font-size:1.15rem; border:1px solid rgba(255,255,255,.75); background:rgba(255,255,255,.55); -webkit-backdrop-filter:blur(10px) saturate(180%); backdrop-filter:blur(10px) saturate(180%); box-shadow:0 4px 14px rgba(15,23,42,.10), inset 1.5px 1.5px 1px rgba(255,255,255,.95), inset -1px -1px 1px rgba(255,255,255,.5); cursor:pointer; scale:1; transition: scale .35s cubic-bezier(.34,1.56,.64,1); }
+        .glass-back:active { scale:1.14; }
+        .fs-win { transition: opacity .3s ease, visibility 0s linear 0s; }
+        .modal-anim.fs-win > * { transform:none !important; }
+        .modal-anim.fs-win { transform: translateY(0); transition: opacity .3s ease, transform .38s cubic-bezier(.22,1,.36,1), visibility 0s linear 0s; }
+        .modal-anim.fs-win.hidden { transform: translateY(26px) scale(.985); transition: opacity .24s ease, transform .26s ease-in, visibility 0s linear .26s; }
+        .modal-anim.fs-win.hidden > * { opacity:1 !important; }
+
+        .fs-modal { background: linear-gradient(180deg,#dbeafe 0%,#eaf2ff 30%,#f7faff 100%) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; align-items:stretch !important; justify-content:stretch !important; padding:0 !important; z-index:55; }
+        .fs-modal > .fs-panel { width:100% !important; max-width:none !important; height:100% !important; max-height:none !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; display:flex !important; flex-direction:column; overflow-y:auto !important; padding:0 16px max(24px, env(safe-area-inset-bottom)) !important; margin:0 !important; border:none !important; }
+        .fs-modal > .fs-panel > * { width:100%; max-width:640px; margin-left:auto !important; margin-right:auto !important; }
+        .fs-head { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:max(14px, env(safe-area-inset-top)) 0 12px !important; flex-shrink:0; }
+        .fs-modal > .fs-panel > .fs-head { max-width:none; width:calc(100% + 32px); margin:0 -16px 6px !important; padding:max(12px, env(safe-area-inset-top)) max(16px, calc((100vw - 640px) / 2)) 12px !important; background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%); box-shadow:0 1px 0 rgba(255,255,255,.7), 0 2px 12px rgba(0,0,0,.05); border-bottom:1px solid rgba(255,255,255,.55); }
+        .fs-title { font-weight:800; font-size:1.5rem; color:#0b1b3a; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .fs-panel > .fs-body, .fs-modal .fs-panel [class*="overflow-y-auto"] { max-height:none !important; }
+        .fs-panel .fs-card { background:#fff; border-radius:28px; padding:20px; box-shadow:0 6px 24px rgba(24,98,207,.07); }
     </style>
 </head>
 <body class="bg-gray-50 font-sans md:pb-0 pb-20">
@@ -1212,7 +1365,171 @@
             padding:52px 44px; box-shadow:-8px 0 40px rgba(24,98,207,0.1);
         }
     }
-</style>
+
+        /* ===================== ТЁМНАЯ ТЕМА ===================== */
+        .theme-seg { display:flex; gap:4px; background:#eef2fb; border-radius:999px; padding:4px; }
+        .theme-seg button { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:11px 10px; font-weight:700; font-size:.9rem; color:#64748b; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+        .theme-seg button.on { background:#fff; color:#1862CF; box-shadow:0 2px 10px rgba(24,98,207,.14); }
+        html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .3s ease, color .3s ease, border-color .3s ease !important; }
+
+        html.dark { color-scheme: dark; }
+        html.dark body, html.dark body.bg-gray-50 { background-color:#0d1320 !important; color:#e6ecf8; }
+        html.dark .pages-dots, html.dark #feedbackModal .modal-header { background:#172033 !important; border-color:#26324d !important; }
+        /* Tailwind-цвета */
+        html.dark .bg-white { background-color:#172033 !important; }
+        html.dark .bg-white\/90 { background-color:rgba(23,32,51,.9) !important; }
+        html.dark .bg-gray-50 { background-color:#1b2538 !important; }
+        html.dark .bg-gray-100 { background-color:#222e46 !important; }
+        html.dark .bg-gray-200 { background-color:#2b3855 !important; }
+        html.dark .bg-blue-50 { background-color:rgba(79,140,240,.15) !important; }
+        html.dark .bg-blue-100 { background-color:rgba(79,140,240,.24) !important; }
+        html.dark .bg-amber-50 { background-color:rgba(245,158,11,.14) !important; }
+        html.dark .bg-purple-50 { background-color:rgba(139,92,246,.16) !important; }
+        html.dark .bg-red-50 { background-color:rgba(239,68,68,.14) !important; }
+        html.dark .hover\:bg-gray-50:hover, html.dark .hover\:bg-gray-100:hover, html.dark .hover\:bg-white:hover { background-color:#26324d !important; }
+        html.dark .hover\:bg-gray-200:hover { background-color:#303f60 !important; }
+        html.dark .hover\:bg-blue-50:hover, html.dark .hover\:bg-blue-100:hover { background-color:rgba(79,140,240,.26) !important; }
+        html.dark .hover\:bg-red-50:hover, html.dark .hover\:bg-red-100:hover { background-color:rgba(239,68,68,.22) !important; }
+        html.dark .text-gray-900, html.dark .text-gray-800 { color:#eef2fb !important; }
+        html.dark .text-gray-700 { color:#d3dcee !important; }
+        html.dark .text-gray-600 { color:#b4c1db !important; }
+        html.dark .text-gray-500 { color:#9fb0cc !important; }
+        html.dark .text-gray-400 { color:#7f8fb0 !important; }
+        html.dark .text-gray-300 { color:#5f6f91 !important; }
+        html.dark .text-blue-700, html.dark .text-blue-600, html.dark .text-blue-500, html.dark .text-blue-400, html.dark .hover\:text-blue-600:hover { color:#7db1ff !important; }
+        html.dark .text-amber-700, html.dark .text-amber-800 { color:#fbbf24 !important; }
+        html.dark .text-purple-600, html.dark .text-purple-700, html.dark .text-indigo-600 { color:#c4a8ff !important; }
+        html.dark .text-orange-600 { color:#fb923c !important; }
+        html.dark .border-gray-100 { border-color:#242f4a !important; }
+        html.dark .border-gray-200 { border-color:#2d3a5a !important; }
+        html.dark .border-blue-200, html.dark .border-blue-300 { border-color:rgba(79,140,240,.45) !important; }
+        html.dark .border-amber-200 { border-color:rgba(245,158,11,.4) !important; }
+        html.dark .border-purple-200 { border-color:rgba(139,92,246,.4) !important; }
+        html.dark input:not([type=checkbox]):not([type=radio]):not([type=file]), html.dark textarea, html.dark select { background-color:#101827; color:#e6ecf8; border-color:#2d3a5a; }
+        html.dark input::placeholder, html.dark textarea::placeholder { color:#6f7f9f; }
+        html.dark hr { border-color:#26324d; }
+        /* лого и шапка */
+        html.dark img[src$="logo.png"] { filter:brightness(0) invert(.94) !important; }
+        html.dark .white-header { background:rgba(15,22,36,.82) !important; box-shadow:0 1px 0 rgba(255,255,255,.04), 0 2px 12px rgba(0,0,0,.25) !important; border-bottom:1px solid rgba(255,255,255,.06) !important; }
+        html.dark .bottom-nav { background:rgba(15,22,36,.9) !important; border-left-color:rgba(255,255,255,.07) !important; }
+        @media (max-width: 767px) {
+            html.dark.glass-refract .bottom-nav { background:rgba(18,26,42,.22) !important; border:1px solid rgba(255,255,255,.16) !important; box-shadow:0 12px 34px rgba(0,0,0,.45), inset 1.5px 1.5px 1px rgba(255,255,255,.22), inset -1px -1px 1px rgba(255,255,255,.08) !important; }
+            html.dark:not(.glass-refract) .bottom-nav { background:rgba(18,26,42,.55) !important; border:1px solid rgba(255,255,255,.14) !important; box-shadow:0 12px 34px rgba(0,0,0,.4) !important; }
+            html.dark.glass-refract #navIndicator { background:rgba(255,255,255,.12); box-shadow:inset 1px 1px 1px rgba(255,255,255,.3), inset -1px -1px 1px rgba(255,255,255,.1), 0 2px 10px rgba(0,0,0,.3); }
+        }
+        html.dark .nav-item.active, html.dark .nav-item.nav-preview { color:#7db1ff; }
+        html.dark #navIndicator { background:rgba(125,177,255,.18); }
+        html.dark .bottom-nav .nav-item { color:#aebbd6; }
+        html.dark .bottom-nav .nav-item.active { color:#7db1ff; }
+        /* вход */
+        html.dark #authScreen { background:#0d1320 !important; }
+        html.dark #authScreen > div { background:rgba(23,32,51,.92) !important; border-color:rgba(255,255,255,.08) !important; box-shadow:0 24px 64px rgba(0,0,0,.45) !important; }
+        html.dark #authScreen > div:first-child { background:linear-gradient(180deg,#101a2e 0%,#162a50 55%,#1862CF 100%) !important; }
+        /* карточки главной */
+        html.dark #taskSwitch { background:rgba(23,32,51,.9) !important; border-color:rgba(255,255,255,.07); box-shadow:0 2px 14px rgba(0,0,0,.25); }
+        html.dark #refreshTasksBtn { background:#172033; border-color:rgba(255,255,255,.07); color:#7db1ff; box-shadow:0 2px 14px rgba(0,0,0,.25); }
+        html.dark .tcard, html.dark .ach-sum, html.dark .ach-item, html.dark .pp-card, html.dark .fs-panel .fs-card { background:#172033; box-shadow:0 6px 24px rgba(0,0,0,.28); }
+        html.dark .tcard-title, html.dark .ach-t, html.dark .ach-sum .big { color:#eef2fb; }
+        html.dark .tcard-sub, html.dark .ach-d, html.dark .ach-sum .sub { color:#9fb0cc; }
+        html.dark .tbtn.soft { background:rgba(79,140,240,.18); color:#8db9ff; }
+        html.dark .tcard .tchip, html.dark .tcard .tres, html.dark .tcard .tmini { filter:brightness(.9) saturate(.92); }
+        html.dark .tcard.expired { background:#141b2b; }
+        html.dark .tcard.expired .tcard-title { color:#7f8fb0; }
+        html.dark .tcard.expired .tchip { background:#222c42 !important; color:#7f8fb0 !important; filter:none; }
+        html.dark .tcard.expired .tchip.danger { background:rgba(239,68,68,.16) !important; color:#f87171 !important; }
+        html.dark .tcard.expired .tbtn, html.dark .tcard.expired .tmini { background:#222c42 !important; color:#7f8fb0 !important; }
+        html.dark .ach-rest { background:#26334f; }
+        html.dark .ach-item.locked .ach-ic { background:#2d3955; }
+        html.dark .ach-item.locked .ach-t { color:#8394b6; }
+        html.dark .ach-item.locked .ach-st { background:#26334f; color:#7f8fb0; }
+        html.dark .notif-card, html.dark .article-card, html.dark .task-element-card { background:#172033; border-color:#26324d; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+        html.dark .notif-card.unread { background:#1a2a48; border-color:#4f8cf0; }
+        html.dark .notif-title, html.dark .notif-card.unread .notif-title { color:#e6ecf8; }
+        html.dark .notif-body { color:#a7b6d3; } html.dark .notif-time { color:#7f8fb0; }
+        html.dark .notif-icon.info { background:rgba(79,140,240,.22); color:#8db9ff; }
+        html.dark .notif-icon.alert { background:rgba(239,68,68,.2); color:#f87171; }
+        html.dark .notif-icon.success { background:rgba(16,185,129,.2); color:#34d399; }
+        html.dark .article-body { color:#c3cfe6; } html.dark .article-body h2 { color:#bcd3ff; } html.dark .article-body h3 { color:#8db9ff; }
+        html.dark .school-badge { background:rgba(79,140,240,.16); color:#8db9ff; }
+        html.dark .kz-link { color:#8db9ff; }
+        html.dark .mentor-student-row { background:#1b2538; } html.dark .mentor-student-row:hover { background:#222e46; border-color:#4f8cf0; }
+        html.dark .mentor-student-name { color:#e6ecf8; } html.dark .mentor-student-score { color:#7f8fb0; }
+        html.dark .shop-item { border-color:#2d3a5a; } html.dark .shop-item:hover { background:#1b2538; }
+        html.dark .shop-item.owned { background:rgba(34,197,94,.1); border-color:rgba(52,211,153,.5); }
+        html.dark .shop-item.equipped { background:rgba(79,140,240,.14); border-color:#4f8cf0; }
+        html.dark .popup-card { background:rgba(23,32,51,.97); border-color:rgba(255,255,255,.08); box-shadow:0 12px 40px rgba(0,0,0,.5); }
+        html.dark .popup-title { color:#eef2fb; } html.dark .popup-sub { color:#9fb0cc; }
+        html.dark .popup-icon.notif { background:rgba(79,140,240,.2); } html.dark .popup-icon.award { background:rgba(250,204,21,.16); } html.dark .popup-icon.shop { background:rgba(34,197,94,.14); }
+        html.dark .skeleton { background:linear-gradient(90deg,#172033 25%,#222e46 50%,#172033 75%); background-size:200% 100%; }
+        html.dark .expired-task { background:#141b2b; }
+        html.dark .liquid-glass, html.dark .task-card-glass, html.dark .glass-modal-card, html.dark .task-start-glass { background:rgba(23,32,51,.7) !important; border-color:rgba(255,255,255,.08) !important; }
+        /* окна на весь экран */
+        html.dark .fs-modal { background:linear-gradient(180deg,#111b30 0%,#0e1524 40%,#0c121d 100%) !important; }
+        html.dark .fs-modal > .fs-panel > .fs-head { background:rgba(15,22,36,.78); box-shadow:0 1px 0 rgba(255,255,255,.04), 0 2px 12px rgba(0,0,0,.3); border-bottom:1px solid rgba(255,255,255,.06); }
+        html.dark .fs-title { color:#eef2fb; }
+        html.dark .glass-back { color:#eef2fb; background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.16); box-shadow:0 4px 14px rgba(0,0,0,.35), inset 1.5px 1.5px 1px rgba(255,255,255,.22), inset -1px -1px 1px rgba(255,255,255,.07); }
+        html.dark #classScreen { background:linear-gradient(180deg,#111b30 0%,#0c121d 100%) !important; }
+        html.dark #classScreenTitle { color:#eef2fb; }
+        html.dark #emailBlock, html.dark [style*="background:#f0f6ff"] { background:#1a2742 !important; }
+        html.dark .theme-seg { background:#101827; }
+        html.dark .theme-seg button { color:#9fb0cc; }
+        html.dark .theme-seg button.on { background:#2a4a85; color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.3); }
+        html.dark .imp-btn { border-color:rgba(79,140,240,.5); color:#8db9ff; }
+        html.dark .imp-btn:active { background:rgba(79,140,240,.15); }
+        html.dark .imp-help, html.dark .mv-btn { background:rgba(79,140,240,.18); color:#8db9ff; }
+        html.dark .imp-help-box { background:#141d30; border-color:#26324d; color:#a7b6d3; }
+        html.dark .imp-help-box code { background:#26324d; color:#e6ecf8; }
+        /* окно задания */
+        html.dark #taskFullscreen { background:linear-gradient(180deg,#111b30 0%,#0e1524 40%,#0c121d 100%) !important; }
+        html.dark .task-fs-title { color:#eef2fb !important; }
+        html.dark .task-fs-header { background:rgba(15,22,36,.78) !important; }
+        html.dark .task-fs-footer { background:#172033 !important; box-shadow:0 8px 30px rgba(0,0,0,.45); }
+        html.dark .seg { background:#26334f; }
+        html.dark .page-dot { background:#172033 !important; color:#9fb0cc !important; box-shadow:0 2px 8px rgba(0,0,0,.3) !important; }
+        html.dark .page-dot.active { background:#1862CF !important; color:#fff !important; }
+        html.dark .page-dot.completed { color:#34d399 !important; }
+        html.dark .btn-prev { background:rgba(79,140,240,.18) !important; color:#8db9ff !important; }
+        html.dark .btn-prev:disabled { background:#222e46 !important; color:#5f6f91 !important; }
+        html.dark .progress-track { background:#26334f; } html.dark .progress-labels, html.dark .page-counter-label { color:#7f8fb0; }
+        html.dark .elem-card, html.dark .elem-card.correct-card, html.dark .elem-card.wrong-card { background:#172033 !important; box-shadow:0 6px 24px rgba(0,0,0,.3) !important; }
+        html.dark .elem-label { color:#8db9ff; }
+        html.dark .elem-question, html.dark .choice-option-text { color:#eef2fb !important; }
+        html.dark .elem-score { background:#222e46; color:#9fb0cc; }
+        html.dark .elem-score.ok { background:rgba(34,197,94,.16); color:#4ade80; }
+        html.dark .elem-score.part { background:rgba(245,158,11,.16); color:#fbbf24; }
+        html.dark .elem-score.bad { background:rgba(239,68,68,.16); color:#f87171; }
+        html.dark .choice-option { background:#1b2538 !important; border-color:#2d3a5a !important; }
+        html.dark .choice-option:hover { border-color:#4a5f8c !important; }
+        html.dark .choice-option.selected { background:rgba(79,140,240,.16) !important; border-color:#4f8cf0 !important; }
+        html.dark .choice-option.correct-opt, html.dark .choice-option.show-correct { background:rgba(34,197,94,.14) !important; border-color:#22c55e !important; }
+        html.dark .choice-option.wrong-opt { background:rgba(239,68,68,.14) !important; border-color:#ef4444 !important; }
+        html.dark .choice-option-radio { border-color:#475a82 !important; background:transparent; }
+        html.dark .textarea-ans { background:#101827 !important; border-color:#2d3a5a !important; color:#eef2fb !important; }
+        html.dark .textarea-ans:focus { border-color:#4f8cf0 !important; }
+        html.dark .info-block { background:rgba(79,140,240,.12); color:#cdd8ee; }
+        html.dark .answer-feedback.correct { background:rgba(34,197,94,.16); color:#86efac; }
+        html.dark .answer-feedback.wrong { background:rgba(239,68,68,.16); color:#fca5a5; }
+        html.dark .answer-feedback.partial { background:rgba(245,158,11,.16); color:#fcd34d; }
+        html.dark .result-percent, html.dark .result-title, html.dark .result-stat-value { color:#eef2fb; }
+        html.dark .result-subtitle { color:#9fb0cc; } html.dark .result-label, html.dark .result-stat-label { color:#7f8fb0; }
+        html.dark .result-stat { background:#172033; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+        html.dark .page-indicator { background:#26334f; color:#9fb0cc; }
+        /* инлайн-цвета из шаблонов */
+        html.dark [style*="color:#0f172a"], html.dark [style*="color:#0d2a5e"], html.dark [style*="color:#0b1b3a"] { color:#eef2fb !important; }
+        html.dark .pp-name { color:#eef2fb !important; }
+        html.dark .pp-sub { color:#9fb0cc !important; }
+        html.dark .pp-school { color:#8db9ff !important; }
+        html.dark .pp-ic { background:rgba(79,140,240,.18) !important; color:#8db9ff !important; }
+        html.dark .pp-cover-plain { background:linear-gradient(135deg,#1c2f55,#17254a 60%,#172033) !important; }
+        html.dark .pp-fade { background:linear-gradient(to bottom,rgba(23,32,51,0) 0%,rgba(23,32,51,.12) 40%,rgba(23,32,51,.85) 82%,#172033 100%) !important; }
+        html.dark [style*="background:#fef9c3"] { background:rgba(250,204,21,.16) !important; color:#fcd34d !important; }
+        html.dark [style*="background:#eff6ff"] { background:rgba(79,140,240,.16) !important; }
+        html.dark [style*="background:#f1f5f9"] { background:#222e46 !important; color:#9fb0cc !important; }
+        html.dark [style*="background:#dbeafe"] { background:#1c2f55 !important; }
+        html.dark [style*="color:#64748b"] { color:#9fb0cc !important; }
+        html.dark [style*="color:#94a3b8"] { color:#7f8fb0 !important; }
+        html.dark [style*="color:#92400e"] { color:#fcd34d !important; }
+    </style>
 
 <div id="authScreen">
     <!-- ВЕРХНЯЯ ЧАСТЬ — горы, логотип, фичи -->
@@ -1337,23 +1654,23 @@
     </div>
     <div id="greetingContainer" class="greeting-blue-block hidden">
         <div class="flex items-center gap-4">
-            <div class="rounded-full w-14 h-14 flex items-center justify-center text-white text-2xl font-bold overflow-hidden flex-shrink-0" id="greetingAvatar" style="background:rgba(255,255,255,0.2);">👤</div>
+            <div class="rounded-full w-14 h-14 flex items-center justify-center text-white text-2xl font-bold overflow-hidden flex-shrink-0" id="greetingAvatar" style="background:rgba(255,255,255,0.2);"><i class="fas fa-user"></i></div>
             <div><div id="greetingText" class="text-blue-100 text-base font-medium"></div><div id="userDisplayName" class="text-white text-2xl font-extrabold"></div></div>
         </div>
     </div>
     <div class="flex-1 p-4 pb-24 overflow-y-auto" style="order:1">
         <div id="tasksPanel" class="tab-content w-full">
             <!-- Переключатель вкладок -->
-            <div class="flex gap-2 mt-3 mb-3 p-1 bg-blue-50 rounded-2xl">
-                <button id="tabHomework" onclick="switchTaskTab('homework')" class="task-tab-btn flex-1 py-2 rounded-xl text-sm font-bold transition-all bg-white text-blue-700 shadow-sm">
-                    📚 Задания
-                </button>
-                <button id="tabOlympiad" onclick="switchTaskTab('olympiad')" class="task-tab-btn flex-1 py-2 rounded-xl text-sm font-bold transition-all text-gray-500">
-                    🏆 Олимпиады
-                </button>
+            <div class="tasks-head">
+                <div id="taskSwitch" class="flex gap-2 p-1 rounded-2xl">
+                    <div id="taskThumb"></div>
+                    <button id="tabHomework" onclick="switchTaskTab('homework')" class="task-tab-btn flex-1 text-blue-700"><i class="fas fa-book-open"></i>Задания</button>
+                    <button id="tabOlympiad" onclick="switchTaskTab('olympiad')" class="task-tab-btn flex-1 text-gray-500"><i class="fas fa-trophy"></i>Олимпиады</button>
+                </div>
+                <button id="refreshTasksBtn" type="button" title="Обновить"><i class="fas fa-rotate-right"></i></button>
             </div>
             <!-- Войти по коду — только для учеников -->
-            <button id="enterCodeBtn" class="student-only hidden w-full mb-3 flex items-center justify-center gap-2 border-2 border-dashed border-blue-300 text-blue-600 font-bold py-2.5 rounded-2xl hover:bg-blue-50 transition-all text-sm">
+            <button id="enterCodeBtn" class="student-only hidden w-full mb-3 flex items-center justify-center gap-2 border-2 border-dashed border-blue-300 text-blue-600 font-bold py-3 rounded-full hover:bg-blue-50 transition-all text-sm">
                 <i class="fas fa-key mr-1"></i> Войти по коду задания
             </button>
             <div id="tasksListContainer" class="space-y-3"></div>
@@ -1385,12 +1702,12 @@
             </div>
             <!-- Редактор статьи для учителя -->
             <div id="articleEditorBlock" class="mentor-only hidden bg-white rounded-2xl p-4 mb-4 shadow-sm">
-                <h3 class="font-extrabold text-base mb-3">📝 Написать статью</h3>
+                <h3 class="font-extrabold text-base mb-3"><i class="fas fa-pen-to-square"></i> Написать статью</h3>
                 <select id="articleCategory" class="w-full border rounded-xl p-2.5 mb-3 text-sm">
-                    <option value="news">📢 Новости</option>
-                    <option value="announcement">📋 Объявление</option>
-                    <option value="event">🎉 Мероприятие</option>
-                    <option value="other">📌 Другое</option>
+                    <option value="news">Новости</option>
+                    <option value="announcement">Объявление</option>
+                    <option value="event">Мероприятие</option>
+                    <option value="other">Другое</option>
                 </select>
                 <input id="articleTitle" type="text" placeholder="Заголовок статьи..." maxlength="120"
                     class="w-full border rounded-xl p-2.5 mb-2 text-sm font-bold focus:outline-none focus:border-blue-400">
@@ -1399,7 +1716,7 @@
                     <button class="art-tool px-2 py-1 rounded-lg bg-gray-100 text-xs font-bold hover:bg-gray-200" data-cmd="italic"><i>К</i></button>
                     <button class="art-tool px-3 py-1 rounded-lg bg-gray-100 text-xs font-bold hover:bg-gray-200" data-cmd="h2">H2</button>
                     <button class="art-tool px-3 py-1 rounded-lg bg-gray-100 text-xs font-bold hover:bg-gray-200" data-cmd="h3">H3</button>
-                    <button class="art-tool px-2 py-1 rounded-lg bg-gray-100 text-xs font-bold hover:bg-gray-200" data-cmd="image">🖼</button>
+                    <button class="art-tool px-2 py-1 rounded-lg bg-gray-100 text-xs font-bold hover:bg-gray-200" data-cmd="image"><i class="fas fa-image"></i></button>
                 </div>
                 <div id="articleBody" contenteditable="true"
                     class="w-full border rounded-xl p-3 min-h-32 text-sm focus:outline-none focus:border-blue-400"
@@ -1419,21 +1736,21 @@
                 <div class="mb-4">
                     <label class="block text-sm font-semibold mb-2">Тип задания</label>
                     <div class="flex gap-2">
-                        <button class="task-type-btn flex-1 py-2.5 rounded-xl text-sm font-bold border-2 border-blue-200 bg-blue-50 text-blue-700" data-ttype="homework">📚 Задание</button>
-                        <button class="task-type-btn flex-1 py-2.5 rounded-xl text-sm font-bold border-2 border-gray-200 bg-gray-50 text-gray-500" data-ttype="olympiad">🏆 Олимпиада</button>
+                        <button class="task-type-btn flex-1 py-2.5 rounded-xl text-sm font-bold border-2 border-blue-200 bg-blue-50 text-blue-700" data-ttype="homework"><i class="fas fa-book-open"></i> Задание</button>
+                        <button class="task-type-btn flex-1 py-2.5 rounded-xl text-sm font-bold border-2 border-gray-200 bg-gray-50 text-gray-500" data-ttype="olympiad"><i class="fas fa-trophy"></i> Олимпиада</button>
                     </div>
                     <input type="hidden" id="taskTypeField" value="homework">
                 </div>
                 <!-- Обложка олимпиады — показывается только при выборе типа олимпиада -->
                 <div id="olympiadCoverBlock" class="hidden mb-4 bg-amber-50 rounded-2xl p-4 border border-amber-200">
-                    <h3 class="font-bold text-amber-800 mb-3">🏆 Обложка олимпиады</h3>
+                    <h3 class="font-bold text-amber-800 mb-3"><i class="fas fa-trophy"></i> Обложка олимпиады</h3>
                     <textarea id="olympiadCoverText" rows="3" placeholder="Описание олимпиады — что проверяется, правила, призы..." class="w-full border rounded-xl p-2.5 text-sm mb-3 focus:outline-none focus:border-amber-400"></textarea>
                     <div>
                         <button type="button" id="olympiadCoverImgBtn" class="text-amber-700 text-sm font-medium"><i class="fas fa-image mr-1"></i>Добавить фото обложки</button>
                         <input type="file" id="olympiadCoverImgFile" accept="image/*" class="hidden">
                         <div id="olympiadCoverImgPreview" class="mt-2 hidden">
                             <img id="olympiadCoverImgEl" class="max-h-32 rounded-xl border" alt="">
-                            <button type="button" id="olympiadCoverImgRemove" class="block text-red-400 text-xs mt-1">✖ Удалить фото</button>
+                            <button type="button" id="olympiadCoverImgRemove" class="block text-red-400 text-xs mt-1"><i class="fas fa-xmark"></i> Удалить фото</button>
                         </div>
                     </div>
                 </div>
@@ -1447,7 +1764,7 @@
                     </div>
                 </div>
                 <div class="mb-4">
-                    <label class="block text-sm font-semibold mb-1">⏱ Таймер на задание (необязательно)</label>
+                    <label class="block text-sm font-semibold mb-1"><i class="fas fa-stopwatch"></i> Таймер на задание (необязательно)</label>
                     <div class="flex gap-2 items-center">
                         <input type="number" id="timeLimitMinutes" min="1" max="999" placeholder="Минут" class="border rounded-xl p-3 w-28 text-sm">
                         <span class="text-gray-400 text-sm">мин.</span>
@@ -1455,7 +1772,7 @@
                     </div>
                 </div>
                 <div class="mb-4">
-                    <label class="block text-sm font-semibold mb-1">🔁 Количество попыток</label>
+                    <label class="block text-sm font-semibold mb-1"><i class="fas fa-rotate"></i> Количество попыток</label>
                     <div class="flex gap-2 items-center">
                         <input type="number" id="maxAttempts" min="1" max="99" placeholder="1" value="1" class="border rounded-xl p-3 w-28 text-sm">
                         <span class="text-xs text-gray-400">Сколько раз ученик может пройти задание (по умолчанию 1)</span>
@@ -1463,7 +1780,24 @@
                 </div>
                 <div class="border-t pt-4">
                     <div class="flex justify-between items-center mb-3"><h3 class="font-bold text-lg">Страницы</h3><button id="addPageBtn" class="bg-blue-600 text-white px-3 py-1.5 rounded-full text-sm"><i class="fas fa-plus mr-1"></i> Страницу</button></div>
-                    <div id="pagesContainer" class="space-y-4 max-h-96 overflow-auto mb-5"></div>
+                    <div class="imp-row">
+                        <button id="importFileBtn" type="button" class="imp-btn"><i class="fas fa-file-import"></i> Загрузить задание из файла</button>
+                        <button id="importHelpBtn" type="button" class="imp-help" title="Какой формат понимает система"><i class="fas fa-circle-question"></i></button>
+                        <input type="file" id="importFileInput" accept=".docx,.odt,.txt,.md,.json,text/plain" class="hidden">
+                    </div>
+                    <div id="importHelp" class="hidden imp-help-box">
+                        <div class="font-bold mb-1">Что понимает система</div>
+                        <div>Файлы <b>.docx</b> (Word), <b>.odt</b>, <b>.txt</b>, <b>.md</b>, <b>.json</b>. Вопросы нумеруйте («1.» или «Вопрос 1:»), варианты начинайте с «а)», «б)» или «-».</div>
+                        <ul>
+                            <li><b>Правильный вариант</b>: звёздочка перед ним (<code>*Москва</code>), «+» или «✓» в конце, <code>[x]</code>, <b>жирный текст</b> в Word — или строка <code>Ответ: Б</code> (несколько: <code>Ответ: 1, 3</code>).</li>
+                            <li><b>Свободный ответ</b>: вопрос без вариантов; строка <code>Ответ: …</code> задаёт эталон.</li>
+                            <li><b>Баллы</b>: <code>(2 балла)</code> в конце вопроса. <b>Текстовый блок</b>: обычный абзац без вопроса.</li>
+                            <li><b>Новая страница</b>: строка <code>---</code>, «Страница 2» или разрыв страницы в Word. <b>Название</b>: <code>Название: …</code> в начале.</li>
+                        </ul>
+                        <button id="importSampleBtn" type="button" class="imp-sample"><i class="fas fa-download"></i> Скачать образец</button>
+                        <div class="mt-1" style="opacity:.75">PDF не читается — сохраните его как .docx или .txt. Картинки из Word не переносятся. Результат всегда можно поправить в конструкторе.</div>
+                    </div>
+                    <div id="pagesContainer" class="space-y-4 mb-5" style="max-height:70vh;overflow:auto;"></div>
                 </div>
                 <button id="publishTaskBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl">Опубликовать</button>
             </div>
@@ -1489,7 +1823,7 @@
                         <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
                     </div>
                     <div class="flex-1 min-w-0">
-                        <h2 id="profileName" class="text-lg font-bold truncate"></h2>
+                        <h2 id="profileName" class="text-lg font-bold leading-tight" style="overflow-wrap:anywhere;"></h2>
                         <p class="text-xs mt-1 text-gray-500"><span id="profileRole"></span> · <span id="profileClass"></span></p>
                         <div id="profileSchoolBadge" class="hidden mt-1"><span class="school-badge"><i class="fas fa-school text-xs"></i><span id="profileSchoolName"></span></span></div>
                     </div>
@@ -1497,7 +1831,7 @@
 
                 <!-- Кнопки ученика -->
                 <div class="student-only hidden grid grid-cols-2 gap-2 mb-4" style="position:relative;z-index:1;">
-                    <button id="awardsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-amber-50 text-amber-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-amber-100" style="min-height:70px;">
+                    <button id="awardsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
                         <i class="fas fa-trophy text-xl"></i>
                         <span class="text-xs font-bold">Достижения</span>
                     </button>
@@ -1609,8 +1943,8 @@
                 <label class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-1 block">Тип</label>
                 <div class="flex gap-2">
                     <button class="notif-type-btn flex-1 py-2 rounded-xl text-sm font-bold border-2 border-blue-200 bg-blue-50 text-blue-700" data-type="info">ℹ️ Инфо</button>
-                    <button class="notif-type-btn flex-1 py-2 rounded-xl text-sm font-bold border-2 border-gray-200 bg-gray-50 text-gray-600" data-type="alert">⚠️ Важно</button>
-                    <button class="notif-type-btn flex-1 py-2 rounded-xl text-sm font-bold border-2 border-gray-200 bg-gray-50 text-gray-600" data-type="success">✅ Успех</button>
+                    <button class="notif-type-btn flex-1 py-2 rounded-xl text-sm font-bold border-2 border-gray-200 bg-gray-50 text-gray-600" data-type="alert"><i class="fas fa-triangle-exclamation"></i> Важно</button>
+                    <button class="notif-type-btn flex-1 py-2 rounded-xl text-sm font-bold border-2 border-gray-200 bg-gray-50 text-gray-600" data-type="success"><i class="fas fa-circle-check"></i> Успех</button>
                 </div>
             </div>
             <div>
@@ -1682,7 +2016,7 @@
 <div id="inviteModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6">
         <div class="flex items-center justify-between mb-4">
-            <h3 class="font-extrabold text-lg text-gray-900">📎 Код задания</h3>
+            <h3 class="font-extrabold text-lg text-gray-900"><i class="fas fa-paperclip"></i> Код задания</h3>
             <button id="closeInviteBtn" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500">&times;</button>
         </div>
         <p class="text-sm text-gray-500 mb-3">Поделитесь кодом с учеником любого класса</p>
@@ -1700,7 +2034,7 @@
 <div id="enterCodeModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6">
         <div class="flex items-center justify-between mb-4">
-            <h3 class="font-extrabold text-lg text-gray-900">🔑 Войти по коду</h3>
+            <h3 class="font-extrabold text-lg text-gray-900"><i class="fas fa-key"></i> Войти по коду</h3>
             <button id="closeEnterCodeBtn" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500">&times;</button>
         </div>
         <p class="text-sm text-gray-500 mb-3">Введите код задания от учителя</p>
@@ -1715,9 +2049,9 @@
 </div>
 
 <!-- ОКНО: МОЙ КЛАСС (на весь экран) -->
-<div id="classScreen" class="modal-anim fixed inset-0 hidden flex flex-col" style="z-index:45;background:linear-gradient(180deg,#f3f6fc 0%,#eef2fa 100%);">
+<div id="classScreen" class="modal-anim fs-win fixed inset-0 hidden flex flex-col" style="z-index:45;background:linear-gradient(180deg,#f3f6fc 0%,#eef2fa 100%);">
     <div class="flex items-center gap-3 px-4 pt-4 pb-3 flex-shrink-0">
-        <button id="closeClassScreenBtn" title="Назад" class="w-11 h-11 rounded-full bg-white shadow flex items-center justify-center text-gray-600 hover:bg-gray-50 flex-shrink-0"><i class="fas fa-arrow-left"></i></button>
+        <button id="closeClassScreenBtn" title="Назад" class="glass-back"><i class="fas fa-arrow-left"></i></button>
         <div class="min-w-0">
             <div class="text-xs font-semibold text-gray-400">Мой класс</div>
             <div id="classScreenTitle" class="text-2xl font-black text-gray-900 truncate"></div>
@@ -1730,7 +2064,7 @@
 <!-- МОДАЛКА: ПОДТВЕРЖДЕНИЕ ВЫХОДА -->
 <div id="logoutConfirmModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6 text-center">
-        <div class="text-4xl mb-3">👋</div>
+        <div class="text-4xl mb-3"><i class="fas fa-face-smile"></i></div>
         <h3 class="font-extrabold text-lg text-gray-900 mb-2">Выйти из аккаунта?</h3>
         <p class="text-gray-500 text-sm mb-5">Вы уверены что хотите выйти?</p>
         <div class="flex gap-3">
@@ -1741,8 +2075,8 @@
 </div>
 
 <!-- МОДАЛКА: ПОДТВЕРЖДЕНИЕ НАЧАЛА ЗАДАНИЯ -->
-<div id="startTaskModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
-    <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up p-5 pb-8">
+<div id="startTaskModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6">
         <h3 class="font-extrabold text-lg text-gray-900 mb-1">Начать задание?</h3>
         <p class="text-sm text-gray-500 mb-4">Паузу взять нельзя. Убедитесь что готовы.</p>
         <div id="startTaskInfo" class="bg-blue-50 rounded-2xl p-4 mb-4 space-y-2"></div>
@@ -1757,7 +2091,7 @@
 <div id="attemptsHistoryModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:80vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
-            <h2 class="font-extrabold text-lg text-gray-900">🔁 История попыток</h2>
+            <h2 class="font-extrabold text-lg text-gray-900"><i class="fas fa-rotate"></i> История попыток</h2>
             <button id="closeAttemptsHistoryBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
         </div>
         <div id="attemptsHistoryList" class="flex-1 overflow-y-auto px-5 pb-8 space-y-2"></div>
@@ -1781,7 +2115,7 @@
 <div id="settingsModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
-            <h2 class="font-extrabold text-xl text-gray-900">⚙️ Настройки</h2>
+            <h2 class="font-extrabold text-xl text-gray-900"><i class="fas fa-gear"></i> Настройки</h2>
             <button id="closeSettingsBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
         </div>
         <div class="flex-1 overflow-y-auto px-5 pb-8 space-y-3">
@@ -1795,6 +2129,13 @@
                         <button id="removeBannerBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-red-500 text-left"><i class="fas fa-trash w-5 text-center"></i>Убрать баннер</button>
                     </div>
                     <button id="customizeBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 text-left"><i class="fas fa-palette text-purple-600 w-5 text-center"></i>Рамка, значок и титул</button>
+                </div>
+            </div>
+            <div>
+                <div class="text-xs font-extrabold uppercase tracking-wide text-gray-400 mb-2 px-1">Тема</div>
+                <div class="theme-seg" id="themeSeg" role="radiogroup" aria-label="Тема">
+                    <button type="button" data-theme="light"><i class="fas fa-sun"></i> Светлая</button>
+                    <button type="button" data-theme="dark"><i class="fas fa-moon"></i> Тёмная</button>
                 </div>
             </div>
             <div>
@@ -1862,7 +2203,7 @@
 <div id="awardsModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
-            <h2 class="font-extrabold text-xl text-gray-900">🏅 Мои достижения</h2>
+            <h2 class="font-extrabold text-xl text-gray-900"><i class="fas fa-medal"></i> Мои достижения</h2>
             <button id="closeAwardsBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
         </div>
         <div id="awardsListContainer" class="flex-1 overflow-y-auto px-5 pb-8 space-y-3">
@@ -1875,7 +2216,7 @@
 <div id="certModal" class="modal-anim fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-lg animate-scale-in overflow-hidden">
         <div class="flex items-center justify-between px-5 py-4 border-b">
-            <h2 class="font-extrabold text-lg">🏆 Получить сертификат</h2>
+            <h2 class="font-extrabold text-lg"><i class="fas fa-trophy"></i> Получить сертификат</h2>
             <button id="closeCertBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
         </div>
         <div class="p-5">
@@ -1886,10 +2227,10 @@
             <canvas id="certCanvas" style="width:100%;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.12);display:block;"></canvas>
             <div class="flex gap-3 mt-4">
                 <button id="certPreviewBtn" class="flex-1 py-2.5 rounded-xl border-2 border-blue-200 text-blue-700 font-bold text-sm hover:bg-blue-50 transition-all">
-                    👁 Превью
+                    <i class="fas fa-eye"></i> Превью
                 </button>
                 <button id="certDownloadBtn" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all">
-                    ⬇️ Скачать PDF
+                    <i class="fas fa-download"></i> Скачать PDF
                 </button>
             </div>
         </div>
@@ -1897,11 +2238,11 @@
 </div>
 
 <!-- ПОЛНОЭКРАННОЕ ОКНО ЗАДАНИЯ (НОВЫЙ ДИЗАЙН) -->
-<div id="taskFullscreen" class="hidden">
+<div id="taskFullscreen" class="hidden modal-anim fs-win">
     <!-- Шапка -->
     <div class="task-fs-header">
-        <button id="closeTaskBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 transition-colors flex-shrink-0">
-            <i class="fas fa-times"></i>
+        <button id="closeTaskBtn" class="glass-back" type="button" aria-label="Назад">
+            <i class="fas fa-arrow-left"></i>
         </button>
         <h2 id="fsTaskTitle" class="task-fs-title"></h2>
         <div id="fsTimerDisplay" style="font-size:0.9rem;font-weight:700;color:#1862CF;min-width:60px;text-align:right;flex-shrink:0;"></div>
@@ -2067,6 +2408,22 @@
 
     // Хелперы для работы с попытками
     function getAttempts(taskId) { return completedTasksData.get(taskId) || []; }
+    async function refreshAttemptsCache() {
+        if (!currentUserObj || userRole !== "student") return;
+        const snap = await db.collection("results").where("studentId","==",currentUserObj.uid).get();
+        const fresh = new Map();
+        snap.forEach(d => {
+            const data = d.data();
+            if (!fresh.has(data.taskId)) fresh.set(data.taskId, []);
+            fresh.get(data.taskId).push({ id: d.id, ...data });
+        });
+        // не теряем только что сохранённые попытки, если сервер их ещё не вернул
+        completedTasksData.forEach((arr, taskId) => {
+            const have = new Set((fresh.get(taskId) || []).map(x => x.id));
+            arr.forEach(x => { if (!have.has(x.id)) { if (!fresh.has(taskId)) fresh.set(taskId, []); fresh.get(taskId).push(x); } });
+        });
+        completedTasksData = fresh;
+    }
     function getAttemptsCount(taskId) { return getAttempts(taskId).length; }
     function getLastAttempt(taskId) {
         const arr = getAttempts(taskId);
@@ -2125,6 +2482,27 @@
         if (Array.isArray(s)) s = s.join(', ');
         s = String(s);
         return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    /* Кликабельные ссылки: принимает УЖЕ экранированный текст */
+    function linkify(escaped) {
+        if (!escaped) return '';
+        return String(escaped).replace(/(?:https?:\/\/|www\.)(?:(?!&lt;|&gt;|&quot;|&#39;)[^\s<>"'])+/gi, m => {
+            let url = m, tail = '';
+            const t = url.match(/(?:[.,;:!?)\]]|&amp;)+$/);
+            if (t) { tail = t[0]; url = url.slice(0, -tail.length); }
+            if (!/^(https?:\/\/|www\.)[^\s]{3,}/i.test(url)) return m;
+            const href = /^www\./i.test(url) ? 'https://' + url : url;
+            return `<a class="kz-link" href="${href}" target="_blank" rel="noopener noreferrer nofollow" onclick="event.stopPropagation()">${url}</a>${tail}`;
+        });
+    }
+    /* то же для готового HTML (тело статьи): ссылки только в текстовых узлах вне <a> */
+    function linkifyHtml(html) {
+        if (!html) return '';
+        const t = document.createElement('template'); t.innerHTML = html;
+        const w = document.createTreeWalker(t.content, NodeFilter.SHOW_TEXT), nodes = [];
+        while (w.nextNode()) { const n = w.currentNode; if (!(n.parentElement && n.parentElement.closest('a')) && /(https?:\/\/|www\.)/i.test(n.nodeValue)) nodes.push(n); }
+        nodes.forEach(n => { const sp = document.createElement('span'); sp.innerHTML = linkify(escapeHtml(n.nodeValue)); n.replaceWith(...sp.childNodes); });
+        return t.innerHTML;
     }
     function isTaskExpired(deadline) { if (!deadline) return false; return new Date(deadline) < new Date(); }
     function normalizePages(pages) { if (!pages) return []; if (Array.isArray(pages)) return pages; if (typeof pages === 'object') { const arr = []; for (let i = 0; i < Object.keys(pages).length; i++) if (pages[i]) arr.push(pages[i]); return arr; } return []; }
@@ -2508,6 +2886,127 @@
         build();
     })();
 
+    /* ===== «Линза» жидкого стекла для плашек (увеличение + преломление по краю + лёгкая хроматическая кайма) ===== */
+    const LENS_OK = /Chrome\/\d+/.test(navigator.userAgent) && !/Firefox|FxiOS|CriOS|EdgiOS/.test(navigator.userAgent);
+    function lensMapURL(w, h) {
+        const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        const ctx = cv.getContext("2d"), img = ctx.createImageData(w, h);
+        const r = h / 2, bezel = Math.min(14, r * 0.6), MAX = 24, MAG = 0.2;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            const px = x + 0.5, py = y + 0.5;
+            let sx = -(px - w / 2) * MAG, sy = -(py - h / 2) * MAG;      // увеличение к центру
+            const cx = Math.min(Math.max(px, r), w - r), dx = px - cx, dy = py - r, dist = Math.hypot(dx, dy), d = r - dist;
+            if (d < bezel && dist > 0.001) {                              // сильное преломление у края
+                const t = 1 - Math.max(d, 0) / bezel, m = t * t * t * 14;
+                sx -= (dx / dist) * m; sy -= (dy / dist) * m;
+            }
+            const i = (y * w + x) * 4;
+            img.data[i] = Math.max(0, Math.min(255, Math.round(127.5 + sx / MAX * 127.5)));
+            img.data[i + 1] = Math.max(0, Math.min(255, Math.round(127.5 + sy / MAX * 127.5)));
+            img.data[i + 2] = 128; img.data[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+        return cv.toDataURL("image/png");
+    }
+    const lensSize = {};
+    function applyLens(el, id) {
+        if (!LENS_OK || !el || window.innerWidth >= 768 && id === "navLens") return false;
+        const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+        if (w < 20 || h < 20) return false;
+        const NS = "http://www.w3.org/2000/svg";
+        let f = document.getElementById(id);
+        if (!f) {
+            const svg = document.createElementNS(NS, "svg");
+            svg.setAttribute("width", "0"); svg.setAttribute("height", "0");
+            svg.setAttribute("style", "position:absolute;pointer-events:none;"); svg.setAttribute("aria-hidden", "true");
+            const ch = (n, s, keep) => `<feDisplacementMap in="SourceGraphic" in2="${id}m" scale="${s}" xChannelSelector="R" yChannelSelector="G" result="${n}d"/>` +
+                `<feColorMatrix in="${n}d" type="matrix" values="${keep}" result="${n}"/>`;
+            svg.innerHTML = `<defs><filter id="${id}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feImage id="${id}m" preserveAspectRatio="none" result="${id}m"/>
+                ${ch("r", 48, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+                ${ch("g", 45, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+                ${ch("b", 42, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
+                <feComposite in="r" in2="g" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rg"/>
+                <feComposite in="rg" in2="b" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+            </filter></defs>`;
+            document.body.appendChild(svg);
+            f = svg.querySelector("filter");
+        }
+        const key = w + "x" + h;
+        if (lensSize[id] !== key) {
+            lensSize[id] = key;
+            const m = f.querySelector("feImage"), url = lensMapURL(w, h);
+            m.setAttribute("href", url); m.setAttributeNS("http://www.w3.org/1999/xlink", "href", url);
+            for (const [k, v] of [["x", 0], ["y", 0], ["width", w], ["height", h]]) { f.setAttribute(k, v); m.setAttribute(k, v); }
+        }
+        const v = `url(#${id}) saturate(1.6) brightness(1.08)`;
+        el.style.backdropFilter = v; el.style.webkitBackdropFilter = v;
+        return true;
+    }
+
+    /* ===== Переключатель «Задания / Олимпиады»: скользящая стеклянная плашка, нажатие и перетаскивание ===== */
+    (function setupTaskSwitch() {
+        const box = document.getElementById("taskSwitch"), thumb = document.getElementById("taskThumb");
+        if (!box || !thumb) return;
+        const btns = () => [...box.querySelectorAll(".task-tab-btn")];
+        const activeBtn = () => box.querySelector(".task-tab-btn.text-blue-700") || document.getElementById("tabHomework");
+        let lensT = 0;
+        function refreshLens() {
+            clearTimeout(lensT);
+            /* плашка сплошная синяя — линза не нужна */
+        }
+        window.placeTaskThumb = function (animate) {
+            const b = activeBtn();
+            if (!b || !b.offsetWidth) return;
+            if (!animate) thumb.classList.add("no-anim");
+            thumb.style.top = b.offsetTop + "px"; thumb.style.height = b.offsetHeight + "px";
+            thumb.style.width = b.offsetWidth + "px"; thumb.style.transform = `translateX(${b.offsetLeft}px)`;
+            thumb.style.opacity = "1";
+            if (!animate) { void thumb.offsetWidth; thumb.classList.remove("no-anim"); }
+            refreshLens();
+        };
+        new ResizeObserver(() => placeTaskThumb(false)).observe(box);
+        placeTaskThumb(false);
+
+        let tracking = false, dragging = false, startX = 0, startLeft = 0, pid = null, suppress = false;
+        const nearest = cx => btns().reduce((best, b) => {
+            const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - cx);
+            return !best || d < best.d ? { b, d } : best;
+        }, null)?.b;
+        box.addEventListener("pointerdown", e => {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            tracking = true; dragging = false; startX = e.clientX; pid = e.pointerId;
+        });
+        box.addEventListener("pointermove", e => {
+            if (!tracking) return;
+            if (!dragging) {
+                if (Math.abs(e.clientX - startX) < 5) return;
+                dragging = true;
+                try { box.setPointerCapture(pid); } catch (_) {}
+                thumb.classList.add("dragging");
+                const m = /translateX\((-?[\d.]+)px\)/.exec(thumb.style.transform || "");
+                startLeft = m ? parseFloat(m[1]) : 0; startX = e.clientX;
+            }
+            const bs = btns(), minL = bs[0].offsetLeft, maxL = bs[bs.length - 1].offsetLeft + bs[bs.length - 1].offsetWidth - thumb.offsetWidth;
+            const left = Math.min(maxL, Math.max(minL, startLeft + (e.clientX - startX)));
+            thumb.style.transform = `translateX(${left}px)`;
+        });
+        const end = e => {
+            if (!tracking) return;
+            const was = dragging; tracking = false; dragging = false;
+            thumb.classList.remove("dragging");
+            if (!was) return;
+            try { box.releasePointerCapture(pid); } catch (_) {}
+            suppress = true; setTimeout(() => { suppress = false; }, 60);
+            const m = /translateX\((-?[\d.]+)px\)/.exec(thumb.style.transform || "");
+            const target = e.type === "pointercancel" ? null : nearest((m ? parseFloat(m[1]) : 0) + thumb.offsetWidth / 2);
+            if (target) { switchTaskTab(target === document.getElementById("tabOlympiad") ? "olympiad" : "homework"); }
+            else placeTaskThumb(true);
+        };
+        box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+        box.addEventListener("click", e => { if (suppress) { e.stopPropagation(); e.preventDefault(); } }, true);
+    })();
+
     (function setupNavDrag() {
         const nav = document.getElementById("bottomNav");
         const ind = document.getElementById("navIndicator");
@@ -2680,11 +3179,11 @@
                     <div class="notif-icon ${iconData.cls}"><i class="fas ${iconData.icon}"></i></div>
                     <div style="flex:1;min-width:0;">
                         <div class="notif-title">${escapeHtml(n.title || "Уведомление")}</div>
-                        <div class="notif-body">${escapeHtml(n.body || "")}</div>
+                        <div class="notif-body">${linkify(escapeHtml(n.body || ""))}</div>
                         <div class="notif-time">${timeStr}${n.senderName ? ` · от ${escapeHtml(n.senderName)}` : ''}</div>
                     </div>
                     ${(isUnread && !n.isSystem) || n.isEmailPrompt ? '<div class="notif-unread-dot"></div>' : ''}
-                    ${!n.isSystem && userRole === 'mentor' && n.senderId === currentUserObj.uid ? `<button class="delete-notif-btn" data-id="${n.id}" style="background:none;border:none;color:#ef4444;font-size:1.1rem;cursor:pointer;padding:4px 6px;flex-shrink:0;border-radius:8px;">🗑</button>` : ''}`;
+                    ${!n.isSystem && userRole === 'mentor' && n.senderId === currentUserObj.uid ? `<button class="delete-notif-btn" data-id="${n.id}" style="background:none;border:none;color:#ef4444;font-size:1.1rem;cursor:pointer;padding:4px 6px;flex-shrink:0;border-radius:8px;"><i class="fas fa-trash"></i></button>` : ''}`;
 
                 const delBtn = card.querySelector('.delete-notif-btn');
                 if (delBtn) {
@@ -2804,7 +3303,7 @@
                 senderId: currentUserObj.uid,
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
             });
-            showToast("✅ Уведомление отправлено!");
+            showToast("Уведомление отправлено!");
             document.getElementById("sendNotifModal").classList.add("hidden");
             document.getElementById("notifTitle").value = "";
             document.getElementById("notifBody").value = "";
@@ -2835,15 +3334,18 @@
     /* ===== ВКЛАДКИ ЗАДАНИЙ ===== */
     let currentTaskTab = 'homework';
 
+    function vib(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {} }
     function switchTaskTab(tab) {
+        if (currentTaskTab !== tab) vib(14);
         currentTaskTab = tab;
         document.querySelectorAll('.task-tab-btn').forEach(b => {
-            b.classList.remove('bg-white', 'text-blue-700', 'shadow-sm');
+            b.classList.remove('text-blue-700');
             b.classList.add('text-gray-500');
         });
         const active = document.getElementById(tab === 'homework' ? 'tabHomework' : 'tabOlympiad');
-        active.classList.add('bg-white', 'text-blue-700', 'shadow-sm');
+        active.classList.add('text-blue-700');
         active.classList.remove('text-gray-500');
+        if (window.placeTaskThumb) placeTaskThumb(true);
         loadTasks();
     }
 
@@ -2896,12 +3398,13 @@
 
         if (tasks.length === 0) {
             container.innerHTML = `<div class="text-center text-gray-400 py-12">
-                <div class="text-4xl mb-3">${currentTaskTab === 'olympiad' ? '🏆' : '📚'}</div>
+                <div class="text-4xl mb-3"><i class="fas ${currentTaskTab === 'olympiad' ? 'fa-trophy' : 'fa-book-open'}"></i></div>
                 <p class="font-medium">${currentTaskTab === 'olympiad' ? 'Нет олимпиад' : 'Нет заданий'}</p>
             </div>`;
             return;
         }
         const frag = document.createDocumentFragment();
+        let cardIdx = 0;
         for (const t of tasks) {
             const attemptsCount = getAttemptsCount(t.id);
             const hasCompleted = attemptsCount > 0;
@@ -2913,66 +3416,61 @@
             const isOlympiad = (t.taskType === 'olympiad');
             const teacherName = await getTeacherName(t.createdBy);
             const card = document.createElement("div");
-            const borderColor = isOlympiad ? 'border-amber-200' : 'border-blue-100';
-            card.className = `bg-white rounded-2xl shadow-sm p-4 transition-all hover:shadow-md hover:-translate-y-0.5 border ${borderColor} ${expired && !canRetake ? 'opacity-60' : ''}`;
+            card.className = `tcard${expired ? ' expired' : ''}`;
+            card.style.animationDelay = (Math.min(cardIdx++, 8) * 0.06) + 's';
 
-            let badges = '';
-            if (userRole === 'student' && !isOlympiad) badges += `<span class="task-badge" style="background:#eff6ff;color:#1862CF"><i class="fas fa-user-tie mr-1"></i>${escapeHtml(teacherName)}</span>`;
-            if (userRole === 'mentor') badges += `<span class="task-badge" style="background:#eff6ff;color:#1862CF"><i class="fas fa-users mr-1"></i>${escapeHtml(t.targetClass)}</span>`;
-            else badges += `<span class="task-badge" style="background:#f0fdf4;color:#15803d"><i class="fas fa-users mr-1"></i>${escapeHtml(t.targetClass)}</span>`;
-            badges += `<span class="task-badge" style="background:#faf5ff;color:#7c3aed"><i class="fas fa-file-alt mr-1"></i>${pagesCount} стр.</span>`;
-            if (t.timeLimitSeconds) badges += `<span class="task-badge" style="background:#fff7ed;color:#c2410c"><i class="fas fa-clock mr-1"></i>${formatSeconds(t.timeLimitSeconds)}</span>`;
-            if (t.deadline) badges += `<span class="task-badge" style="background:${expired?'#fef2f2;color:#dc2626':'#f0f9ff;color:#0369a1'}"><i class="fas fa-calendar mr-1"></i>${expired?'Истёк: ':'До: '}${new Date(t.deadline).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`;
-
-            // Бейдж попыток — если maxAttempts > 1
-            if (maxAttempts > 1 && userRole === 'student') {
-                badges += `<span class="task-badge" style="background:#eef2ff;color:#4338ca"><i class="fas fa-redo mr-1"></i>Попытка ${attemptsCount}/${maxAttempts}</span>`;
+            const chip = (bg, fg, icon, text, extra='') => `<span class="tchip ${extra}" style="background:${bg};color:${fg}"><i class="fas ${icon}"></i>${text}</span>`;
+            let chips = '';
+            if (userRole === 'student' && !isOlympiad) chips += chip('#eaf1ff','#1862CF','fa-user',escapeHtml(teacherName));
+            chips += chip(userRole==='mentor'?'#eaf1ff':'#e8f9ee', userRole==='mentor'?'#1862CF':'#15803d','fa-users',escapeHtml(t.targetClass));
+            chips += chip('#eef0f6','#64748b','fa-file-lines',`${pagesCount} стр.`);
+            if (t.timeLimitSeconds) chips += chip('#fff1e6','#c2410c','fa-clock',formatSeconds(t.timeLimitSeconds));
+            if (t.deadline) {
+                if (expired) chips += chip('#fde8e8','#dc2626','fa-triangle-exclamation','Срок истёк','danger');
+                else chips += chip('#e6f3fd','#0369a1','fa-calendar',`До: ${new Date(t.deadline).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`);
             }
+            if (maxAttempts > 1 && userRole === 'student') chips += chip('#eef2ff','#4338ca','fa-rotate-right',`Попытка ${attemptsCount}/${maxAttempts}`);
+            if (isOlympiad) chips += chip('#fef3c7','#92400e','fa-medal','Олимпиада');
 
+            let result = '';
             if (hasCompleted && bestAttempt) {
                 const pct = bestAttempt.percent || 0;
-                const badgeStyle = pct >= 80
-                    ? 'background:#d1fae5;color:#065f46;border:1.5px solid #6ee7b7'
-                    : pct >= 50
-                    ? 'background:#fef9c3;color:#854d0e;border:1.5px solid #fde047'
-                    : 'background:#fee2e2;color:#991b1b;border:1.5px solid #fca5a5';
-                const pctEmoji = pct >= 80 ? '✅' : pct >= 50 ? '⚠️' : '❌';
+                const tone = pct >= 80 ? {bg:'#eefcf3',fg:'#16a34a',ic:'fa-check'} : pct >= 50 ? {bg:'#fff8e6',fg:'#d97706',ic:'fa-exclamation'} : {bg:'#fef0f0',fg:'#dc2626',ic:'fa-xmark'};
                 const pts = calcTaskPoints(pct, isOlympiad);
-                const label = maxAttempts > 1 ? 'Лучший результат' : 'Пройдено';
-                badges += `<span class="task-badge" style="${badgeStyle};font-size:0.78rem;padding:4px 10px;">${pctEmoji} ${label}: ${bestAttempt.earnedPoints}/${bestAttempt.totalPoints} · ${pct}%</span>`;
-                badges += `<span class="task-badge" style="background:#fefce8;color:#92400e">⭐ ${pts} балл${pluralPoints2(pts)}</span>`;
+                result = `<div class="tres" style="background:${tone.bg};color:${tone.fg}">
+                        <div class="tres-ic" style="background:${tone.fg}"><i class="fas ${tone.ic}"></i></div>
+                        <div class="tres-l"><small>${maxAttempts > 1 ? 'Лучший результат' : 'Пройдено'}</small><b>${bestAttempt.earnedPoints}/${bestAttempt.totalPoints} баллов</b></div>
+                        <div class="tres-pct">${pct}%</div>
+                    </div>`;
+                if (pts > 0) chips += chip('#fef9e0','#a16207','fa-star',`${pts} балл${pluralPoints2(pts)}`);
             }
-            if (isOlympiad) badges += `<span class="task-badge" style="background:#fef9c3;color:#854d0e"><i class="fas fa-medal mr-1"></i>Олимпиада</span>`;
 
-            // Определяем текст и состояние кнопки
-            let btnLabel, btnDisabled = false;
+            // основная кнопка: у олимпиад «Мои ответы» (просмотр ответов) нет
+            let main = '';
             if (userRole !== 'student') {
-                btnLabel = '👁 Просмотреть';
+                main = `<button data-id="${t.id}" class="task-start tbtn soft">Просмотреть</button>`;
             } else if (!hasCompleted) {
-                btnLabel = expired ? '⏰ Истекло' : '▶ Начать';
-                btnDisabled = expired;
+                main = expired
+                    ? `<button data-id="${t.id}" class="task-start tbtn soft" disabled>Срок истёк</button>`
+                    : `<button data-id="${t.id}" class="task-start tbtn primary">Начать</button>`;
             } else if (canRetake && !expired) {
-                btnLabel = `🔁 Пройти снова (${attemptsCount}/${maxAttempts})`;
-            } else {
-                btnLabel = '👁 Просмотреть результат';
+                main = `<button data-id="${t.id}" class="task-start tbtn soft">Пройти снова (${attemptsCount}/${maxAttempts})</button>`;
+            } else if (!isOlympiad) {
+                main = `<button data-id="${t.id}" class="task-start tbtn soft">Мои ответы</button>`;
             }
+            let extra = '';
+            if (!isOlympiad && hasCompleted && attemptsCount > 1) extra += `<button data-id="${t.id}" class="attempts-history-btn tmini" style="background:#eef0f6;color:#64748b;"><i class="fas fa-clock-rotate-left"></i>История попыток</button>`;
+            if (isOlympiad && hasCompleted && userRole === 'student') extra += `<button data-id="${t.id}" class="cert-btn tmini" style="background:#fef3c7;color:#92400e;"><i class="fas fa-award"></i>Сертификат</button>`;
+            if (userRole === 'mentor') extra += `<button data-id="${t.id}" class="invite-code-btn tmini" style="background:#e8f9ee;color:#15803d;"><i class="fas fa-qrcode"></i>Код приглашения</button>`;
 
             card.innerHTML = `
-                ${isOlympiad && t.coverImage ? `<img src="${t.coverImage}" style="width:100%;height:160px;object-fit:cover;border-radius:16px 16px 0 0;display:block;" alt="">` : ''}
-                <div class="p-4">
-                    <div class="font-extrabold text-base text-gray-900 mb-1">${isOlympiad ? '🏆 ' : ''}${escapeHtml(t.title)}</div>
-                    ${isOlympiad && t.coverText ? `<div class="text-sm text-gray-600 mb-2" style="line-height:1.5;">${escapeHtml(t.coverText)}</div>` : ''}
-                    <div class="flex flex-wrap gap-1.5 mb-3">${badges}</div>
-                    <div class="flex gap-2">
-                        <button data-id="${t.id}" class="task-start flex-1 font-bold py-2 px-4 rounded-xl transition-all text-sm" ${btnDisabled?'disabled':''}
-                            style="background:${hasCompleted?'#f0fdf4':'#eff6ff'};color:${hasCompleted?'#15803d':'#1862CF'};${btnDisabled?'opacity:0.5;cursor:not-allowed;':''}">
-                            ${btnLabel}
-                        </button>
-                        ${hasCompleted && getAttemptsCount(t.id) > 1 ? `<button data-id="${t.id}" class="attempts-history-btn py-2 px-3 rounded-xl text-sm font-bold transition-all" style="background:#f3f4f6;color:#6b7280;" title="История попыток"><i class="fas fa-history"></i></button>` : ''}
-                        ${isOlympiad && hasCompleted && userRole === 'student' ? `<button data-id="${t.id}" class="cert-btn py-2 px-3 rounded-xl text-sm font-bold transition-all" style="background:#fef9c3;color:#854d0e;">🎓 Сертификат</button>` : ''}
-                        ${userRole === 'mentor' ? `<button data-id="${t.id}" class="invite-code-btn py-2 px-3 rounded-xl text-sm font-bold transition-all" style="background:#f0fdf4;color:#15803d;" title="Код приглашения"><i class="fas fa-qrcode"></i></button>` : ''}
-                    </div>
-                </div>`;
+                ${isOlympiad && t.coverImage ? `<img class="tcard-cover" src="${t.coverImage}" alt="">` : ''}
+                <div class="tcard-title">${escapeHtml(t.title)}</div>
+                ${isOlympiad && t.coverText ? `<div class="tcard-sub">${escapeHtml(t.coverText)}</div>` : ''}
+                <div class="tchips">${chips}</div>
+                ${result}
+                ${main}
+                ${extra ? `<div class="trow">${extra}</div>` : ''}`;
             frag.appendChild(card);
         }
         if (mySeq !== loadTasksSeq) return; // пока строили карточки, запустился более новый вызов
@@ -3005,13 +3503,17 @@
 
             if (userRole !== "student") { openTaskForMentor(); return; }
 
+            const isOly = currentTask.taskType === 'olympiad';
             // Истекло и попыток не осталось / не начато
             if (expired && (!hasCompleted || !canRetake)) {
-                if (hasCompleted) { openStudentReview(id); return; }
-                showToast("⏰ Срок выполнения этого задания истёк", true); return;
+                if (hasCompleted && !isOly) { openStudentReview(id); return; }
+                showToast(hasCompleted ? "Просмотр ответов олимпиады недоступен" : "Срок выполнения этого задания истёк", true); return;
             }
-            // Уже прошёл максимум попыток — только просмотр лучшей
-            if (hasCompleted && !canRetake) { openStudentReview(id); return; }
+            // Уже прошёл максимум попыток — только просмотр лучшей (у олимпиад просмотра ответов нет)
+            if (hasCompleted && !canRetake) {
+                if (isOly) { showToast("Просмотр ответов олимпиады недоступен", true); return; }
+                openStudentReview(id); return;
+            }
 
             // Показываем модалку подтверждения с инфо о задании
             const info = document.getElementById("startTaskInfo");
@@ -3019,7 +3521,7 @@
             const teacherName = await getTeacherName(t.createdBy);
             const pagesCount = normalizePages(t.pages).length;
             info.innerHTML = `
-                ${t.taskType==='olympiad'?'<div class="flex items-center gap-2 text-amber-700 font-bold text-sm"><span>🏆</span> Олимпиада</div>':'' }
+                ${t.taskType==='olympiad'?'<div class="flex items-center gap-2 text-amber-700 font-bold text-sm"><i class="fas fa-trophy"></i> Олимпиада</div>':'' }
                 <div class="flex items-center gap-2 text-sm text-gray-700"><i class="fas fa-user-tie text-blue-400 w-4"></i><span>От: <b>${escapeHtml(teacherName)}</b></span></div>
                 <div class="flex items-center gap-2 text-sm text-gray-700"><i class="fas fa-file-alt text-blue-400 w-4"></i><span>Страниц: <b>${pagesCount}</b></span></div>
                 ${maxAttempts > 1 ? `<div class="flex items-center gap-2 text-sm text-indigo-600"><i class="fas fa-redo text-indigo-400 w-4"></i><span>Попытка <b>${attemptsCount+1} из ${maxAttempts}</b></span></div>` : ''}
@@ -3041,6 +3543,11 @@
 
     // Обработчики модалки «Начать задание» — навешиваются ОДИН раз (раньше были внутри loadTasks
     // и копились при каждой перерисовке списка, из-за чего задание запускалось несколько раз за клик)
+    document.getElementById("refreshTasksBtn")?.addEventListener("click", async (e) => {
+        const b = e.currentTarget; b.classList.add("spinning"); vib(14);
+        try { await refreshAttemptsCache(); await loadTasks(); vib([8, 40, 8]); } catch (err) { console.error(err); }
+        setTimeout(() => b.classList.remove("spinning"), 400);
+    });
     document.getElementById("startTaskNoBtn")?.addEventListener("click", () => {
         document.getElementById("startTaskModal").classList.add("hidden");
     });
@@ -3086,6 +3593,8 @@
     }
 
     /* ===== СИСТЕМА НАГРАД ===== */
+    const AWARD_ICONS = { first_done:'fa-flag', five_done:'fa-book-open', fifteen_done:'fa-fire', two_perfect:'fa-certificate', five_perfect:'fa-gem', streak_80_5:'fa-chart-line', streak_100_3:'fa-brain', olympiad_done:'fa-trophy', olympiad_perf:'fa-medal', no_fail_10:'fa-shield-halved' };
+    const awardIcon = a => AWARD_ICONS[a.id] || 'fa-star';
     const AWARDS_CATALOG = [
         {
             id: 'first_done',
@@ -3202,9 +3711,9 @@
                         studentId: currentUserObj.uid, awardId: award.id,
                         title: award.title, grantedAt: firebase.firestore.FieldValue.serverTimestamp()
                     });
-                    showToast(`🏅 Новое достижение: ${award.title}!`);
+                    showToast(`Новое достижение: ${award.title}!`);
                     showPopup({
-                        icon: award.emoji,
+                        icon: `<i class="fas ${awardIcon(award)}"></i>`,
                         iconClass: 'award',
                         title: `Новое достижение!`,
                         sub: award.title + ' — ' + award.desc,
@@ -3225,25 +3734,24 @@
             snap.forEach(d => granted.add(d.data().awardId));
 
             container.innerHTML = "";
-            for (const award of AWARDS_CATALOG) {
+            const total = AWARDS_CATALOG.length, got = AWARDS_CATALOG.filter(x => granted.has(x.id)).length;
+            const sum = document.createElement("div");
+            sum.className = "ach-sum";
+            sum.innerHTML = `<div class="big">${got} из ${total}</div>
+                <div class="sub">${got === total ? 'Все достижения открыты!' : 'Выполняйте задания, чтобы открыть новые достижения'}</div>
+                <div class="ach-track"><div class="ach-fill" style="flex-grow:0"></div>${got < total ? '<div class="ach-rest"></div>' : ''}</div>`;
+            container.appendChild(sum);
+            requestAnimationFrame(() => requestAnimationFrame(() => { const f = sum.querySelector(".ach-fill"); if (f) f.style.flexGrow = String(Math.max(got, 0.0001) / Math.max(total - got, 0.0001) * (got < total ? 1 : 1)); }));
+            AWARDS_CATALOG.forEach((award, i) => {
                 const earned = granted.has(award.id);
                 const div = document.createElement("div");
-                div.style.cssText = `display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;border:2px solid ${earned?'#fde68a':'#e5e7eb'};background:${earned?'#fffbeb':'#f9fafb'};opacity:${earned?1:0.5};`;
-                div.innerHTML = `
-                    <div style="font-size:2rem;width:48px;text-align:center;flex-shrink:0;">${award.emoji}</div>
-                    <div style="flex:1;">
-                        <div style="font-weight:800;font-size:0.95rem;color:${earned?'#92400e':'#374151'};">${award.title}</div>
-                        <div style="font-size:0.78rem;color:#6b7280;margin-top:2px;">${award.desc}</div>
-                    </div>
-                    ${earned ? '<div style="color:#f59e0b;font-size:1.2rem;">⭐</div>' : '<div style="color:#d1d5db;font-size:1rem;">🔒</div>'}`;
+                div.className = "ach-item" + (earned ? "" : " locked");
+                div.style.animationDelay = (0.05 + i * 0.04) + "s";
+                div.innerHTML = `<div class="ach-ic"><i class="fas ${earned ? awardIcon(award) : 'fa-lock'}"></i></div>
+                    <div style="min-width:0;flex:1;"><div class="ach-t">${award.title}</div><div class="ach-d">${award.desc}</div></div>
+                    <div class="ach-st"><i class="fas ${earned ? 'fa-check' : 'fa-lock'}"></i></div>`;
                 container.appendChild(div);
-            }
-            if (granted.size === 0) {
-                const empty = document.createElement("div");
-                empty.style.cssText = "text-align:center;padding:20px;color:#9ca3af;";
-                empty.innerHTML = "Выполняй задания чтобы получить первую награду! 🚀";
-                container.prepend(empty);
-            }
+            });
         } catch(e) {
             container.innerHTML = `<div class="text-red-400 text-center py-4">Ошибка: ${e.message}</div>`;
         }
@@ -3271,7 +3779,7 @@
                 <div class="popup-title">${title}</div>
                 ${sub ? `<div class="popup-sub">${sub}</div>` : ''}
             </div>
-            <div class="popup-close">✕</div>`;
+            <div class="popup-close"><i class="fas fa-xmark"></i></div>`;
         document.body.appendChild(card);
 
         const dismiss = () => {
@@ -3295,9 +3803,9 @@
             unread.sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
             unread.slice(0, 3).forEach((n, i) => {
                 setTimeout(() => {
-                    const iconMap = { info: '🔔', alert: '⚠️', success: '✅' };
+                    const iconMap = { info: '<i class="fas fa-bell"></i>', alert: '<i class="fas fa-triangle-exclamation"></i>', success: '<i class="fas fa-circle-check"></i>' };
                     showPopup({
-                        icon: iconMap[n.type] || '🔔',
+                        icon: iconMap[n.type] || '<i class="fas fa-bell"></i>',
                         iconClass: 'notif',
                         title: n.title || 'Новое уведомление',
                         sub: n.body || '',
@@ -3513,7 +4021,7 @@
         playerInventory.customTitle = val;
         await savePlayerInventory();
         applyEquippedItems(); // если свой титул уже надет — сразу обновить профиль
-        showToast("✅ Титул сохранён!");
+        showToast("Титул сохранён!");
         renderCustItems();
     });
 
@@ -3527,7 +4035,7 @@
         if (input) input.value = g;
         await savePlayerInventory();
         applyEquippedItems(); // если свой значок уже надет — сразу обновить профиль
-        showToast(raw.length > g.length ? `Сохранён только первый символ: ${g}` : "✅ Значок сохранён!");
+        showToast(raw.length > g.length ? `Сохранён только первый символ: ${g}` : "Значок сохранён!");
         renderCustItems();
     });
 
@@ -3557,8 +4065,8 @@
 
         document.getElementById("copyInviteBtn").onclick = () => {
             navigator.clipboard?.writeText(code)
-                .then(() => showToast("✅ Код скопирован!"))
-                .catch(() => { const i=document.createElement("input");i.value=code;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove();showToast("✅ Код скопирован!"); });
+                .then(() => showToast("Код скопирован!"))
+                .catch(() => { const i=document.createElement("input");i.value=code;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove();showToast("Код скопирован!"); });
         };
     }
 
@@ -3645,7 +4153,7 @@
             // Предлагаем указать школу
             if (feedEl) feedEl.innerHTML = `
                 <div class="bg-white rounded-2xl p-6 text-center shadow-sm">
-                    <div class="text-4xl mb-3">🏫</div>
+                    <div class="text-4xl mb-3"><i class="fas fa-school"></i></div>
                     <p class="font-bold text-gray-700 mb-2">Вы не привязаны к школе</p>
                     <p class="text-sm text-gray-400 mb-4">Попросите администратора указать вашу школу в профиле</p>
                     ${userRole === 'mentor' ? `<div class="flex gap-2"><input id="schoolInput" type="text" placeholder="Название школы..." class="flex-1 border rounded-xl p-2.5 text-sm focus:outline-none focus:border-blue-400"><button id="saveSchoolBtn" class="bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-bold">Сохранить</button></div>` : ''}
@@ -3701,10 +4209,10 @@
     }
 
     const CAT_STYLES = {
-        news:         { label:"📢 Новости",       bg:"#eff6ff", color:"#1862CF" },
-        announcement: { label:"📋 Объявление",    bg:"#fef9c3", color:"#854d0e" },
-        event:        { label:"🎉 Мероприятие",   bg:"#f0fdf4", color:"#15803d" },
-        other:        { label:"📌 Другое",         bg:"#f5f3ff", color:"#7c3aed" },
+        news:         { label:"<i class='fas fa-bullhorn'></i> Новости",       bg:"#eff6ff", color:"#1862CF" },
+        announcement: { label:"<i class='fas fa-clipboard-list'></i> Объявление",    bg:"#fef9c3", color:"#854d0e" },
+        event:        { label:"<i class='fas fa-calendar-check'></i> Мероприятие",   bg:"#f0fdf4", color:"#15803d" },
+        other:        { label:"<i class='fas fa-thumbtack'></i> Другое",         bg:"#f5f3ff", color:"#7c3aed" },
     };
 
     function renderArticleCard(art, idx, container) {
@@ -3729,14 +4237,14 @@
                     <span class="text-xs text-gray-400 ml-auto">${timeStr}</span>
                     ${isAuthor ? `
                         <button class="pin-btn text-xs px-2 py-1 rounded-lg font-bold transition-all ${isPinned?'bg-blue-100 text-blue-600':'bg-gray-100 text-gray-500 hover:bg-blue-50'}" title="${isPinned?'Открепить':'Закрепить'}">
-                            📌
+                            <i class="fas fa-thumbtack"></i>
                         </button>
                         <button class="delete-article-btn text-xs px-2 py-1 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 font-bold" title="Удалить">
-                            🗑
+                            <i class="fas fa-trash"></i>
                         </button>` : ''}
                 </div>
                 <h3 class="font-extrabold text-base text-gray-900 mb-2">${escapeHtml(art.title||'')}</h3>
-                <div class="article-body">${art.body||''}</div>
+                <div class="article-body">${linkifyHtml(art.body||'')}</div>
                 <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
                     <div class="author-click flex items-center gap-2 text-xs text-gray-400 cursor-pointer hover:text-blue-600 transition-colors" data-author-uid="${art.authorId||''}">
                         <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">${(art.authorName||'?').charAt(0)}</div>
@@ -3744,7 +4252,7 @@
                     </div>
                     <button class="like-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold transition-all ${liked?'bg-red-100 text-red-500':'bg-gray-100 text-gray-500 hover:bg-red-50 hover:text-red-400'}"
                         data-id="${art.id}" data-liked="${liked}">
-                        ${liked?'❤️':'🤍'} ${likes}
+                        ${liked?'<i class="fas fa-heart" style="color:#ef4444"></i>':'<i class="far fa-heart"></i>'} ${likes}
                     </button>
                 </div>
             </div>`;
@@ -3764,12 +4272,12 @@
                 const ref = db.collection("articles").doc(art.id);
                 if (wasLiked) {
                     await ref.update({ likes: firebase.firestore.FieldValue.increment(-1), likedBy: firebase.firestore.FieldValue.arrayRemove(currentUserObj.uid) });
-                    btn.innerHTML = `🤍 ${Math.max(0,(art.likes||1)-1)}`;
+                    btn.innerHTML = `<i class="far fa-heart"></i> ${Math.max(0,(art.likes||1)-1)}`;
                     btn.className = btn.className.replace("bg-red-100 text-red-500","bg-gray-100 text-gray-500");
                     btn.dataset.liked = "false"; art.likes = Math.max(0,(art.likes||1)-1);
                 } else {
                     await ref.update({ likes: firebase.firestore.FieldValue.increment(1), likedBy: firebase.firestore.FieldValue.arrayUnion(currentUserObj.uid) });
-                    btn.innerHTML = `❤️ ${(art.likes||0)+1}`;
+                    btn.innerHTML = `<i class="fas fa-heart" style="color:#ef4444"></i> ${(art.likes||0)+1}`;
                     btn.className = btn.className.replace("bg-gray-100 text-gray-500","bg-red-100 text-red-500");
                     btn.dataset.liked = "true"; art.likes = (art.likes||0)+1;
                 }
@@ -3781,7 +4289,7 @@
             e.stopPropagation();
             try {
                 await db.collection("articles").doc(art.id).update({ pinned: !isPinned });
-                showToast(isPinned ? "Откреплено" : "📌 Закреплено!");
+                showToast(isPinned ? "Откреплено" : "Закреплено!");
                 loadSchoolPage();
             } catch(err) { showToast("Ошибка: "+err.message, true); }
         });
@@ -3859,7 +4367,7 @@
                 likes: 0, likedBy: [],
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
             });
-            showToast("✅ Статья опубликована!");
+            showToast("Статья опубликована!");
             if (document.getElementById("articleTitle")) document.getElementById("articleTitle").value = "";
             if (bodyEl) bodyEl.innerHTML = "";
             loadSchoolPage();
@@ -3953,7 +4461,7 @@
         link.download = `Сертификат_${name.replace(/\s+/g,'_')}.png`;
         link.href = canvas.toDataURL("image/png", 1.0);
         link.click();
-        showToast("🎓 Сертификат скачан!");
+        showToast("Сертификат скачан!");
     });
 
     /* ===== ОТКРЫТИЕ ЗАДАНИЯ ===== */
@@ -3965,7 +4473,7 @@
         currentPage = 0; isResultPage = false; isReviewModeGlobal = false;
         if (currentTask.timeLimitSeconds) {
             const storageKey = `timer_${currentUserObj.uid}_${currentTask.id}`;
-            if (!localStorage.getItem(storageKey)) showToast(`⏱ Таймер: ${formatSeconds(currentTask.timeLimitSeconds)}. Пауза невозможна!`, true);
+            if (!localStorage.getItem(storageKey)) showToast(`Таймер: ${formatSeconds(currentTask.timeLimitSeconds)}. Пауза невозможна!`, true);
         }
         renderFullscreenTask(false);
         if (currentTask.timeLimitSeconds) startTaskTimer(currentTask.timeLimitSeconds);
@@ -4081,6 +4589,14 @@
             : `Страница ${currentPage + 1} из ${currentPagesArray.length}`;
         document.getElementById("fsProgressRight").innerText = isReviewMode ? 'Просмотр' : `${progressPct}%`;
 
+        // Сегментированный прогресс (по страницам)
+        let segBar = document.getElementById("fsSegs");
+        if (!segBar) { segBar = document.createElement("div"); segBar.id = "fsSegs"; segBar.className = "seg-bar"; document.querySelector("#taskFullscreen .progress-bar-container").prepend(segBar); }
+        const nSeg = Math.max(1, currentPagesArray.length);
+        if (segBar.children.length !== nSeg) segBar.innerHTML = Array.from({length: nSeg}, () => '<div class="seg"></div>').join('');
+        const filled = (isResultPage || isReviewMode && false) ? nSeg : currentPage + 1;
+        [...segBar.children].forEach((sg, k) => { sg.classList.toggle("on", k < filled); sg.classList.toggle("end", k === nSeg - 1); });
+
         // Точки страниц
         const pagesContainer = document.getElementById("fsPagesContainer");
         pagesContainer.innerHTML = "";
@@ -4104,7 +4620,7 @@
             resDot.style.background = isResultPage ? '#10b981' : '#dbeafe';
             resDot.style.color = isResultPage ? 'white' : '#10b981';
             resDot.style.borderColor = isResultPage ? '#059669' : 'transparent';
-            resDot.innerHTML = '🏆';
+            resDot.innerHTML = '<i class="fas fa-trophy"></i>';
             resDot.style.fontSize = '14px';
             pagesContainer.appendChild(resDot);
         }
@@ -4125,7 +4641,7 @@
             const prevBtn = document.getElementById("fsPrevPage");
             const nextBtn = document.getElementById("fsNextPage");
             const finishBtn = document.getElementById("fsFinishBtn");
-            document.getElementById("fsPageCounter").innerText = '🏆 Результат';
+            document.getElementById("fsPageCounter").innerText = 'Результат';
             prevBtn.disabled = true;
             prevBtn.classList.add("hidden");
             nextBtn.classList.add("hidden");
@@ -4242,9 +4758,36 @@
         modal.classList.remove("hidden");
     }
 
+    function elemEarned(el, ans) {
+        if (!ans || el.type === 'text') return 0;
+        if (el.type === 'choice') return (ans.selected !== undefined && el.correctAnswer && el.correctAnswer.includes(ans.selected)) ? el.points : 0;
+        if (el.type === 'multichoice' && ans.selectedMulti && el.correctAnswer) {
+            const sel = new Set(ans.selectedMulti), cor = new Set(el.correctAnswer);
+            if (sel.size === cor.size && [...sel].every(x => cor.has(x))) return el.points;
+            const hits = [...sel].filter(x => cor.has(x)).length, wrongs = [...sel].filter(x => !cor.has(x)).length;
+            return Math.round((Math.max(0, hits - wrongs) / cor.size) * el.points);
+        }
+        if (el.type === 'textarea' && ans.value && ans.value.trim()) {
+            return el.correctText ? (ans.value.trim().toLowerCase() === el.correctText.trim().toLowerCase() ? el.points : 0) : el.points;
+        }
+        return 0;
+    }
+
     function renderElement(el, i, ans, isReviewMode) {
-        const typeLabels = { text: '📘 Информация', choice: '🔘 Один ответ', multichoice: '☑️ Несколько ответов', textarea: '✏️ Открытый вопрос' };
-        const pointsLabel = el.type !== 'text' ? ` • ${el.points} ${pluralPoints(el.points)}` : '';
+        let scoreChip = '';
+        if (el.type !== 'text') {
+            if (isReviewMode) {
+                const got = elemEarned(el, ans);
+                scoreChip = `<span class="elem-score ${got >= el.points ? 'ok' : got > 0 ? 'part' : 'bad'}">${got} / ${el.points}</span>`;
+            } else {
+                scoreChip = `<span class="elem-score">${el.points} ${pluralPoints(el.points)}</span>`;
+            }
+        }
+        const typeHint = { text: 'Информация', choice: 'Один ответ', multichoice: 'Несколько ответов', textarea: 'Свободный ответ' };
+        // порядковый номер задания на странице (информационные блоки не нумеруются)
+        let num = 0;
+        for (let k = 0; k <= i; k++) if ((currentPagesArray[currentPage] || [])[k] && currentPagesArray[currentPage][k].type !== 'text') num++;
+        const label = el.type === 'text' ? 'Информация' : `Задание ${num}`;
         let inner = '';
         if (el.imageBase64) inner += `<img src="${el.imageBase64}" class="modal-photo rounded-2xl max-h-48 mb-3 cursor-pointer w-full" style="max-height:200px;object-fit:contain;">`;
         
@@ -4262,18 +4805,18 @@
         }
 
         if (el.type === 'text') {
-            inner += `<div class="info-block">${escapeHtml(el.content)}</div>`;
+            inner += `<div class="info-block">${linkify(escapeHtml(el.content))}</div>`;
         }
         else if (el.type === 'choice') {
-            inner += `<div class="elem-question">${escapeHtml(el.content)}</div><div class="choices-group" data-elem="${i}">`;
+            inner += `<div class="elem-question">${linkify(escapeHtml(el.content))}</div><div class="choices-group" data-elem="${i}">`;
             el.options.forEach((opt, idx) => {
                 const selected = ans && ans.selected === idx;
                 const isCorrect = el.correctAnswer && el.correctAnswer.includes(idx);
                 let extraClass = '', icon = '';
                 if (isReviewMode) {
-                    if (selected && isCorrect) { extraClass = 'correct-opt'; icon = '✅'; }
-                    else if (selected && !isCorrect) { extraClass = 'wrong-opt'; icon = '❌'; }
-                    else if (!selected && isCorrect) { extraClass = 'show-correct'; icon = '✓'; }
+                    if (selected && isCorrect) extraClass = 'correct-opt';
+                    else if (selected && !isCorrect) extraClass = 'wrong-opt';
+                    else if (!selected && isCorrect) extraClass = 'show-correct';
                 } else if (selected) extraClass = 'selected';
                 inner += `<div class="choice-option ${extraClass}" data-opt="${idx}" data-elem="${i}" style="${isReviewMode?'cursor:default;':''}">
                     <div class="choice-option-radio" style="flex-shrink:0;"><div class="choice-option-radio-dot"></div></div>
@@ -4286,20 +4829,20 @@
                 const isCorrect = el.correctAnswer && el.correctAnswer.includes(ans.selected);
                 const correctOpt = el.options[el.correctAnswer?.[0]];
                 const correctText = correctOpt ? (typeof correctOpt === 'string' ? correctOpt : correctOpt.text||'[фото]') : '';
-                inner += `<div class="answer-feedback ${isCorrect?'correct':'wrong'}">${isCorrect?'🎉 Верно!':'❌ Неверно'}${!isCorrect&&correctText?` — правильный: «${escapeHtml(correctText)}»`:''}</div>`;
+                inner += `<div class="answer-feedback ${isCorrect?'correct':'wrong'}">${isCorrect?'<i class="fas fa-circle-check"></i> Верно':'<i class="fas fa-circle-xmark"></i> Неверно'}${!isCorrect&&correctText?` — правильный: «${escapeHtml(correctText)}»`:''}</div>`;
             }
         }
         else if (el.type === 'multichoice') {
-            inner += `<div class="elem-question">${escapeHtml(el.content)}</div><div class="multichoice-group" data-elem="${i}">`;
+            inner += `<div class="elem-question">${linkify(escapeHtml(el.content))}</div><div class="multichoice-group" data-elem="${i}">`;
             const selectedSet = new Set(ans && ans.selectedMulti ? ans.selectedMulti : []);
             el.options.forEach((opt, idx) => {
                 const selected = selectedSet.has(idx);
                 const isCorrect = el.correctAnswer && el.correctAnswer.includes(idx);
                 let extraClass = '', icon = '';
                 if (isReviewMode) {
-                    if (selected && isCorrect) { extraClass = 'correct-opt'; icon = '✅'; }
-                    else if (selected && !isCorrect) { extraClass = 'wrong-opt'; icon = '❌'; }
-                    else if (!selected && isCorrect) { extraClass = 'show-correct'; icon = '✓'; }
+                    if (selected && isCorrect) extraClass = 'correct-opt';
+                    else if (selected && !isCorrect) extraClass = 'wrong-opt';
+                    else if (!selected && isCorrect) extraClass = 'show-correct';
                 } else if (selected) extraClass = 'selected';
                 inner += `<div class="choice-option ${extraClass}" data-opt="${idx}" data-elem="${i}" data-multi="1" style="${isReviewMode?'cursor:default;':''}">
                     <div class="choice-option-radio" style="border-radius:6px;flex-shrink:0;"><div class="choice-option-radio-dot" style="border-radius:2px;"></div></div>
@@ -4312,25 +4855,25 @@
                 const correctCount = (el.correctAnswer||[]).filter(i=>selectedSet.has(i)).length;
                 const total = (el.correctAnswer||[]).length;
                 const allCorrect = correctCount === total && selectedSet.size === total;
-                inner += `<div class="answer-feedback ${allCorrect?'correct':correctCount>0?'partial':'wrong'}">${allCorrect?'🎉 Всё верно!':correctCount>0?`👍 Частично верно (${correctCount}/${total})`:'❌ Неверно'}</div>`;
+                inner += `<div class="answer-feedback ${allCorrect?'correct':correctCount>0?'partial':'wrong'}">${allCorrect?'<i class="fas fa-circle-check"></i> Всё верно':correctCount>0?`<i class="fas fa-circle-half-stroke"></i> Частично верно (${correctCount}/${total})`:'<i class="fas fa-circle-xmark"></i> Неверно'}</div>`;
             }
         }
         else if (el.type === 'textarea') {
             const val = ans ? ans.value : '';
-            inner += `<div class="elem-question">${escapeHtml(el.content)}</div>
+            inner += `<div class="elem-question">${linkify(escapeHtml(el.content))}</div>
                 <textarea class="textarea-ans" rows="3" placeholder="Напишите ответ..." data-elem-idx="${i}" ${isReviewMode?'readonly disabled':''}>${escapeHtml(val)}</textarea>`;
             if (isReviewMode && val) {
                 if (el.correctText) {
                     const isCorrect = val.trim().toLowerCase() === el.correctText.trim().toLowerCase();
-                    inner += `<div class="answer-feedback ${isCorrect?'correct':'wrong'}">${isCorrect?'🎉 Верно!':'❌ Неверно'} ${!isCorrect?`— правильный ответ: «${escapeHtml(el.correctText)}»`:''}</div>`;
+                    inner += `<div class="answer-feedback ${isCorrect?'correct':'wrong'}">${isCorrect?'<i class="fas fa-circle-check"></i> Верно':'<i class="fas fa-circle-xmark"></i> Неверно'} ${!isCorrect?`— правильный ответ: «${escapeHtml(el.correctText)}»`:''}</div>`;
                 } else {
-                    inner += `<div class="answer-feedback partial">📝 Ответ принят</div>`;
+                    inner += `<div class="answer-feedback partial"><i class="fas fa-pen"></i> Ответ принят</div>`;
                 }
             }
         }
 
         return `<div class="elem-card" data-elem-index="${i}">
-            <div class="elem-badge">${typeLabels[el.type]||el.type}${pointsLabel}</div>
+            <div class="elem-top"><span class="elem-label">${label}</span>${scoreChip}</div>
             ${inner}
         </div>`;
     }
@@ -4346,7 +4889,7 @@
     }
 
     function renderResultScreen(earned, total, pct) {
-        const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '🎉' : pct >= 40 ? '👍' : '💪';
+        const emoji = pct >= 80 ? '<i class="fas fa-trophy"></i>' : pct >= 60 ? '<i class="fas fa-star"></i>' : pct >= 40 ? '<i class="fas fa-thumbs-up"></i>' : '<i class="fas fa-dumbbell"></i>';
         const msg = pct >= 80 ? 'Отличный результат!' : pct >= 60 ? 'Хорошая работа!' : pct >= 40 ? 'Неплохо, можно лучше!' : 'Попробуй ещё раз!';
         const circumference = 2 * Math.PI * 54;
         const offset = circumference - (pct / 100) * circumference;
@@ -4474,7 +5017,7 @@
                 return;
             }
 
-            await db.collection("results").add({
+            const newAttempt = {
                 taskId: currentTask.id, taskTitle: currentTask.title,
                 studentId: currentUserObj.uid, studentEmail: currentUserObj.email,
                 earnedPoints, totalPoints, percent,
@@ -4482,28 +5025,27 @@
                 studentAnswers: stripped,
                 lastActivity: firebase.firestore.FieldValue.serverTimestamp(),
                 completedAt: firebase.firestore.FieldValue.serverTimestamp()
-            });
+            };
+            const ref = await db.collection("results").add(newAttempt);
 
-            // Перезагружаем все попытки студента
-            const snap = await db.collection("results").where("studentId","==",currentUserObj.uid).get();
-            completedTasksData.clear();
-            snap.forEach(d => {
-                const data = d.data();
-                const taskId = data.taskId;
-                if (!completedTasksData.has(taskId)) completedTasksData.set(taskId, []);
-                completedTasksData.get(taskId).push({ id: d.id, ...data });
-            });
+            // Сразу вносим попытку в локальный список — карточка станет «пройденной» мгновенно,
+            // даже если перезагрузка с сервера запоздает или упадёт
+            if (!completedTasksData.has(currentTask.id)) completedTasksData.set(currentTask.id, []);
+            completedTasksData.get(currentTask.id).push({ id: ref.id, ...newAttempt, completedAt: { seconds: Math.floor(Date.now()/1000) } });
 
             clearTaskTimer();
             showToast(`Сохранено! ${earnedPoints}/${totalPoints} (${percent}%)`);
             if (percent >= 60) launchConfetti();
             document.getElementById("taskFullscreen").classList.add("hidden");
-            await checkAndGrantAwards();
+            switchTaskTab(currentTask.taskType === 'olympiad' ? 'olympiad' : 'homework'); // перерисует список
+            // дальше — уточняем данные с сервера и награды; сбой тут не должен оставлять старый список
+            try { await refreshAttemptsCache(); } catch (e) { console.warn("refresh attempts:", e); }
+            try { await checkAndGrantAwards(); } catch (e) { console.warn("awards:", e); }
             await loadTasks();
         } catch(err) {
             showToast("Ошибка: " + err.message, true);
             console.error("SaveResult error:", err);
-            if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = '💾 Сохранить результат'; }
+            if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = '<i class="fas fa-floppy-disk mr-2"></i>Сохранить результат'; }
         }
     }
 
@@ -4553,13 +5095,13 @@
         const el = document.getElementById("fsTimerDisplay");
         if (!el) return;
         const m = Math.floor(taskTimerSecondsLeft / 60), s = taskTimerSecondsLeft % 60;
-        el.textContent = `⏱ ${m}:${s.toString().padStart(2,'0')}`;
+        el.textContent = ` ${m}:${s.toString().padStart(2,'0')}`;
         el.style.color = taskTimerSecondsLeft <= 60 ? '#dc2626' : taskTimerSecondsLeft <= 180 ? '#ea580c' : '#1862CF';
         el.style.fontWeight = taskTimerSecondsLeft <= 60 ? '900' : '700';
     }
 
     function onTimerExpired() {
-        showToast("⏰ Время вышло! Результат сохраняется...", true);
+        showToast("Время вышло! Результат сохраняется...", true);
         setTimeout(saveResult, 1200);
     }
 
@@ -4569,6 +5111,301 @@
         popup.addEventListener('click', () => popup.remove());
         document.body.appendChild(popup);
     };
+
+    /* ===== ИМПОРТ ЗАДАНИЯ ИЗ ФАЙЛА (docx / odt / txt / md / json) ===== */
+    const IMPORT_SAMPLE = `Название: Пример задания
+
+Параграф для чтения идёт обычным текстом — он станет текстовым блоком.
+
+1. Столица России? (2 балла)
+а) Санкт-Петербург
+б) *Москва
+в) Казань
+
+2. Какие числа простые? (3 балла)
+- 2 +
+- 4
+- 7 +
+- 9
+Ответ: 1, 3
+
+3. Назовите автора романа «Война и мир».
+Ответ: Лев Толстой
+
+4. Опишите своими словами, что такое фотосинтез?
+
+---
+
+Вторая страница начинается после строки из трёх дефисов
+
+5. Сколько будет 2 + 2?
+а) 3
+б) 4
+в) 5
+Ответ: б
+`;
+
+    /* ZIP без библиотек: читаем центральный каталог и распаковываем через DecompressionStream */
+    async function zipReadEntry(buf, wanted) {
+        const dv = new DataView(buf), u8 = new Uint8Array(buf);
+        let eocd = -1;
+        for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        if (eocd < 0) throw new Error("zip");
+        let p = dv.getUint32(eocd + 16, true);
+        const n = dv.getUint16(eocd + 10, true), dec = new TextDecoder();
+        for (let k = 0; k < n; k++) {
+            if (dv.getUint32(p, true) !== 0x02014b50) break;
+            const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+            const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+            const off = dv.getUint32(p + 42, true), name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
+            p += 46 + nl + el + cl;
+            if (name !== wanted) continue;
+            const lnl = dv.getUint16(off + 26, true), lel = dv.getUint16(off + 28, true);
+            const data = u8.subarray(off + 30 + lnl + lel, off + 30 + lnl + lel + csize);
+            if (method === 0) return dec.decode(data);
+            if (method !== 8) throw new Error("zip-method");
+            if (typeof DecompressionStream === "undefined") throw new Error("no-ds");
+            const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+            return dec.decode(out);
+        }
+        throw new Error("zip-entry");
+    }
+
+    function docxToText(xml) {
+        const doc = new DOMParser().parseFromString(xml, "application/xml");
+        const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+        const out = [];
+        let prevText = "", listOn = false;
+        for (const p of doc.getElementsByTagNameNS(W, "p")) {
+            const ppr = p.getElementsByTagNameNS(W, "pPr")[0];
+            if (ppr && ppr.getElementsByTagNameNS(W, "pageBreakBefore")[0]) out.push("\f");
+            const segs = [];
+            let pageBreakAfter = false;
+            for (const r of p.getElementsByTagNameNS(W, "r")) {
+                const rpr = r.getElementsByTagNameNS(W, "rPr")[0];
+                const b = rpr && rpr.getElementsByTagNameNS(W, "b")[0];
+                const bold = !!b && !/^(0|false|off)$/i.test(b.getAttributeNS(W, "val") || "");
+                let t = "";
+                for (const c of r.children) {
+                    if (c.localName === "t") t += c.textContent;
+                    else if (c.localName === "tab") t += " ";
+                    else if (c.localName === "br") { if ((c.getAttributeNS(W, "type") || "") === "page") pageBreakAfter = true; else t += " "; }
+                }
+                if (!t) continue;
+                if (segs.length && segs[segs.length - 1].bold === bold) segs[segs.length - 1].t += t; else segs.push({ t, bold });
+            }
+            let line = segs.map(s => s.bold && s.t.trim() ? "**" + s.t.trim() + "**" + (/\s$/.test(s.t) ? " " : "") : s.t).join("").replace(/\s+$/, "");
+            const plain = line.replace(/\*\*/g, "").trim();
+            // автоспискам Word маркеров в тексте нет — превращаем в «- вариант»
+            const numPr = ppr && ppr.getElementsByTagNameNS(W, "numPr")[0];
+            if (numPr && plain) {
+                const ilvl = numPr.getElementsByTagNameNS(W, "ilvl")[0];
+                const lvl = ilvl ? parseInt(ilvl.getAttributeNS(W, "val") || "0", 10) : 0;
+                const hasMarker = /^\s*(?:[-–—•*]|\(?[A-Za-zА-Яа-яЁё0-9]{1,2}[.)])\s/.test(plain);
+                if (!hasMarker && (listOn || lvl > 0 || prevText)) { line = "- " + line; listOn = true; }
+            } else if (plain || !plain) { listOn = false; }
+            out.push(line);
+            if (pageBreakAfter) out.push("\f");
+            if (plain) prevText = plain;
+            else prevText = "";
+        }
+        return out.join("\n");
+    }
+    function odtToText(xml) {
+        const doc = new DOMParser().parseFromString(xml, "application/xml");
+        const lines = [];
+        const walk = n => {
+            for (const c of n.children) {
+                if (c.localName === "p" || c.localName === "h") lines.push(c.textContent);
+                else if (c.localName === "list-item") { const before = lines.length; walk(c); for (let i = before; i < lines.length; i++) if (lines[i].trim()) lines[i] = "- " + lines[i]; }
+                else walk(c);
+            }
+        };
+        walk(doc.documentElement);
+        return lines.join("\n");
+    }
+    async function readTaskFile(file) {
+        const name = (file.name || "").toLowerCase();
+        if (name.endsWith(".docx")) return docxToText(await zipReadEntry(await file.arrayBuffer(), "word/document.xml"));
+        if (name.endsWith(".odt")) return odtToText(await zipReadEntry(await file.arrayBuffer(), "content.xml"));
+        if (name.endsWith(".pdf") || name.endsWith(".doc")) throw new Error("format");
+        return await file.text();
+    }
+
+    /* Распознавание структуры: страницы, текст, вопросы с вариантами, свободные ответы */
+    function parseTaskText(raw) {
+        const warnings = [];
+        let text = String(raw || "").replace(/^﻿/, "").replace(/\r\n?/g, "\n").trim();
+        // JSON
+        if (/^[\[{]/.test(text)) { try { return parseTaskJson(JSON.parse(text)); } catch (_) {} }
+        const lines = text.split("\n");
+        let title = "";
+        const pagesLines = [[]];
+        const PB = /^\s*(?:[-–—=_*~]{3,}|<<\s*page\s*>>|(?:страница|стр\.?|page)\s*\d+\s*[:.)]?)\s*$/i;
+        for (let ln of lines) {
+            if (ln.indexOf("\f") >= 0) { ln.split("\f").forEach((part, i) => { if (i > 0) pagesLines.push([]); if (part.trim()) pagesLines[pagesLines.length - 1].push(part); }); continue; }
+            if (PB.test(ln)) { pagesLines.push([]); continue; }
+            const tm = !title && ln.match(/^\s*(?:название|заголовок|title)\s*[:：]\s*(.+)$/i);
+            if (tm) { title = tm[1].replace(/\*\*/g, "").trim(); continue; }
+            pagesLines[pagesLines.length - 1].push(ln);
+        }
+        const LET = "a-zA-Zа-яА-ЯёЁ";
+        const reBullet = /^\s*(?:[-–—•·▪●○◦]|\*(?=\s))\s*(.*)$/;
+        const reLetter = new RegExp("^\\s*\\(?([" + LET + "])[.)]\\s+(.*)$");
+        const reCheck = /^\s*[\[(]\s*([xXхХvV✓✔]?)\s*[\])]\s+(.*)$/;
+        const reNum = /^\s*(\d{1,3})\s*[.)]\s+(.*)$/;
+        const reQWord = /^\s*(?:вопрос|задание|question)\s*(\d*)\s*[:.)-]?\s*(.*)$/i;
+        const reAns = /^\s*(?:\*\*)?(?:правильн[а-яё]+\s+)?(?:ответы?|answers?|ключ)(?:\*\*)?\s*[:：=-]\s*(.*)$/i;
+        const rePts = /\s*[\(\[]\s*(\d+)\s*(?:балл[а-яё]*|б\.?|pts?|points?)\s*[\)\]]\s*/i;
+        const rePts2 = /^\s*(?:баллы?|points?)\s*[:：=]\s*(\d+)\s*$/i;
+        const reMark = /(\s+[+✓✔]|\s*\((?:верно|правильно|правильный|correct)\)|\s*\*)\s*$/i;
+        const plainOf = s => s.replace(/\*\*/g, "").trim();
+
+        const pages = [];
+        for (const pl of pagesLines) {
+            const els = [];
+            let cur = null, lastClosed = null;
+            const close = () => {
+                if (!cur) return;
+                const el = buildEl(cur); if (el) { els.push(el); lastClosed = (!cur.opts.length && cur.ans == null && el.type !== "text") ? cur : null; if (lastClosed) lastClosed.el = el; }
+                cur = null;
+            };
+            const fresh = () => ({ q: [], opts: [], ans: null, pts: null, numbered: false });
+            const buildEl = b => {
+                const content = b.q.join("\n").trim();
+                const pts = b.pts;
+                if (b.opts.length >= 2) {
+                    let marked = b.opts.map((o, i) => o.ok ? i : -1).filter(i => i >= 0);
+                    if (b.ans != null) {
+                        const idx = [];
+                        for (const part of b.ans.split(/[,;\s]+/).filter(Boolean)) {
+                            const t = part.replace(/[.)]$/, "");
+                            if (/^\d+$/.test(t) && +t >= 1 && +t <= b.opts.length) idx.push(+t - 1);
+                            else if (new RegExp("^[" + LET + "]$").test(t)) {
+                                const li = b.opts.findIndex(o => o.letter && o.letter.toLowerCase() === t.toLowerCase());
+                                idx.push(li >= 0 ? li : "abcdefghijklmnopqrstuvwxyz".indexOf(t.toLowerCase()) >= 0 && "abcdefghijklmnopqrstuvwxyz".indexOf(t.toLowerCase()) < b.opts.length ? "abcdefghijklmnopqrstuvwxyz".indexOf(t.toLowerCase()) : "абвгдежзийклмнопрстуфхцчшщъыьэюя".indexOf(t.toLowerCase()) < b.opts.length ? "абвгдежзийклмнопрстуфхцчшщъыьэюя".indexOf(t.toLowerCase()) : -1);
+                            }
+                        }
+                        const good = [...new Set(idx.filter(i => i >= 0 && i < b.opts.length))];
+                        if (good.length) marked = good;
+                    }
+                    const el = { type: marked.length > 1 ? "multichoice" : "choice", content: content || "Выберите ответ", points: pts || 1, imageBase64: null,
+                        options: b.opts.map(o => ({ text: o.text, type: "text" })) };
+                    if (!marked.length) { warnings.push(`«${(content || "вопрос").slice(0, 30)}»: не указан правильный ответ`); marked = [0]; }
+                    if (el.type === "choice") el.correctIndex = marked[0]; else el.correctAnswers = new Set(marked);
+                    return el;
+                }
+                if (b.opts.length === 1) b.q.push(b.opts[0].text);
+                const full = b.q.join("\n").trim();
+                if (!full && b.ans == null) return null;
+                if (b.ans != null) return { type: "textarea", content: full || "Ответьте на вопрос", points: pts || 1, correctText: b.ans, imageBase64: null };
+                if (b.numbered || /\?\s*$/.test(full)) return { type: "textarea", content: full, points: pts || 1, imageBase64: null };
+                return { type: "text", content: full, points: 0, imageBase64: null };
+            };
+            for (let li = 0; li < pl.length; li++) {
+                const ln0 = pl[li];
+                let ln = ln0.replace(/\t/g, " ");
+                const hadBold = ln.indexOf("**") >= 0;
+                ln = ln.replace(/\*\*/g, "");
+                if (!ln.trim()) { close(); continue; }
+                let m;
+                if ((m = ln.match(rePts2))) { if (cur) cur.pts = +m[1]; continue; }
+                if ((m = ln.match(reAns))) { if (!cur && lastClosed) { cur = lastClosed; els.splice(els.indexOf(lastClosed.el), 1); lastClosed = null; } if (!cur) cur = fresh(); cur.ans = plainOf(m[1]); continue; }
+                let optText = null, letter = null, ok = false;
+                if ((m = ln.match(reCheck))) { optText = m[2]; ok = !!m[1]; }
+                else if ((m = ln.match(reBullet)) && m[1].trim()) { optText = m[1]; }
+                else if ((m = ln.match(reLetter))) { optText = m[2]; letter = m[1]; }
+                else if ((m = ln.match(reNum)) && cur && cur.q.length && !cur.numbered && cur.ans == null) {
+                    const n = +m[1], nx = pl[li + 1], nm = nx && nx.replace(/\*\*/g, "").match(reNum);
+                    if (cur.opts.length ? cur.lastNum + 1 === n : (n === 1 && nm && +nm[1] === 2)) { optText = m[2]; letter = null; cur.lastNum = n; }
+                }
+                if (optText != null) {
+                    if (!cur && lastClosed) { cur = lastClosed; els.splice(els.indexOf(lastClosed.el), 1); lastClosed = null; }
+                    if (!cur) cur = fresh();
+                    let t = optText.trim();
+                    if (hadBold) ok = true;
+                    t = plainOf(t);
+                    const mk = t.match(reMark);
+                    if (mk && t.length > mk[0].length) { ok = true; t = t.slice(0, t.length - mk[0].length).trim(); }
+                    if (/^[+✓✔]\s*\S/.test(t) || /^\*\S/.test(t)) { ok = true; t = t.replace(/^[+✓✔*]\s*/, ""); }
+                    if (t) cur.opts.push({ text: t, ok, letter });
+                    continue;
+                }
+                // начало вопроса или продолжение текста
+                let q = ln.trim(), numbered = false, qm;
+                if ((qm = q.match(reQWord)) && (qm[1] || /^вопрос|^question/i.test(q))) { q = qm[2] || ""; numbered = true; }
+                else if ((qm = ln.match(reNum))) { q = qm[2]; numbered = true; }
+                if (cur && (cur.opts.length || cur.ans != null)) close();
+                else if (cur && numbered) close();
+                if (!cur) cur = fresh();
+                if (numbered) cur.numbered = true;
+                q = plainOf(q);
+                const pm = q.match(rePts);
+                if (pm) { cur.pts = +pm[1]; q = q.replace(rePts, " ").trim(); }
+                if (q) cur.q.push(q);
+            }
+            close();
+            if (els.length) pages.push(els);
+        }
+        return { title, pages, warnings };
+    }
+    function parseTaskJson(j) {
+        const warnings = [];
+        let pagesIn = Array.isArray(j) ? [j] : (j.pages || (j.questions ? [j.questions] : []));
+        if (pagesIn && !Array.isArray(pagesIn)) pagesIn = Object.keys(pagesIn).sort((a, b) => a - b).map(k => pagesIn[k]);
+        if (pagesIn.length && !Array.isArray(pagesIn[0])) pagesIn = [pagesIn];
+        const pages = pagesIn.map(pg => (pg || []).map(e => {
+            const t = String(e.type || "").toLowerCase();
+            const content = String(e.content ?? e.question ?? e.text ?? "");
+            const pts = Number(e.points ?? e.score) || null;
+            const opts = (e.options || e.answers || []).map(o => ({ text: String(typeof o === "object" ? (o.text ?? "") : o), type: "text" }));
+            let corr = e.correctAnswer ?? e.correct ?? e.right;
+            if (corr !== undefined && !Array.isArray(corr)) corr = [corr];
+            const idx = (corr || []).map(c => typeof c === "number" ? c : opts.findIndex(o => o.text === String(c))).filter(i => i >= 0 && i < opts.length);
+            if (opts.length >= 2 && !/^(text|info|textarea|free|open)/.test(t)) {
+                const multi = /multi/.test(t) || idx.length > 1;
+                const el = { type: multi ? "multichoice" : "choice", content, points: pts || 1, options: opts, imageBase64: null };
+                if (!idx.length) warnings.push(`«${content.slice(0, 30)}»: не указан правильный ответ`);
+                if (multi) el.correctAnswers = new Set(idx.length ? idx : [0]); else el.correctIndex = idx.length ? idx[0] : 0;
+                return el;
+            }
+            if (/^(textarea|free|open|answer)/.test(t) || e.correctText != null) return { type: "textarea", content, points: pts || 1, correctText: e.correctText != null ? String(e.correctText) : undefined, imageBase64: null };
+            return { type: "text", content, points: 0, imageBase64: null };
+        }).filter(e => e.content || e.options)).filter(p => p.length);
+        return { title: String(j.title || j.name || ""), pages, warnings };
+    }
+    async function importTaskFromFile(file) {
+        try {
+            const text = await readTaskFile(file);
+            const res = parseTaskText(text);
+            const count = res.pages.reduce((a, p) => a + p.length, 0);
+            if (!count) { showToast("В файле не нашлось заданий. Нажмите (?) — там описан формат", true); return; }
+            let replace = true;
+            if (pagesStore.some(p => p.length)) replace = confirm("В конструкторе уже есть элементы.\nОК — заменить их, Отмена — добавить в конец.");
+            if (replace) pagesStore = res.pages; else pagesStore.push(...res.pages);
+            const tn = document.getElementById("taskName");
+            if (res.title && tn && !tn.value.trim()) tn.value = res.title;
+            renderConstructorUI();
+            showToast(`Распознано: страниц ${res.pages.length}, элементов ${count}` + (res.warnings.length ? `. Проверьте ответы: ${res.warnings.length}` : ""), res.warnings.length > 0);
+            if (res.warnings.length) console.warn("Импорт:", res.warnings);
+        } catch (e) {
+            console.error("import:", e);
+            const m = String(e && e.message || "");
+            showToast(m === "format" ? "Этот формат не читается. Сохраните файл как .docx или .txt" : m === "no-ds" ? "Браузер не умеет распаковывать .docx — используйте .txt" : "Не удалось прочитать файл", true);
+        }
+    }
+    (function setupImportUI() {
+        const btn = document.getElementById("importFileBtn"), inp = document.getElementById("importFileInput"), help = document.getElementById("importHelp");
+        btn?.addEventListener("click", () => inp.click());
+        inp?.addEventListener("change", () => { const f = inp.files && inp.files[0]; inp.value = ""; if (f) importTaskFromFile(f); });
+        document.getElementById("importHelpBtn")?.addEventListener("click", () => help.classList.toggle("hidden"));
+        document.getElementById("importSampleBtn")?.addEventListener("click", () => {
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob(["\uFEFF" + IMPORT_SAMPLE], { type: "text/plain;charset=utf-8" }));
+            a.download = "obrazec-zadaniya.txt"; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        });
+    })();
 
     /* ===== КОНСТРУКТОР ===== */
     let pagesStore = [[]];
@@ -4581,11 +5418,15 @@
         (pagesStore[pageIdx] || []).forEach((el, elemIdx) => {
             const elemCard = document.createElement("div");
             elemCard.className = "bg-gray-50 rounded-lg p-3 border mb-3";
-            const typeLabel = el.type==='text'?'📄 Текст':el.type==='choice'?'🔘 Один ответ':el.type==='multichoice'?'☑️ Несколько ответов':'✏️ Свободный ответ';
+            const typeLabel = el.type==='text'?'<i class="fas fa-file-lines"></i> Текст':el.type==='choice'?'<i class="fas fa-circle-dot"></i> Один ответ':el.type==='multichoice'?'<i class="fas fa-square-check"></i> Несколько ответов':'<i class="fas fa-pen"></i> Свободный ответ';
             elemCard.innerHTML = `
-                <div class="flex justify-between items-center mb-2">
+                <div class="flex justify-between items-center mb-2 gap-2">
                     <span class="font-medium text-sm">${typeLabel}</span>
-                    <button class="delete-elem text-red-500 text-xs font-bold px-2 py-1 rounded hover:bg-red-50">✖ Удалить</button>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" class="mv-btn move-up" title="Выше"${pageIdx===0&&elemIdx===0?' disabled':''}><i class="fas fa-arrow-up"></i></button>
+                        <button type="button" class="mv-btn move-down" title="Ниже"${pageIdx===pagesStore.length-1&&elemIdx===pagesStore[pageIdx].length-1?' disabled':''}><i class="fas fa-arrow-down"></i></button>
+                        <button class="delete-elem text-red-500 text-xs font-bold px-2 py-1 rounded hover:bg-red-50"><i class="fas fa-xmark"></i> Удалить</button>
+                    </div>
                 </div>
                 <div class="mb-2"><label class="text-xs font-medium text-gray-500">Баллы:</label><input class="elem-points w-20 border rounded-lg p-1 ml-2 text-sm" type="number" value="${el.points||(el.type==='text'?0:1)}" min="0"></div>
                 <textarea class="elem-content w-full border rounded-lg p-2 text-sm mb-2" rows="2" placeholder="Текст вопроса...">${escapeHtml(el.content||'')}</textarea>`;
@@ -4598,14 +5439,24 @@
                 elemCard.innerHTML += `<div class="mt-2"><label class="text-xs font-medium text-gray-600">Варианты:</label><div class="options-list mt-1"></div><button class="add-option-btn text-blue-600 text-xs mt-1 font-medium hover:underline">+ Добавить вариант</button></div>${!isMulti?'<div class="mt-2"><label class="text-xs font-medium text-gray-600">Правильный:</label><select class="elem-correct border rounded-lg p-1 ml-2 text-sm"></select></div>':''}`;
             }
             if (el.imageBase64) {
-                elemCard.innerHTML += `<div class="mt-2"><img src="${el.imageBase64}" class="preview-img max-h-24 rounded-lg cursor-pointer border"><br><button class="remove-photo-btn text-red-400 text-xs mt-1">✖ Удалить фото</button></div>`;
+                elemCard.innerHTML += `<div class="mt-2"><img src="${el.imageBase64}" class="preview-img max-h-24 rounded-lg cursor-pointer border"><br><button class="remove-photo-btn text-red-400 text-xs mt-1"><i class="fas fa-xmark"></i> Удалить фото</button></div>`;
             }
-            elemCard.innerHTML += `<div class="mt-2"><button class="add-photo-btn text-blue-600 text-xs font-medium hover:underline">🖼 Добавить изображение</button><input type="file" accept="image/*" class="photo-file hidden"></div>`;
+            elemCard.innerHTML += `<div class="mt-2"><button class="add-photo-btn text-blue-600 text-xs font-medium hover:underline"><i class="fas fa-image"></i> Добавить изображение</button><input type="file" accept="image/*" class="photo-file hidden"></div>`;
             container.appendChild(elemCard);
 
             elemCard.querySelector('.elem-content')?.addEventListener('input', e => { pagesStore[pageIdx][elemIdx].content = e.target.value; });
             elemCard.querySelector('.elem-points')?.addEventListener('input', e => { pagesStore[pageIdx][elemIdx].points = parseInt(e.target.value)||0; });
             elemCard.querySelector('.elem-correct-text')?.addEventListener('input', e => { pagesStore[pageIdx][elemIdx].correctText = e.target.value; });
+            elemCard.querySelector('.move-up')?.addEventListener('click', () => {
+                const arr = pagesStore[pageIdx];
+                if (elemIdx > 0) { [arr[elemIdx - 1], arr[elemIdx]] = [arr[elemIdx], arr[elemIdx - 1]]; renderPageElements(pageIdx); }
+                else if (pageIdx > 0) { pagesStore[pageIdx - 1].push(arr.splice(0, 1)[0]); renderConstructorUI(); }
+            });
+            elemCard.querySelector('.move-down')?.addEventListener('click', () => {
+                const arr = pagesStore[pageIdx];
+                if (elemIdx < arr.length - 1) { [arr[elemIdx + 1], arr[elemIdx]] = [arr[elemIdx], arr[elemIdx + 1]]; renderPageElements(pageIdx); }
+                else if (pageIdx < pagesStore.length - 1) { pagesStore[pageIdx + 1].unshift(arr.splice(elemIdx, 1)[0]); renderConstructorUI(); }
+            });
             elemCard.querySelector('.delete-elem')?.addEventListener('click', () => {
                 pagesStore[pageIdx].splice(elemIdx, 1);
                 if (pagesStore[pageIdx].length===0 && pagesStore.length>1) { pagesStore.splice(pageIdx,1); renderConstructorUI(); }
@@ -4641,10 +5492,10 @@
                         optDiv.innerHTML=`<div style="display:flex;gap:5px;align-items:center;margin-bottom:5px;flex-wrap:wrap;">
                             ${isMulti?`<input type="checkbox" class="correct-checkbox w-4 h-4" ${el.correctAnswers.has(optIdx)?'checked':''}>`:''}
                             <button class="opt-type-text text-xs px-2 py-0.5 rounded-lg font-bold" style="${optType==='text'?'background:#1862CF;color:white':'background:#f1f5f9;color:#64748b'}">Текст</button>
-                            <button class="opt-type-img text-xs px-2 py-0.5 rounded-lg font-bold" style="${optType==='image'?'background:#1862CF;color:white':'background:#f1f5f9;color:#64748b'}">🖼 Фото</button>
-                            <button class="remove-option text-red-400 text-xs font-bold ml-auto">✖</button>
+                            <button class="opt-type-img text-xs px-2 py-0.5 rounded-lg font-bold" style="${optType==='image'?'background:#1862CF;color:white':'background:#f1f5f9;color:#64748b'}"><i class="fas fa-image"></i> Фото</button>
+                            <button class="remove-option text-red-400 text-xs font-bold ml-auto"><i class="fas fa-xmark"></i></button>
                         </div>
-                        <div class="opt-content-area">${optType==='image'?(opt.image?`<img src="${opt.image}" style="max-height:70px;border-radius:8px;margin-bottom:4px;display:block;"><button class="opt-remove-img text-red-400 text-xs">✖ Удалить фото</button>`:`<button class="opt-add-img text-blue-600 text-sm">🖼 Выбрать фото</button><input type="file" accept="image/*" class="opt-img-file hidden">`):`<input type="text" class="option-text w-full border rounded-lg p-1.5 text-sm" placeholder="Текст варианта..." value="${escapeHtml(opt.text||'')}"> `}</div>`;
+                        <div class="opt-content-area">${optType==='image'?(opt.image?`<img src="${opt.image}" style="max-height:70px;border-radius:8px;margin-bottom:4px;display:block;"><button class="opt-remove-img text-red-400 text-xs"><i class="fas fa-xmark"></i> Удалить фото</button>`:`<button class="opt-add-img text-blue-600 text-sm"><i class="fas fa-image"></i> Выбрать фото</button><input type="file" accept="image/*" class="opt-img-file hidden">`):`<input type="text" class="option-text w-full border rounded-lg p-1.5 text-sm" placeholder="Текст варианта..." value="${escapeHtml(opt.text||'')}"> `}</div>`;
                         optionsList.appendChild(optDiv);
                         optDiv.querySelector('.option-text')?.addEventListener('input',e=>{el.options[optIdx].text=e.target.value;});
                         optDiv.querySelector('.opt-type-text')?.addEventListener('click',()=>{el.options[optIdx]={...opt,type:'text',image:null};buildOptions();});
@@ -4673,13 +5524,18 @@
     function renderConstructorUI() {
         const container = document.getElementById("pagesContainer");
         if (!container) return;
+        const keepScroll = container.scrollTop;
         container.innerHTML = "";
         pagesStore.forEach((page, pageIdx) => {
             const pageDiv = document.createElement("div");
             pageDiv.className = "border-2 border-blue-200 rounded-xl p-4 bg-white mb-4";
             pageDiv.innerHTML = `<div class="flex justify-between items-center mb-3">
                 <span class="font-bold text-blue-700">Страница ${pageIdx+1}</span>
-                <button class="delete-page text-red-500 text-sm font-semibold hover:underline">Удалить страницу</button>
+                <div class="flex items-center gap-2">
+                    <button type="button" class="mv-btn move-page-up" title="Страницу выше"${pageIdx===0?' disabled':''}><i class="fas fa-arrow-up"></i></button>
+                    <button type="button" class="mv-btn move-page-down" title="Страницу ниже"${pageIdx===pagesStore.length-1?' disabled':''}><i class="fas fa-arrow-down"></i></button>
+                    <button class="delete-page text-red-500 text-sm font-semibold hover:underline">Удалить</button>
+                </div>
             </div>
             <div id="page-${pageIdx}-elements" class="space-y-2 mb-3"></div>
             <div class="flex gap-2 mt-2 flex-wrap">
@@ -4690,6 +5546,8 @@
             </div>`;
             container.appendChild(pageDiv);
             renderPageElements(pageIdx);
+            pageDiv.querySelector('.move-page-up').onclick = () => { if (pageIdx > 0) { [pagesStore[pageIdx - 1], pagesStore[pageIdx]] = [pagesStore[pageIdx], pagesStore[pageIdx - 1]]; renderConstructorUI(); } };
+            pageDiv.querySelector('.move-page-down').onclick = () => { if (pageIdx < pagesStore.length - 1) { [pagesStore[pageIdx + 1], pagesStore[pageIdx]] = [pagesStore[pageIdx], pagesStore[pageIdx + 1]]; renderConstructorUI(); } };
             pageDiv.querySelector('.delete-page').onclick = () => {
                 pagesStore.splice(pageIdx,1);
                 if(pagesStore.length===0) pagesStore=[[]];
@@ -4706,6 +5564,7 @@
                 };
             });
         });
+        container.scrollTop = keepScroll;
     }
 
 
@@ -4822,7 +5681,7 @@
                     }
                 }
 
-                showToast("✅ Задание опубликовано!");
+                showToast("Задание опубликовано!");
                 pagesStore = [[]];
                 renderConstructorUI();
                 document.getElementById("taskName").value = "";
@@ -5002,7 +5861,7 @@
                 await db.collection("avatars").doc(currentUserObj.uid).set({ url: re.target.result, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
                 currentAvatarUrl = re.target.result;
                 setAvatarEl(document.getElementById("profileAvatar"), currentAvatarUrl, userDisplayName.charAt(0).toUpperCase(), playerInventory.equipped?.frame);
-                showToast("✅ Аватар обновлён!");
+                showToast("Аватар обновлён!");
             } catch(err) { showToast("Ошибка: " + err.message, true); }
         };
         reader.readAsDataURL(file);
@@ -5044,32 +5903,34 @@
             if (awardsSnap?.forEach) awardsSnap.forEach(d=>awardIds.add(d.data().awardId));
 
             // Круглая аватарка с рамкой
-            const avatarStyle = (frame ? frame.css : '') + 'border-radius:50%;overflow:hidden;width:92px;height:92px;display:flex;align-items:center;justify-content:center;background:#dbeafe;margin:' + (bannerUrl ? '-58px' : '18px') + ' auto 10px;position:relative;';
+            const avatarStyle = (frame ? frame.css : '') + 'border-radius:50%;overflow:hidden;width:92px;height:92px;display:flex;align-items:center;justify-content:center;background:#dbeafe;margin:-48px auto 10px;position:relative;';
             const avatarInner = avatarUrl
                 ? `<img src="${avatarUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`
                 : `<span style="font-size:2.1rem;font-weight:800;color:#1862CF;">${initial}</span>`;
 
             const classesStr = Array.isArray(uData.class) ? uData.class.join(', ') : (uData.class||'');
 
-            const bannerHtml = bannerUrl ? `
-                <div style="position:relative;margin:0 -20px;height:130px;overflow:hidden;">
-                    <img src="${bannerUrl}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
-                    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,0.12) 35%,rgba(255,255,255,0.8) 76%,#fff 100%);"></div>
-                </div>` : '';
-
+            const chips = AWARDS_CATALOG.filter(a=>awardIds.has(a.id)).map(a=>`<span style="background:#fef9c3;border-radius:100px;padding:5px 11px;font-size:0.75rem;font-weight:700;color:#92400e;"><i class="fas ${awardIcon(a)}" style="margin-right:4px"></i>${a.title}</span>`).join('');
+            const cover = bannerUrl
+                ? `<div style="position:relative;height:130px;overflow:hidden;"><img src="${bannerUrl}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,0.10) 40%,rgba(255,255,255,0.85) 82%,#fff 100%);" class="pp-fade"></div></div>`
+                : `<div class="pp-cover-plain" style="height:78px;background:linear-gradient(135deg,#bfdbfe,#dbeafe 60%,#eff6ff);"></div>`;
             content.innerHTML = `
-                ${bannerHtml}
-                <div style="${avatarStyle}">${avatarInner}</div>
-                <h3 style="font-weight:900;font-size:1.2rem;color:#0f172a;text-align:center;">${escapeHtml(name)}${badgeEmoji?' '+escapeHtml(badgeEmoji):''}</h3>
-                ${titleText?`<div style="font-size:0.82rem;color:#8b5cf6;font-weight:700;margin-top:3px;text-align:center;">${titleText}</div>`:''}
-                <div style="font-size:0.82rem;color:#64748b;margin-top:5px;text-align:center;">${uData.role==='mentor'?'👨‍🏫 Наставник':'🎓 Ученик'}${classesStr?' · '+escapeHtml(classesStr):''}</div>
-                ${uData.school?`<div style="margin-top:8px;text-align:center;"><span class="school-badge"><i class="fas fa-school text-xs"></i>${escapeHtml(uData.school)}</span></div>`:''}
-                ${awardIds.size > 0 ? `
-                <div style="margin-top:18px;">
-                    <div style="font-size:0.75rem;font-weight:800;color:#92400e;text-align:center;margin-bottom:8px;">🏅 Достижения (${awardIds.size})</div>
-                    <div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;">
-                        ${AWARDS_CATALOG.filter(a=>awardIds.has(a.id)).map(a=>`<span style="background:#fef9c3;border-radius:100px;padding:4px 10px;font-size:0.75rem;font-weight:700;color:#92400e;">${a.emoji} ${a.title}</span>`).join('')}
+                <div class="pp-card" style="padding:0;overflow:hidden;margin-top:6px;">
+                    ${cover}
+                    <div style="padding:0 18px 20px;">
+                        <div style="${avatarStyle}">${avatarInner}</div>
+                        <h3 style="font-weight:900;font-size:1.25rem;color:#0f172a;text-align:center;line-height:1.25;overflow-wrap:anywhere;" class="pp-name">${escapeHtml(name)}${badgeEmoji?' '+escapeHtml(badgeEmoji):''}</h3>
+                        ${titleText?`<div style="font-size:0.85rem;color:#8b5cf6;font-weight:700;margin-top:4px;text-align:center;overflow-wrap:anywhere;">${titleText}</div>`:''}
+                        <div class="pp-sub" style="font-size:0.85rem;color:#64748b;margin-top:6px;text-align:center;">${uData.role==='mentor'?'<i class="fas fa-chalkboard-user"></i> Наставник':'<i class="fas fa-graduation-cap"></i> Ученик'}${classesStr?' · '+escapeHtml(classesStr):''}</div>
                     </div>
+                </div>
+                ${uData.school?`<div class="pp-card" style="display:flex;align-items:center;gap:14px;text-align:left;">
+                    <div style="width:44px;height:44px;border-radius:14px;background:#eff6ff;color:#1862CF;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;" class="pp-ic"><i class="fas fa-school"></i></div>
+                    <div style="min-width:0;"><div class="pp-sub" style="font-size:0.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8;">Школа</div><div class="pp-school" style="font-weight:800;color:#1862CF;overflow-wrap:anywhere;">${escapeHtml(uData.school)}</div></div>
+                </div>`:''}
+                ${awardIds.size > 0 ? `<div class="pp-card">
+                    <div style="font-size:0.8rem;font-weight:800;color:#92400e;text-align:center;margin-bottom:10px;" class="pp-ach"><i class="fas fa-medal"></i> Достижения (${awardIds.size})</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">${chips}</div>
                 </div>` : ''}
             `;
         } catch(err) { content.innerHTML = `<div style="color:#ef4444;padding:2rem;text-align:center;">Ошибка: ${err.message}</div>`; }
@@ -5147,7 +6008,7 @@
             await db.collection("banners").doc(uid).set({ url, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
             if (!currentUserObj || currentUserObj.uid !== uid) return;
             currentBannerUrl = url; applyBanner();
-            showToast("✅ Баннер обновлён");
+            showToast("Баннер обновлён");
         } catch (err) { console.error("banner save:", err); showToast("Баннер не сохранён: " + bannerErrorText(err), true); }
     });
     document.getElementById("removeBannerBtn")?.addEventListener("click", async () => {
@@ -5392,6 +6253,77 @@
     });
     $e("emailCodeInput").addEventListener("keydown", e => { if (e.key === "Enter") $e("emailConfirmBtn").click(); });
  
+
+
+    /* ===== Полноэкранные окна + стеклянная кнопка «назад» ===== */
+    (function setupFullscreenModals() {
+        const ids = ["aboutModal","mentorTaskModal","sendNotifModal","customizeModal","attemptsHistoryModal","publicProfileModal","settingsModal","awardsModal","certModal","qrShowModal"];
+        const isCloseBtn = b => {
+            const t = (b.textContent || "").trim();
+            return /close/i.test(b.id || "") || /^[×✕✖xX]$/.test(t) || !!b.querySelector(".fa-times, .fa-xmark");
+        };
+        ids.forEach(id => {
+            const ov = document.getElementById(id);
+            const panel = ov && ov.firstElementChild;
+            if (!ov || !panel) return;
+            ov.classList.add("fs-modal", "fs-win");
+            ov.classList.remove("backdrop-blur-sm", "items-end", "items-center", "justify-center", "p-4", "bg-black/50", "bg-black/60");
+            panel.classList.add("fs-panel");
+            panel.classList.remove("rounded-t-3xl", "rounded-3xl", "max-w-lg", "max-w-sm", "animate-fade-slide-up", "animate-scale-in", "bg-white");
+            const heading = panel.querySelector("h1,h2,h3");
+            const closers = [...panel.querySelectorAll("button")].filter(isCloseBtn);
+            // первая подходящая кнопка закрытия в верхней части окна становится «назад»
+            const topCloser = closers.find(b => { const r = b.closest(".fs-panel > *"); return r === panel.firstElementChild || (heading && r && r.contains(heading)); }) || closers[0] || null;
+
+            const head = document.createElement("div");
+            head.className = "fs-head";
+            const back = document.createElement("button");
+            back.type = "button"; back.className = "glass-back"; back.setAttribute("aria-label", "Назад");
+            back.innerHTML = '<i class="fas fa-arrow-left"></i>';
+            const title = document.createElement("div");
+            title.className = "fs-title";
+            const syncTitle = () => { title.textContent = heading ? heading.textContent.trim() : ""; };
+            syncTitle();
+            if (heading) {
+                new MutationObserver(syncTitle).observe(heading, { childList: true, characterData: true, subtree: true });
+                // заголовок и старый крестик скрываем (прячем всю старую шапку, если в ней больше ничего нет)
+                const row = heading.closest(".fs-panel > *");
+                heading.style.display = "none";
+                if (topCloser) topCloser.style.display = "none";
+                if (row && row !== heading) {
+                    const visible = [...row.children].some(c => c.style.display !== "none" && c.textContent.trim() !== "" || c.querySelector && c.querySelector("img,canvas,input,select,textarea,button:not([style*='display: none'])") && c.style.display !== "none");
+                    if (!visible) row.style.display = "none";
+                }
+            } else if (topCloser) topCloser.style.display = "none";
+            back.addEventListener("click", () => { if (topCloser) topCloser.click(); else ov.classList.add("hidden"); });
+            head.append(back, title);
+            panel.prepend(head);
+        });
+        // стеклянная линза на все круглые кнопки «назад»
+        const lensAll = () => document.querySelectorAll(".glass-back").forEach(b => { if (LENS_OK) applyLens(b, "backLens" + Math.round(b.offsetWidth)); });
+        lensAll();
+        window.addEventListener("load", lensAll);
+    })();
+
+    /* ===== Тема: светлая / тёмная (сохраняется в браузере) ===== */
+    (function setupTheme() {
+        const root = document.documentElement, seg = document.getElementById("themeSeg");
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const sync = () => {
+            const dark = root.classList.contains("dark");
+            seg?.querySelectorAll("button").forEach(b => { const on = (b.dataset.theme === "dark") === dark; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+            if (meta) meta.setAttribute("content", dark ? "#0d1320" : "#e8edf5");
+        };
+        window.setTheme = function (t) {
+            root.classList.add("theme-anim");
+            root.classList.toggle("dark", t === "dark");
+            try { localStorage.setItem("kz-theme", t); } catch (_) {}
+            sync();
+            clearTimeout(window.__themeT); window.__themeT = setTimeout(() => root.classList.remove("theme-anim"), 450);
+        };
+        seg?.addEventListener("click", e => { const b = e.target.closest("button[data-theme]"); if (b) { setTheme(b.dataset.theme); if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {} } });
+        sync();
+    })();
 
     /* ===== ВХОД ПО QR (только телефоны) ===== */
     async function qrSignIn(token) {
