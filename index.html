@@ -4,8 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Казбэк Learn</title>
-    <meta name="theme-color" content="#e8edf5">
-    <script>try{if(localStorage.getItem("kz-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
     <link rel="icon" type="image/png" href="img1/favicon.png">
     <link rel="shortcut icon" href="img1/favicon.png">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -508,6 +506,14 @@
         .imp-sample { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px; background:#1862CF; color:#fff; font-weight:700; font-size:.8rem; }
         .mv-btn { width:30px; height:30px; border-radius:50%; background:#eef2ff; color:#1862CF; display:inline-flex; align-items:center; justify-content:center; font-size:.78rem; flex-shrink:0; }
         .mv-btn:disabled { opacity:.3; } .mv-btn:active:not(:disabled) { transform:scale(.88); }
+        .sort-opt { width:100%; display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:18px; background:#f1f5f9; color:#334155; font-weight:700; font-size:.95rem; text-align:left; transition:background .2s, color .2s, transform .15s; }
+        .sort-opt:active { transform:scale(.98); }
+        .sort-opt > i:first-child { width:20px; text-align:center; color:#64748b; }
+        .sort-opt span { flex:1; }
+        .sort-opt .sort-ck { opacity:0; transform:scale(.5); transition:opacity .2s, transform .25s cubic-bezier(.34,1.56,.64,1); }
+        .sort-opt.on { background:#eaf1ff; color:#1862CF; }
+        .sort-opt.on > i:first-child { color:#1862CF; }
+        .sort-opt.on .sort-ck { opacity:1; transform:scale(1); }
         .kz-link { color:#1862CF; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
         .notif-body, .info-block, .elem-question { overflow-wrap:anywhere; }
         .article-body img { max-width:100%; border-radius:12px; margin:8px 0; }
@@ -1110,7 +1116,7 @@
             background: #1862CF; flex-shrink: 0; margin-top: 6px;
         }
 
-        /* Строка ученика в модалке учителя */
+        /* Строка простолюдина в модалке учителя */
         .mentor-student-row {
             display: flex;
             align-items: center;
@@ -1206,7 +1212,9 @@
         .task-fs-title { text-align: left !important; font-family: inherit !important; font-size: 1.35rem !important; font-weight: 800 !important; color: #0b1b3a !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .progress-bar-container { background: transparent !important; padding: 4px 16px 10px !important; }
         .progress-track, .progress-labels { display: none !important; }
-        .seg-bar { display: flex; gap: 10px; }
+        .seg-bar { display: block; }
+        .seg1 { height: 14px; border-radius: 99px; background: #d6e4fb; position: relative; overflow: hidden; }
+        .seg1 i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px; background: #1862CF; transition: width .55s cubic-bezier(.22,1,.36,1); }
         .seg { flex: 1; height: 14px; border-radius: 99px; background: #d6e4fb; position: relative; overflow: hidden; }
         .seg::before { content: ''; position: absolute; inset: 0; border-radius: 99px; background: #1862CF; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.22,1,.36,1); }
         .seg.on::before { transform: scaleX(1); }
@@ -1218,6 +1226,15 @@
         .task-fs-content { padding: 8px 16px 24px !important; gap: 14px !important; }
         .task-fs-footer { margin: 0 14px max(14px, env(safe-area-inset-bottom)); padding: 10px !important; background: #fff !important; border-top: none !important; border-radius: 34px; box-shadow: 0 8px 30px rgba(15,23,42,.10); gap: 10px !important; }
         .page-counter-label { display: none !important; }
+        /* нижняя панель — жидкое стекло, контент уходит под неё */
+        .task-fs-footer { position:absolute !important; left:0; right:0; bottom:0; z-index:6; background:rgba(255,255,255,.34) !important;
+            -webkit-backdrop-filter:blur(14px) saturate(150%) !important; backdrop-filter:blur(14px) saturate(150%) !important;
+            border:1px solid rgba(255,255,255,.7) !important; box-shadow:0 10px 32px rgba(15,23,42,.14), inset 1.5px 1.5px 1px rgba(255,255,255,.95), inset -1px -1px 1px rgba(255,255,255,.5) !important; }
+        .task-fs-content { padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important; }
+        .btn-prev { background:rgba(255,255,255,.5) !important; color:#1862CF !important; border:1px solid rgba(255,255,255,.8) !important; box-shadow:inset 1px 1px 1px rgba(255,255,255,.95), 0 2px 8px rgba(24,98,207,.10) !important; }
+        .btn-prev:disabled { background:rgba(255,255,255,.28) !important; color:#9ca3af !important; box-shadow:none !important; }
+        .btn-next { background:linear-gradient(135deg, rgba(24,98,207,.84), rgba(42,116,230,.70)) !important; border:1px solid rgba(255,255,255,.4) !important; box-shadow:inset 1px 1px 1px rgba(255,255,255,.55), 0 6px 16px rgba(24,98,207,.28) !important; }
+        .btn-finish { background:linear-gradient(135deg, rgba(16,185,129,.86), rgba(5,150,105,.72)) !important; border:1px solid rgba(255,255,255,.4) !important; box-shadow:inset 1px 1px 1px rgba(255,255,255,.55), 0 6px 16px rgba(16,185,129,.28) !important; }
         .btn-prev, .btn-next, .btn-finish { flex: 1; justify-content: center; height: 58px; border-radius: 24px !important; font-size: 1.12rem !important; font-weight: 800 !important; padding: 0 !important; }
         .btn-prev i, .btn-next i, .btn-finish i { display: none; }
         .btn-prev { background: #eaf1ff !important; color: #1862CF !important; }
@@ -1269,6 +1286,8 @@
         .fs-modal > .fs-panel > .fs-head { max-width:none; width:calc(100% + 32px); margin:0 -16px 6px !important; padding:max(12px, env(safe-area-inset-top)) max(16px, calc((100vw - 640px) / 2)) 12px !important; background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%); box-shadow:0 1px 0 rgba(255,255,255,.7), 0 2px 12px rgba(0,0,0,.05); border-bottom:1px solid rgba(255,255,255,.55); }
         .fs-title { font-weight:800; font-size:1.5rem; color:#0b1b3a; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
         .fs-panel > .fs-body, .fs-modal .fs-panel [class*="overflow-y-auto"] { max-height:none !important; }
+        .fs-modal .fs-panel > * { flex-shrink:0; }
+        .fs-modal .fs-panel [class*="overflow-y-auto"] { overflow:visible !important; flex:none !important; max-height:none !important; }
         .fs-panel .fs-card { background:#fff; border-radius:28px; padding:20px; box-shadow:0 6px 24px rgba(24,98,207,.07); }
     </style>
 </head>
@@ -1365,170 +1384,6 @@
             padding:52px 44px; box-shadow:-8px 0 40px rgba(24,98,207,0.1);
         }
     }
-
-        /* ===================== ТЁМНАЯ ТЕМА ===================== */
-        .theme-seg { display:flex; gap:4px; background:#eef2fb; border-radius:999px; padding:4px; }
-        .theme-seg button { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:11px 10px; font-weight:700; font-size:.9rem; color:#64748b; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
-        .theme-seg button.on { background:#fff; color:#1862CF; box-shadow:0 2px 10px rgba(24,98,207,.14); }
-        html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .3s ease, color .3s ease, border-color .3s ease !important; }
-
-        html.dark { color-scheme: dark; }
-        html.dark body, html.dark body.bg-gray-50 { background-color:#0d1320 !important; color:#e6ecf8; }
-        html.dark .pages-dots, html.dark #feedbackModal .modal-header { background:#172033 !important; border-color:#26324d !important; }
-        /* Tailwind-цвета */
-        html.dark .bg-white { background-color:#172033 !important; }
-        html.dark .bg-white\/90 { background-color:rgba(23,32,51,.9) !important; }
-        html.dark .bg-gray-50 { background-color:#1b2538 !important; }
-        html.dark .bg-gray-100 { background-color:#222e46 !important; }
-        html.dark .bg-gray-200 { background-color:#2b3855 !important; }
-        html.dark .bg-blue-50 { background-color:rgba(79,140,240,.15) !important; }
-        html.dark .bg-blue-100 { background-color:rgba(79,140,240,.24) !important; }
-        html.dark .bg-amber-50 { background-color:rgba(245,158,11,.14) !important; }
-        html.dark .bg-purple-50 { background-color:rgba(139,92,246,.16) !important; }
-        html.dark .bg-red-50 { background-color:rgba(239,68,68,.14) !important; }
-        html.dark .hover\:bg-gray-50:hover, html.dark .hover\:bg-gray-100:hover, html.dark .hover\:bg-white:hover { background-color:#26324d !important; }
-        html.dark .hover\:bg-gray-200:hover { background-color:#303f60 !important; }
-        html.dark .hover\:bg-blue-50:hover, html.dark .hover\:bg-blue-100:hover { background-color:rgba(79,140,240,.26) !important; }
-        html.dark .hover\:bg-red-50:hover, html.dark .hover\:bg-red-100:hover { background-color:rgba(239,68,68,.22) !important; }
-        html.dark .text-gray-900, html.dark .text-gray-800 { color:#eef2fb !important; }
-        html.dark .text-gray-700 { color:#d3dcee !important; }
-        html.dark .text-gray-600 { color:#b4c1db !important; }
-        html.dark .text-gray-500 { color:#9fb0cc !important; }
-        html.dark .text-gray-400 { color:#7f8fb0 !important; }
-        html.dark .text-gray-300 { color:#5f6f91 !important; }
-        html.dark .text-blue-700, html.dark .text-blue-600, html.dark .text-blue-500, html.dark .text-blue-400, html.dark .hover\:text-blue-600:hover { color:#7db1ff !important; }
-        html.dark .text-amber-700, html.dark .text-amber-800 { color:#fbbf24 !important; }
-        html.dark .text-purple-600, html.dark .text-purple-700, html.dark .text-indigo-600 { color:#c4a8ff !important; }
-        html.dark .text-orange-600 { color:#fb923c !important; }
-        html.dark .border-gray-100 { border-color:#242f4a !important; }
-        html.dark .border-gray-200 { border-color:#2d3a5a !important; }
-        html.dark .border-blue-200, html.dark .border-blue-300 { border-color:rgba(79,140,240,.45) !important; }
-        html.dark .border-amber-200 { border-color:rgba(245,158,11,.4) !important; }
-        html.dark .border-purple-200 { border-color:rgba(139,92,246,.4) !important; }
-        html.dark input:not([type=checkbox]):not([type=radio]):not([type=file]), html.dark textarea, html.dark select { background-color:#101827; color:#e6ecf8; border-color:#2d3a5a; }
-        html.dark input::placeholder, html.dark textarea::placeholder { color:#6f7f9f; }
-        html.dark hr { border-color:#26324d; }
-        /* лого и шапка */
-        html.dark img[src$="logo.png"] { filter:brightness(0) invert(.94) !important; }
-        html.dark .white-header { background:rgba(15,22,36,.82) !important; box-shadow:0 1px 0 rgba(255,255,255,.04), 0 2px 12px rgba(0,0,0,.25) !important; border-bottom:1px solid rgba(255,255,255,.06) !important; }
-        html.dark .bottom-nav { background:rgba(15,22,36,.9) !important; border-left-color:rgba(255,255,255,.07) !important; }
-        @media (max-width: 767px) {
-            html.dark.glass-refract .bottom-nav { background:rgba(18,26,42,.22) !important; border:1px solid rgba(255,255,255,.16) !important; box-shadow:0 12px 34px rgba(0,0,0,.45), inset 1.5px 1.5px 1px rgba(255,255,255,.22), inset -1px -1px 1px rgba(255,255,255,.08) !important; }
-            html.dark:not(.glass-refract) .bottom-nav { background:rgba(18,26,42,.55) !important; border:1px solid rgba(255,255,255,.14) !important; box-shadow:0 12px 34px rgba(0,0,0,.4) !important; }
-            html.dark.glass-refract #navIndicator { background:rgba(255,255,255,.12); box-shadow:inset 1px 1px 1px rgba(255,255,255,.3), inset -1px -1px 1px rgba(255,255,255,.1), 0 2px 10px rgba(0,0,0,.3); }
-        }
-        html.dark .nav-item.active, html.dark .nav-item.nav-preview { color:#7db1ff; }
-        html.dark #navIndicator { background:rgba(125,177,255,.18); }
-        html.dark .bottom-nav .nav-item { color:#aebbd6; }
-        html.dark .bottom-nav .nav-item.active { color:#7db1ff; }
-        /* вход */
-        html.dark #authScreen { background:#0d1320 !important; }
-        html.dark #authScreen > div { background:rgba(23,32,51,.92) !important; border-color:rgba(255,255,255,.08) !important; box-shadow:0 24px 64px rgba(0,0,0,.45) !important; }
-        html.dark #authScreen > div:first-child { background:linear-gradient(180deg,#101a2e 0%,#162a50 55%,#1862CF 100%) !important; }
-        /* карточки главной */
-        html.dark #taskSwitch { background:rgba(23,32,51,.9) !important; border-color:rgba(255,255,255,.07); box-shadow:0 2px 14px rgba(0,0,0,.25); }
-        html.dark #refreshTasksBtn { background:#172033; border-color:rgba(255,255,255,.07); color:#7db1ff; box-shadow:0 2px 14px rgba(0,0,0,.25); }
-        html.dark .tcard, html.dark .ach-sum, html.dark .ach-item, html.dark .pp-card, html.dark .fs-panel .fs-card { background:#172033; box-shadow:0 6px 24px rgba(0,0,0,.28); }
-        html.dark .tcard-title, html.dark .ach-t, html.dark .ach-sum .big { color:#eef2fb; }
-        html.dark .tcard-sub, html.dark .ach-d, html.dark .ach-sum .sub { color:#9fb0cc; }
-        html.dark .tbtn.soft { background:rgba(79,140,240,.18); color:#8db9ff; }
-        html.dark .tcard .tchip, html.dark .tcard .tres, html.dark .tcard .tmini { filter:brightness(.9) saturate(.92); }
-        html.dark .tcard.expired { background:#141b2b; }
-        html.dark .tcard.expired .tcard-title { color:#7f8fb0; }
-        html.dark .tcard.expired .tchip { background:#222c42 !important; color:#7f8fb0 !important; filter:none; }
-        html.dark .tcard.expired .tchip.danger { background:rgba(239,68,68,.16) !important; color:#f87171 !important; }
-        html.dark .tcard.expired .tbtn, html.dark .tcard.expired .tmini { background:#222c42 !important; color:#7f8fb0 !important; }
-        html.dark .ach-rest { background:#26334f; }
-        html.dark .ach-item.locked .ach-ic { background:#2d3955; }
-        html.dark .ach-item.locked .ach-t { color:#8394b6; }
-        html.dark .ach-item.locked .ach-st { background:#26334f; color:#7f8fb0; }
-        html.dark .notif-card, html.dark .article-card, html.dark .task-element-card { background:#172033; border-color:#26324d; box-shadow:0 2px 10px rgba(0,0,0,.25); }
-        html.dark .notif-card.unread { background:#1a2a48; border-color:#4f8cf0; }
-        html.dark .notif-title, html.dark .notif-card.unread .notif-title { color:#e6ecf8; }
-        html.dark .notif-body { color:#a7b6d3; } html.dark .notif-time { color:#7f8fb0; }
-        html.dark .notif-icon.info { background:rgba(79,140,240,.22); color:#8db9ff; }
-        html.dark .notif-icon.alert { background:rgba(239,68,68,.2); color:#f87171; }
-        html.dark .notif-icon.success { background:rgba(16,185,129,.2); color:#34d399; }
-        html.dark .article-body { color:#c3cfe6; } html.dark .article-body h2 { color:#bcd3ff; } html.dark .article-body h3 { color:#8db9ff; }
-        html.dark .school-badge { background:rgba(79,140,240,.16); color:#8db9ff; }
-        html.dark .kz-link { color:#8db9ff; }
-        html.dark .mentor-student-row { background:#1b2538; } html.dark .mentor-student-row:hover { background:#222e46; border-color:#4f8cf0; }
-        html.dark .mentor-student-name { color:#e6ecf8; } html.dark .mentor-student-score { color:#7f8fb0; }
-        html.dark .shop-item { border-color:#2d3a5a; } html.dark .shop-item:hover { background:#1b2538; }
-        html.dark .shop-item.owned { background:rgba(34,197,94,.1); border-color:rgba(52,211,153,.5); }
-        html.dark .shop-item.equipped { background:rgba(79,140,240,.14); border-color:#4f8cf0; }
-        html.dark .popup-card { background:rgba(23,32,51,.97); border-color:rgba(255,255,255,.08); box-shadow:0 12px 40px rgba(0,0,0,.5); }
-        html.dark .popup-title { color:#eef2fb; } html.dark .popup-sub { color:#9fb0cc; }
-        html.dark .popup-icon.notif { background:rgba(79,140,240,.2); } html.dark .popup-icon.award { background:rgba(250,204,21,.16); } html.dark .popup-icon.shop { background:rgba(34,197,94,.14); }
-        html.dark .skeleton { background:linear-gradient(90deg,#172033 25%,#222e46 50%,#172033 75%); background-size:200% 100%; }
-        html.dark .expired-task { background:#141b2b; }
-        html.dark .liquid-glass, html.dark .task-card-glass, html.dark .glass-modal-card, html.dark .task-start-glass { background:rgba(23,32,51,.7) !important; border-color:rgba(255,255,255,.08) !important; }
-        /* окна на весь экран */
-        html.dark .fs-modal { background:linear-gradient(180deg,#111b30 0%,#0e1524 40%,#0c121d 100%) !important; }
-        html.dark .fs-modal > .fs-panel > .fs-head { background:rgba(15,22,36,.78); box-shadow:0 1px 0 rgba(255,255,255,.04), 0 2px 12px rgba(0,0,0,.3); border-bottom:1px solid rgba(255,255,255,.06); }
-        html.dark .fs-title { color:#eef2fb; }
-        html.dark .glass-back { color:#eef2fb; background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.16); box-shadow:0 4px 14px rgba(0,0,0,.35), inset 1.5px 1.5px 1px rgba(255,255,255,.22), inset -1px -1px 1px rgba(255,255,255,.07); }
-        html.dark #classScreen { background:linear-gradient(180deg,#111b30 0%,#0c121d 100%) !important; }
-        html.dark #classScreenTitle { color:#eef2fb; }
-        html.dark #emailBlock, html.dark [style*="background:#f0f6ff"] { background:#1a2742 !important; }
-        html.dark .theme-seg { background:#101827; }
-        html.dark .theme-seg button { color:#9fb0cc; }
-        html.dark .theme-seg button.on { background:#2a4a85; color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.3); }
-        html.dark .imp-btn { border-color:rgba(79,140,240,.5); color:#8db9ff; }
-        html.dark .imp-btn:active { background:rgba(79,140,240,.15); }
-        html.dark .imp-help, html.dark .mv-btn { background:rgba(79,140,240,.18); color:#8db9ff; }
-        html.dark .imp-help-box { background:#141d30; border-color:#26324d; color:#a7b6d3; }
-        html.dark .imp-help-box code { background:#26324d; color:#e6ecf8; }
-        /* окно задания */
-        html.dark #taskFullscreen { background:linear-gradient(180deg,#111b30 0%,#0e1524 40%,#0c121d 100%) !important; }
-        html.dark .task-fs-title { color:#eef2fb !important; }
-        html.dark .task-fs-header { background:rgba(15,22,36,.78) !important; }
-        html.dark .task-fs-footer { background:#172033 !important; box-shadow:0 8px 30px rgba(0,0,0,.45); }
-        html.dark .seg { background:#26334f; }
-        html.dark .page-dot { background:#172033 !important; color:#9fb0cc !important; box-shadow:0 2px 8px rgba(0,0,0,.3) !important; }
-        html.dark .page-dot.active { background:#1862CF !important; color:#fff !important; }
-        html.dark .page-dot.completed { color:#34d399 !important; }
-        html.dark .btn-prev { background:rgba(79,140,240,.18) !important; color:#8db9ff !important; }
-        html.dark .btn-prev:disabled { background:#222e46 !important; color:#5f6f91 !important; }
-        html.dark .progress-track { background:#26334f; } html.dark .progress-labels, html.dark .page-counter-label { color:#7f8fb0; }
-        html.dark .elem-card, html.dark .elem-card.correct-card, html.dark .elem-card.wrong-card { background:#172033 !important; box-shadow:0 6px 24px rgba(0,0,0,.3) !important; }
-        html.dark .elem-label { color:#8db9ff; }
-        html.dark .elem-question, html.dark .choice-option-text { color:#eef2fb !important; }
-        html.dark .elem-score { background:#222e46; color:#9fb0cc; }
-        html.dark .elem-score.ok { background:rgba(34,197,94,.16); color:#4ade80; }
-        html.dark .elem-score.part { background:rgba(245,158,11,.16); color:#fbbf24; }
-        html.dark .elem-score.bad { background:rgba(239,68,68,.16); color:#f87171; }
-        html.dark .choice-option { background:#1b2538 !important; border-color:#2d3a5a !important; }
-        html.dark .choice-option:hover { border-color:#4a5f8c !important; }
-        html.dark .choice-option.selected { background:rgba(79,140,240,.16) !important; border-color:#4f8cf0 !important; }
-        html.dark .choice-option.correct-opt, html.dark .choice-option.show-correct { background:rgba(34,197,94,.14) !important; border-color:#22c55e !important; }
-        html.dark .choice-option.wrong-opt { background:rgba(239,68,68,.14) !important; border-color:#ef4444 !important; }
-        html.dark .choice-option-radio { border-color:#475a82 !important; background:transparent; }
-        html.dark .textarea-ans { background:#101827 !important; border-color:#2d3a5a !important; color:#eef2fb !important; }
-        html.dark .textarea-ans:focus { border-color:#4f8cf0 !important; }
-        html.dark .info-block { background:rgba(79,140,240,.12); color:#cdd8ee; }
-        html.dark .answer-feedback.correct { background:rgba(34,197,94,.16); color:#86efac; }
-        html.dark .answer-feedback.wrong { background:rgba(239,68,68,.16); color:#fca5a5; }
-        html.dark .answer-feedback.partial { background:rgba(245,158,11,.16); color:#fcd34d; }
-        html.dark .result-percent, html.dark .result-title, html.dark .result-stat-value { color:#eef2fb; }
-        html.dark .result-subtitle { color:#9fb0cc; } html.dark .result-label, html.dark .result-stat-label { color:#7f8fb0; }
-        html.dark .result-stat { background:#172033; box-shadow:0 2px 8px rgba(0,0,0,.3); }
-        html.dark .page-indicator { background:#26334f; color:#9fb0cc; }
-        /* инлайн-цвета из шаблонов */
-        html.dark [style*="color:#0f172a"], html.dark [style*="color:#0d2a5e"], html.dark [style*="color:#0b1b3a"] { color:#eef2fb !important; }
-        html.dark .pp-name { color:#eef2fb !important; }
-        html.dark .pp-sub { color:#9fb0cc !important; }
-        html.dark .pp-school { color:#8db9ff !important; }
-        html.dark .pp-ic { background:rgba(79,140,240,.18) !important; color:#8db9ff !important; }
-        html.dark .pp-cover-plain { background:linear-gradient(135deg,#1c2f55,#17254a 60%,#172033) !important; }
-        html.dark .pp-fade { background:linear-gradient(to bottom,rgba(23,32,51,0) 0%,rgba(23,32,51,.12) 40%,rgba(23,32,51,.85) 82%,#172033 100%) !important; }
-        html.dark [style*="background:#fef9c3"] { background:rgba(250,204,21,.16) !important; color:#fcd34d !important; }
-        html.dark [style*="background:#eff6ff"] { background:rgba(79,140,240,.16) !important; }
-        html.dark [style*="background:#f1f5f9"] { background:#222e46 !important; color:#9fb0cc !important; }
-        html.dark [style*="background:#dbeafe"] { background:#1c2f55 !important; }
-        html.dark [style*="color:#64748b"] { color:#9fb0cc !important; }
-        html.dark [style*="color:#94a3b8"] { color:#7f8fb0 !important; }
-        html.dark [style*="color:#92400e"] { color:#fcd34d !important; }
     </style>
 
 <div id="authScreen">
@@ -1583,7 +1438,7 @@
         <div class="auth-title text-center px-6 mt-3 relative z-10">
             <h1 style="font-family:'Inter',sans-serif;font-weight:900;font-size:1.65rem;color:#0d2a5e;line-height:1.2;letter-spacing:-0.3px;text-shadow:0 2px 8px rgba(255,255,255,0.6);">
                 Образовательная платформа<br>
-                <span style="color:#1862CF;">для учителей</span> и их учеников
+                <span style="color:#1862CF;">для учителей</span> и их простолюдинов
             </h1>
         </div>
 
@@ -1593,7 +1448,7 @@
                 <div style="width:30px;height:30px;background:#dbeafe;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                     <i class="fas fa-book-open" style="color:#1862CF;font-size:0.8rem;"></i>
                 </div>
-                <span style="font-size:0.7rem;font-weight:800;color:#0d2a5e;max-width:68px;line-height:1.25;">Задания для учеников</span>
+                <span style="font-size:0.7rem;font-weight:800;color:#0d2a5e;max-width:68px;line-height:1.25;">Задания для простолюдинов</span>
             </div>
             <div class="auth-feat2 flex items-center gap-2 px-3 py-2" style="background:rgba(255,255,255,0.82);backdrop-filter:blur(12px);border-radius:16px;border:1px solid rgba(255,255,255,0.9);box-shadow:0 2px 8px rgba(24,98,207,0.08);">
                 <div style="width:30px;height:30px;background:#dbeafe;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -1669,10 +1524,15 @@
                 </div>
                 <button id="refreshTasksBtn" type="button" title="Обновить"><i class="fas fa-rotate-right"></i></button>
             </div>
-            <!-- Войти по коду — только для учеников -->
-            <button id="enterCodeBtn" class="student-only hidden w-full mb-3 flex items-center justify-center gap-2 border-2 border-dashed border-blue-300 text-blue-600 font-bold py-3 rounded-full hover:bg-blue-50 transition-all text-sm">
-                <i class="fas fa-key mr-1"></i> Войти по коду задания
-            </button>
+            <!-- Войти по коду — только для простолюдинов -->
+            <div class="student-only hidden flex gap-2 mb-3">
+                <button id="enterCodeBtn" class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-blue-300 text-blue-600 font-bold py-3 rounded-full hover:bg-blue-50 transition-all text-sm">
+                    <i class="fas fa-key"></i> Войти по коду
+                </button>
+                <button id="sortTasksBtn" class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-blue-300 text-blue-600 font-bold py-3 rounded-full hover:bg-blue-50 transition-all text-sm">
+                    <i class="fas fa-arrow-down-wide-short"></i> Сортировать по
+                </button>
+            </div>
             <div id="tasksListContainer" class="space-y-3"></div>
         </div>
         <div id="notificationsPanel" class="tab-content hidden w-full">
@@ -1768,14 +1628,14 @@
                     <div class="flex gap-2 items-center">
                         <input type="number" id="timeLimitMinutes" min="1" max="999" placeholder="Минут" class="border rounded-xl p-3 w-28 text-sm">
                         <span class="text-gray-400 text-sm">мин.</span>
-                        <span class="text-xs text-gray-400">Ученик не сможет взять паузу</span>
+                        <span class="text-xs text-gray-400">Простолюдин не сможет взять паузу</span>
                     </div>
                 </div>
                 <div class="mb-4">
                     <label class="block text-sm font-semibold mb-1"><i class="fas fa-rotate"></i> Количество попыток</label>
                     <div class="flex gap-2 items-center">
                         <input type="number" id="maxAttempts" min="1" max="99" placeholder="1" value="1" class="border rounded-xl p-3 w-28 text-sm">
-                        <span class="text-xs text-gray-400">Сколько раз ученик может пройти задание (по умолчанию 1)</span>
+                        <span class="text-xs text-gray-400">Сколько раз простолюдин может пройти задание (по умолчанию 1)</span>
                     </div>
                 </div>
                 <div class="border-t pt-4">
@@ -1829,7 +1689,7 @@
                     </div>
                 </div>
 
-                <!-- Кнопки ученика -->
+                <!-- Кнопки простолюдина -->
                 <div class="student-only hidden grid grid-cols-2 gap-2 mb-4" style="position:relative;z-index:1;">
                     <button id="awardsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
                         <i class="fas fa-trophy text-xl"></i>
@@ -1882,12 +1742,12 @@
             <button id="closeAboutBtn" class="text-gray-500 text-2xl hover:text-gray-700">&times;</button>
         </div>
         <div class="p-6">
-            <p class="text-gray-700 leading-relaxed">Казбэк Learn — это образовательная платформа для учителей и учеников, где наставники (учителя) могут выдавать своим ученикам задания и различные курсы. 100% всех учителей в Рашении выбирают нас за качество нашей платформы, удобство в использовании и интуитивный интерфейс.</p>
+            <p class="text-gray-700 leading-relaxed">Казбэк Learn — это образовательная платформа для учителей и простолюдинов, где наставники (учителя) могут выдавать своим простолюдинам задания и различные курсы. 100% всех учителей в Рашении выбирают нас за качество нашей платформы, удобство в использовании и интуитивный интерфейс.</p>
         </div>
     </div>
 </div>
 
-<!-- МОДАЛКА: ЗАДАНИЕ ДЛЯ УЧИТЕЛЯ (список учеников) -->
+<!-- МОДАЛКА: ЗАДАНИЕ ДЛЯ УЧИТЕЛЯ (список простолюдинов) -->
 <div id="mentorTaskModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <!-- Шапка -->
@@ -1906,10 +1766,10 @@
                 <i class="fas fa-arrow-right ml-auto opacity-70"></i>
             </button>
         </div>
-        <!-- Список учеников -->
+        <!-- Список простолюдинов -->
         <div class="px-5 pb-2 flex-shrink-0">
             <div class="flex items-center justify-between">
-                <h3 class="font-bold text-sm text-gray-700">Ответы учеников</h3>
+                <h3 class="font-bold text-sm text-gray-700">Ответы простолюдинов</h3>
                 <span id="mentorStudentCount" class="text-xs bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded-full"></span>
             </div>
         </div>
@@ -1931,7 +1791,7 @@
                 <label class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-1 block">Кому</label>
                 <select id="notifTarget" class="w-full border-2 border-gray-200 rounded-xl p-3 text-sm font-medium focus:outline-none focus:border-blue-400">
                     <option value="all">Всем пользователям</option>
-                    <option value="students">Только ученикам</option>
+                    <option value="students">Только простолюдинам</option>
                     <option value="class">По классу</option>
                 </select>
             </div>
@@ -2019,7 +1879,7 @@
             <h3 class="font-extrabold text-lg text-gray-900"><i class="fas fa-paperclip"></i> Код задания</h3>
             <button id="closeInviteBtn" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500">&times;</button>
         </div>
-        <p class="text-sm text-gray-500 mb-3">Поделитесь кодом с учеником любого класса</p>
+        <p class="text-sm text-gray-500 mb-3">Поделитесь кодом с простолюдином любого класса</p>
         <div class="bg-blue-50 rounded-2xl p-5 text-center mb-4">
             <div id="inviteCode" class="font-black text-4xl text-blue-700 tracking-widest mb-1"></div>
             <div class="text-xs text-gray-400">Код для входа</div>
@@ -2030,7 +1890,22 @@
     </div>
 </div>
 
-<!-- МОДАЛКА: ВВОД КОДА ЗАДАНИЯ (для ученика) -->
+<!-- МОДАЛКА: ВВОД КОДА ЗАДАНИЯ (для простолюдина) -->
+<div id="sortModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-extrabold text-lg text-gray-900"><i class="fas fa-arrow-down-wide-short"></i> Сортировать по</h3>
+            <button id="closeSortBtn" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500">&times;</button>
+        </div>
+        <div id="sortOptions" class="space-y-2">
+            <button type="button" class="sort-opt" data-sort="new"><i class="fas fa-clock-rotate-left"></i><span>Сначала новые</span><i class="fas fa-check sort-ck"></i></button>
+            <button type="button" class="sort-opt" data-sort="old"><i class="fas fa-hourglass-start"></i><span>Сначала старые</span><i class="fas fa-check sort-ck"></i></button>
+            <button type="button" class="sort-opt" data-sort="done"><i class="fas fa-circle-check"></i><span>Сначала выполненные</span><i class="fas fa-check sort-ck"></i></button>
+            <button type="button" class="sort-opt" data-sort="undone"><i class="fas fa-circle-dot"></i><span>Сначала невыполненные</span><i class="fas fa-check sort-ck"></i></button>
+        </div>
+    </div>
+</div>
+
 <div id="enterCodeModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6">
         <div class="flex items-center justify-between mb-4">
@@ -2129,13 +2004,6 @@
                         <button id="removeBannerBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-red-500 text-left"><i class="fas fa-trash w-5 text-center"></i>Убрать баннер</button>
                     </div>
                     <button id="customizeBtn" type="button" class="w-full flex items-center gap-3 bg-white hover:bg-gray-100 active:scale-[0.99] transition-all rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 text-left"><i class="fas fa-palette text-purple-600 w-5 text-center"></i>Рамка, значок и титул</button>
-                </div>
-            </div>
-            <div>
-                <div class="text-xs font-extrabold uppercase tracking-wide text-gray-400 mb-2 px-1">Тема</div>
-                <div class="theme-seg" id="themeSeg" role="radiogroup" aria-label="Тема">
-                    <button type="button" data-theme="light"><i class="fas fa-sun"></i> Светлая</button>
-                    <button type="button" data-theme="dark"><i class="fas fa-moon"></i> Тёмная</button>
                 </div>
             </div>
             <div>
@@ -2678,7 +2546,7 @@
             if (badge && nameSpan) { nameSpan.textContent = userSchool; badge.classList.remove("hidden"); }
         }
 
-        // ВАЖНО: до отрисовки заданий нужно знать результаты ученика и прочитанные
+        // ВАЖНО: до отрисовки заданий нужно знать результаты простолюдина и прочитанные
         // уведомления. Грузим их параллельно друг с другом, но ДО loadTasks —
         // иначе выполненные задания рисуются как «Начать».
         currentTab = null;
@@ -3126,7 +2994,7 @@
                 id: '__system_kazbek__',
                 type: 'info',
                 title: 'Что такое Казбэк Learn?',
-                body: 'Казбэк Learn — это образовательная платформа для учителей и учеников, где наставники (учителя) могут выдавать своим ученикам задания и различные курсы. 100% всех учителей выбирают нас за качество нашей платформы, удобство в использовании и интуитивный интерфейс.',
+                body: 'Казбэк Learn — это образовательная платформа для учителей и простолюдинов, где наставники (учителя) могут выдавать своим простолюдинам задания и различные курсы. 100% всех учителей выбирают нас за качество нашей платформы, удобство в использовании и интуитивный интерфейс.',
                 senderName: 'Казбэк Learn',
                 isSystem: true
             };
@@ -3262,7 +3130,7 @@
     });
 
     // Кнопка "Уведомление" в профиле для наставника открывает модалку отправки
-    // Для ученика — переходит на вкладку уведомлений
+    // Для простолюдина — переходит на вкладку уведомлений
     document.getElementById("notificationsProfileBtn")?.addEventListener("click", () => {
         if (userRole === "mentor") {
             document.getElementById("sendNotifModal").classList.remove("hidden");
@@ -3351,6 +3219,21 @@
 
     /* ===== СПИСОК ЗАДАНИЙ ===== */
     let loadTasksSeq = 0; // токен: устаревшие параллельные вызовы loadTasks ничего не рисуют
+    /* сортировка списка заданий (выбор запоминается в браузере) */
+    function getTaskSort() { try { return localStorage.getItem("kz-task-sort") || "new"; } catch (_) { return "new"; } }
+    function sortTaskList(list) {
+        const mode = getTaskSort();
+        const ts = t => (t.createdAt && (t.createdAt.seconds || (t.createdAt.toMillis && t.createdAt.toMillis() / 1000))) || 0;
+        const done = t => getAttemptsCount(t.id) > 0 ? 1 : 0;
+        const cmp = {
+            new: (a, b) => ts(b) - ts(a),
+            old: (a, b) => ts(a) - ts(b),
+            done: (a, b) => (done(b) - done(a)) || (ts(b) - ts(a)),
+            undone: (a, b) => (done(a) - done(b)) || (ts(b) - ts(a))
+        }[mode] || ((a, b) => ts(b) - ts(a));
+        list.sort(cmp);
+    }
+
     async function loadTasks() {
         const mySeq = ++loadTasksSeq;
         const container = document.getElementById("tasksListContainer");
@@ -3403,6 +3286,7 @@
             </div>`;
             return;
         }
+        sortTaskList(tasks);
         const frag = document.createDocumentFragment();
         let cardIdx = 0;
         for (const t of tasks) {
@@ -3436,13 +3320,11 @@
             if (hasCompleted && bestAttempt) {
                 const pct = bestAttempt.percent || 0;
                 const tone = pct >= 80 ? {bg:'#eefcf3',fg:'#16a34a',ic:'fa-check'} : pct >= 50 ? {bg:'#fff8e6',fg:'#d97706',ic:'fa-exclamation'} : {bg:'#fef0f0',fg:'#dc2626',ic:'fa-xmark'};
-                const pts = calcTaskPoints(pct, isOlympiad);
                 result = `<div class="tres" style="background:${tone.bg};color:${tone.fg}">
                         <div class="tres-ic" style="background:${tone.fg}"><i class="fas ${tone.ic}"></i></div>
                         <div class="tres-l"><small>${maxAttempts > 1 ? 'Лучший результат' : 'Пройдено'}</small><b>${bestAttempt.earnedPoints}/${bestAttempt.totalPoints} баллов</b></div>
                         <div class="tres-pct">${pct}%</div>
                     </div>`;
-                if (pts > 0) chips += chip('#fef9e0','#a16207','fa-star',`${pts} балл${pluralPoints2(pts)}`);
             }
 
             // основная кнопка: у олимпиад «Мои ответы» (просмотр ответов) нет
@@ -4215,6 +4097,18 @@
         other:        { label:"<i class='fas fa-thumbtack'></i> Другое",         bg:"#f5f3ff", color:"#7c3aed" },
     };
 
+    const _avPending = {};
+    function fillArticleAvatars(root) {
+        root.querySelectorAll(".art-av[data-uid]").forEach(async el => {
+            const uid = el.dataset.uid; if (!uid) return;
+            try {
+                let url;
+                if (avatarCache.has(uid)) url = avatarCache.get(uid);
+                else { if (!_avPending[uid]) _avPending[uid] = loadAvatar(uid); url = await _avPending[uid]; avatarCache.set(uid, url); }
+                if (url) el.innerHTML = `<img src="${url}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+            } catch (_) {}
+        });
+    }
     function renderArticleCard(art, idx, container) {
         const catStyle = CAT_STYLES[art.category] || CAT_STYLES.other;
         const timeStr = art.createdAt?.toDate ? formatNotifTime(art.createdAt.toDate()) : "Только что";
@@ -4247,7 +4141,7 @@
                 <div class="article-body">${linkifyHtml(art.body||'')}</div>
                 <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
                     <div class="author-click flex items-center gap-2 text-xs text-gray-400 cursor-pointer hover:text-blue-600 transition-colors" data-author-uid="${art.authorId||''}">
-                        <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">${(art.authorName||'?').charAt(0)}</div>
+                        <div class="art-av w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs" data-uid="${escapeHtml(art.authorId||'')}" style="overflow:hidden;flex-shrink:0;">${escapeHtml((art.authorName||'?').charAt(0))}</div>
                         ${escapeHtml(art.authorName||'Автор')}
                     </div>
                     <button class="like-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold transition-all ${liked?'bg-red-100 text-red-500':'bg-gray-100 text-gray-500 hover:bg-red-50 hover:text-red-400'}"
@@ -4257,6 +4151,7 @@
                 </div>
             </div>`;
 
+        fillArticleAvatars(card);
         // Лайк
         card.querySelector(".author-click")?.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -4569,11 +4464,21 @@
     // isResultPage = специальная финальная страница после всех заданий
     let isResultPage = false;
 
+    /* единая полоска: заполняется по мере ответов на каждый элемент */
+    function updateTaskProgress() {
+        const bar = document.querySelector("#fsSegs .seg1 i");
+        if (!bar) return;
+        const pct = (window.__fsReview || isResultPage) ? 100 : calcProgress();
+        bar.style.width = pct + "%";
+        const r = document.getElementById("fsProgressRight");
+        if (r && !window.__fsReview) r.innerText = pct + "%";
+    }
+
     function renderFullscreenTask(isReviewMode) {
         const modal = document.getElementById("taskFullscreen");
         document.getElementById("fsTaskTitle").innerText = currentTask.title;
 
-        // Общее кол-во "виртуальных" страниц: страницы задания + (для ученика в режиме решения) результат
+        // Общее кол-во "виртуальных" страниц: страницы задания + (для простолюдина в режиме решения) результат
         const totalVirtualPages = (!isReviewMode && userRole === "student")
             ? currentPagesArray.length + 1
             : currentPagesArray.length;
@@ -4590,12 +4495,12 @@
         document.getElementById("fsProgressRight").innerText = isReviewMode ? 'Просмотр' : `${progressPct}%`;
 
         // Сегментированный прогресс (по страницам)
+        window.__fsReview = !!isReviewMode;
+        if (window.refreshTaskFooterLens) window.refreshTaskFooterLens();
         let segBar = document.getElementById("fsSegs");
         if (!segBar) { segBar = document.createElement("div"); segBar.id = "fsSegs"; segBar.className = "seg-bar"; document.querySelector("#taskFullscreen .progress-bar-container").prepend(segBar); }
-        const nSeg = Math.max(1, currentPagesArray.length);
-        if (segBar.children.length !== nSeg) segBar.innerHTML = Array.from({length: nSeg}, () => '<div class="seg"></div>').join('');
-        const filled = (isResultPage || isReviewMode && false) ? nSeg : currentPage + 1;
-        [...segBar.children].forEach((sg, k) => { sg.classList.toggle("on", k < filled); sg.classList.toggle("end", k === nSeg - 1); });
+        if (!segBar.querySelector(".seg1")) segBar.innerHTML = '<div class="seg1"><i></i></div>';
+        updateTaskProgress();
 
         // Точки страниц
         const pagesContainer = document.getElementById("fsPagesContainer");
@@ -4613,7 +4518,7 @@
             }
             pagesContainer.appendChild(dot);
         }
-        // Точка результата (только для ученика в режиме решения)
+        // Точка результата (только для простолюдина в режиме решения)
         if (!isReviewMode && userRole === "student") {
             const resDot = document.createElement("div");
             resDot.className = 'page-dot' + (isResultPage ? ' active' : '');
@@ -4633,6 +4538,7 @@
             const totalPts = getTotalPoints(), earnedPts = getEarnedPoints();
             const pct = totalPts > 0 ? Math.round((earnedPts / totalPts) * 100) : 0;
             content.innerHTML = renderResultScreen(earnedPts, totalPts, pct);
+            animateResultScreen(content, pct, earnedPts);
             content.scrollTop = 0;
             const saveBtn = content.querySelector('#finalSaveResultBtn');
             if (saveBtn) saveBtn.addEventListener('click', saveResult);
@@ -4686,7 +4592,7 @@
                     const selectedIdx = parseInt(opt.dataset.opt);
                     const elemIdx = parseInt(opt.dataset.elem);
                     if (!currentPageAnswers[currentPage]) currentPageAnswers[currentPage] = {};
-                    currentPageAnswers[currentPage][elemIdx] = { type: 'choice', selected: selectedIdx };
+                    currentPageAnswers[currentPage][elemIdx] = { type: 'choice', selected: selectedIdx }; updateTaskProgress();
                     updateChoiceGroup(content, elemIdx, selectedIdx);
                     const pct = calcProgress();
                     document.getElementById("fsProgressFill").style.width = pct + '%';
@@ -4701,7 +4607,7 @@
                     const cur = currentPageAnswers[currentPage][elemIdx];
                     const selSet = new Set(cur && cur.selectedMulti ? cur.selectedMulti : []);
                     if (selSet.has(idx)) selSet.delete(idx); else selSet.add(idx);
-                    currentPageAnswers[currentPage][elemIdx] = { type: 'multichoice', selectedMulti: [...selSet] };
+                    currentPageAnswers[currentPage][elemIdx] = { type: 'multichoice', selectedMulti: [...selSet] }; updateTaskProgress();
                     // Обновляем визуально без перерендера
                     opt.classList.toggle('selected', selSet.has(idx));
                     const pct = calcProgress();
@@ -4713,7 +4619,7 @@
                 ta.addEventListener("input", (e) => {
                     const elemIdx = parseInt(ta.dataset.elemIdx);
                     if (!currentPageAnswers[currentPage]) currentPageAnswers[currentPage] = {};
-                    currentPageAnswers[currentPage][elemIdx] = { type: 'textarea', value: e.target.value };
+                    currentPageAnswers[currentPage][elemIdx] = { type: 'textarea', value: e.target.value }; updateTaskProgress();
                     const pct = calcProgress();
                     document.getElementById("fsProgressFill").style.width = pct + '%';
                     document.getElementById("fsProgressRight").innerText = pct + '%';
@@ -4886,6 +4792,26 @@
             opt.classList.remove('selected', 'correct-opt', 'wrong-opt', 'show-correct');
             if (idx === selectedIdx) opt.classList.add('selected');
         });
+    }
+
+    /* плавный набор процентов, баллов и кольца */
+    function animateResultScreen(root, pct, earned) {
+        const pctEl = root.querySelector(".result-percent"), ring = root.querySelector("circle[stroke-dasharray]"), earnEl = root.querySelector(".result-stat-value");
+        if (!pctEl || !ring) return;
+        const C = 2 * Math.PI * 54, set = k => {
+            pctEl.textContent = Math.round(pct * k) + "%";
+            if (earnEl) earnEl.textContent = Math.round(earned * k);
+            ring.style.strokeDashoffset = C - (pct / 100) * C * k;
+        };
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { set(1); return; }
+        ring.style.transition = "none"; set(0);
+        const dur = 1400, t0 = performance.now() + 250;
+        const step = now => {
+            const k = Math.min(1, Math.max(0, (now - t0) / dur));
+            set(1 - Math.pow(1 - k, 3));
+            if (k < 1 && pctEl.isConnected) requestAnimationFrame(step); else if (pctEl.isConnected) set(1);
+        };
+        requestAnimationFrame(step);
     }
 
     function renderResultScreen(earned, total, pct) {
@@ -5727,7 +5653,7 @@
             const div = document.createElement("div");
             div.className = "border-b py-2 flex justify-between items-center";
             div.dataset.taskId = doc.id;
-            div.innerHTML = `<div><span class="font-medium">${escapeHtml(taskData.title)}</span><span class="text-xs text-gray-400 ml-2">(${escapeHtml(classesStr)})</span><div class="text-xs text-blue-500">${count} учеников</div></div><div><button class="delMine text-red-500 text-sm mr-2">Удалить</button><button class="viewTaskMentor text-blue-600 text-sm">Просмотреть</button></div>`;
+            div.innerHTML = `<div><span class="font-medium">${escapeHtml(taskData.title)}</span><span class="text-xs text-gray-400 ml-2">(${escapeHtml(classesStr)})</span><div class="text-xs text-blue-500">${count} простолюдинов</div></div><div><button class="delMine text-red-500 text-sm mr-2">Удалить</button><button class="viewTaskMentor text-blue-600 text-sm">Просмотреть</button></div>`;
 
             div.querySelector(".delMine").addEventListener("click", async () => {
                 if (!confirm("Удалить задание?")) return;
@@ -5921,7 +5847,7 @@
                         <div style="${avatarStyle}">${avatarInner}</div>
                         <h3 style="font-weight:900;font-size:1.25rem;color:#0f172a;text-align:center;line-height:1.25;overflow-wrap:anywhere;" class="pp-name">${escapeHtml(name)}${badgeEmoji?' '+escapeHtml(badgeEmoji):''}</h3>
                         ${titleText?`<div style="font-size:0.85rem;color:#8b5cf6;font-weight:700;margin-top:4px;text-align:center;overflow-wrap:anywhere;">${titleText}</div>`:''}
-                        <div class="pp-sub" style="font-size:0.85rem;color:#64748b;margin-top:6px;text-align:center;">${uData.role==='mentor'?'<i class="fas fa-chalkboard-user"></i> Наставник':'<i class="fas fa-graduation-cap"></i> Ученик'}${classesStr?' · '+escapeHtml(classesStr):''}</div>
+                        <div class="pp-sub" style="font-size:0.85rem;color:#64748b;margin-top:6px;text-align:center;">${uData.role==='mentor'?'<i class="fas fa-chalkboard-user"></i> Наставник':'<i class="fas fa-graduation-cap"></i> Простолюдин'}${classesStr?' · '+escapeHtml(classesStr):''}</div>
                     </div>
                 </div>
                 ${uData.school?`<div class="pp-card" style="display:flex;align-items:center;gap:14px;text-align:left;">
@@ -6073,7 +5999,7 @@
             const members = [];
             snap.forEach(d => {
                 const u = d.data();
-                if (u.role === "mentor") return; // в списке только ученики
+                if (u.role === "mentor") return; // в списке только простолюдины
                 members.push({ uid: d.id, name: u.displayName || (u.email || "").split("@")[0] || "Пользователь" });
             });
             members.sort((a, b) => (a.uid === me ? -1 : b.uid === me ? 1 : a.name.localeCompare(b.name, "ru")));
@@ -6305,24 +6231,37 @@
         window.addEventListener("load", lensAll);
     })();
 
-    /* ===== Тема: светлая / тёмная (сохраняется в браузере) ===== */
-    (function setupTheme() {
-        const root = document.documentElement, seg = document.getElementById("themeSeg");
-        const meta = document.querySelector('meta[name="theme-color"]');
-        const sync = () => {
-            const dark = root.classList.contains("dark");
-            seg?.querySelectorAll("button").forEach(b => { const on = (b.dataset.theme === "dark") === dark; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
-            if (meta) meta.setAttribute("content", dark ? "#0d1320" : "#e8edf5");
+    /* ===== Окно задания: вибрация на кнопках и стеклянная нижняя панель ===== */
+    (function setupTaskGlass() {
+        const f = document.querySelector(".task-fs-footer"), dots = document.getElementById("fsPagesContainer"), c = document.getElementById("closeTaskBtn");
+        f?.addEventListener("click", e => { if (e.target.closest("button")) vib(10); }, true);
+        dots?.addEventListener("click", e => { if (e.target.closest(".page-dot")) vib(10); }, true);
+        c?.addEventListener("click", () => vib(10), true);
+        window.refreshTaskFooterLens = function () {
+            if (!f) return;
+            requestAnimationFrame(() => setTimeout(() => {
+                if (applyLens(f, "taskFootLens")) { const v = "url(#taskFootLens) blur(1.5px) saturate(1.3)"; f.style.backdropFilter = v; f.style.webkitBackdropFilter = v; }
+            }, 60));
         };
-        window.setTheme = function (t) {
-            root.classList.add("theme-anim");
-            root.classList.toggle("dark", t === "dark");
-            try { localStorage.setItem("kz-theme", t); } catch (_) {}
-            sync();
-            clearTimeout(window.__themeT); window.__themeT = setTimeout(() => root.classList.remove("theme-anim"), 450);
-        };
-        seg?.addEventListener("click", e => { const b = e.target.closest("button[data-theme]"); if (b) { setTheme(b.dataset.theme); if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {} } });
-        sync();
+        if (f && window.ResizeObserver) new ResizeObserver(() => window.refreshTaskFooterLens()).observe(f);
+    })();
+
+    /* ===== Сортировка заданий ===== */
+    (function setupTaskSort() {
+        const modal = document.getElementById("sortModal"), box = document.getElementById("sortOptions");
+        if (!modal || !box) return;
+        const mark = () => { const cur = getTaskSort(); box.querySelectorAll(".sort-opt").forEach(b => b.classList.toggle("on", b.dataset.sort === cur)); };
+        document.getElementById("sortTasksBtn")?.addEventListener("click", () => { mark(); modal.classList.remove("hidden"); vib(8); });
+        const close = () => modal.classList.add("hidden");
+        document.getElementById("closeSortBtn")?.addEventListener("click", close);
+        modal.addEventListener("click", e => { if (e.target === modal) close(); });
+        box.addEventListener("click", e => {
+            const b = e.target.closest(".sort-opt"); if (!b) return;
+            try { localStorage.setItem("kz-task-sort", b.dataset.sort); } catch (_) {}
+            mark(); vib(10);
+            setTimeout(close, 180);
+            loadTasks();
+        });
     })();
 
     /* ===== ВХОД ПО QR (только телефоны) ===== */
