@@ -1497,6 +1497,7 @@
 <!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
 <div id="mainApp" class="hidden min-h-screen flex flex-col">
     <div class="white-header py-2 px-4 sticky top-0 z-20 bg-white" id="mainHeader" style="display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:72px;">
+        <canvas id="headerSnow" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;"></canvas>
         <div></div>
         <img id="mainLogo" src="img1/logo.png" alt="Логотип" class="logo-img w-auto object-contain" style="justify-self:center;height:34px;max-width:100%;" onerror="this.onerror=null; this.style.display='none'">
         <div style="display:flex;justify-content:flex-end;">
@@ -6262,6 +6263,48 @@
             setTimeout(close, 180);
             loadTasks();
         });
+    })();
+
+    /* ===== Снег в шапке: падает сверху и растворяется к её низу ===== */
+    (function setupHeaderSnow() {
+        const cv = document.getElementById("headerSnow"), hd = document.getElementById("mainHeader");
+        if (!cv || !hd || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+        const ctx = cv.getContext("2d");
+        let W = 0, H = 0, dpr = 1, flakes = [], last = 0, raf = 0;
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const make = (fromTop) => ({ x: rnd(0, W), y: fromTop ? rnd(-12, 0) : rnd(0, H), r: rnd(1, 2.6), vy: rnd(9, 22), sw: rnd(0.6, 1.6), ph: rnd(0, 6.28), a: rnd(0.55, 0.95) });
+        const resize = () => {
+            const w = hd.clientWidth, h = hd.clientHeight;
+            if (!w || !h) return;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const n = Math.max(14, Math.round(W / 14));
+            while (flakes.length < n) flakes.push(make(false));
+            flakes.length = n;
+        };
+        const frame = (t) => {
+            raf = requestAnimationFrame(frame);
+            if (!W || document.hidden) { last = t; return; }
+            const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+            ctx.clearRect(0, 0, W, H);
+            for (const f of flakes) {
+                f.y += f.vy * dt; f.ph += f.sw * dt;
+                const x = f.x + Math.sin(f.ph) * 6;
+                if (f.y > H) { Object.assign(f, make(true), { x: rnd(0, W) }); continue; }
+                const k = Math.max(0, 1 - f.y / H);               // к низу шапки снег тает
+                const alpha = f.a * Math.pow(k, 1.4) * Math.min(1, (f.y + 6) / 10);
+                if (alpha < 0.02) continue;
+                ctx.beginPath(); ctx.arc(x, f.y, f.r * (0.55 + 0.45 * k), 0, 6.283);
+                ctx.fillStyle = "rgba(120,170,245," + alpha.toFixed(3) + ")";
+                ctx.shadowColor = "rgba(150,195,255," + (alpha * 0.9).toFixed(3) + ")"; ctx.shadowBlur = 4;
+                ctx.fill();
+            }
+            ctx.shadowBlur = 0;
+        };
+        resize();
+        if (window.ResizeObserver) new ResizeObserver(resize).observe(hd); else window.addEventListener("resize", resize);
+        raf = requestAnimationFrame(frame);
     })();
 
     /* ===== ВХОД ПО QR (только телефоны) ===== */
