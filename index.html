@@ -202,12 +202,16 @@
 
         /* Liquid glass — хедер */
         .white-header {
-            background: rgba(255,255,255,0.82) !important;
-            backdrop-filter: blur(20px) saturate(160%) !important;
-            -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-            box-shadow: 0 1px 0 rgba(255,255,255,0.7), 0 2px 12px rgba(0,0,0,0.04) !important;
-            border-bottom: 1px solid rgba(255,255,255,0.5) !important;
+            background: linear-gradient(to bottom, #fff 0%, #fff 58%, rgba(255,255,255,.82) 78%, rgba(255,255,255,0) 100%) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: none !important;
+            border: none !important;
         }
+        .hdr-round { width:42px; height:42px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center; background:#fff; box-shadow:0 2px 10px rgba(24,98,207,.16), 0 0 0 1px rgba(24,98,207,.06); color:#475569; overflow:visible; transition:transform .15s ease, box-shadow .2s ease; z-index:1; }
+        .hdr-round:active { transform:scale(.92); }
+        .hdr-av { width:100%; height:100%; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#dbeafe; color:#1862CF; font-weight:800; font-size:1.05rem; }
+        .desk-only { display:none !important; }
 
         /* Liquid glass — приветственный блок */
         .greeting-blue-block {
@@ -514,6 +518,17 @@
         .sort-opt.on { background:#eaf1ff; color:#1862CF; }
         .sort-opt.on > i:first-child { color:#1862CF; }
         .sort-opt.on .sort-ck { opacity:1; transform:scale(1); }
+        .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .stat-card { background:#fff; border:1px solid #edf0f5; border-radius:24px; padding:16px; box-shadow:0 6px 24px rgba(24,98,207,.07); animation:statIn .5s cubic-bezier(.22,1,.36,1) both; }
+        .stat-card.wide { grid-column:1 / -1; display:flex; align-items:center; gap:14px; }
+        .stat-ic { width:38px; height:38px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:1rem; margin-bottom:10px; flex-shrink:0; }
+        .stat-card.wide .stat-ic { margin-bottom:0; }
+        .stat-v { font-size:1.9rem; font-weight:900; color:#0f172a; line-height:1.1; }
+        .stat-l { font-size:.76rem; font-weight:700; color:#94a3b8; margin-top:4px; }
+        .stat-card.wide .stat-v { font-size:1.05rem; }
+        @keyframes statIn { from { opacity:0; transform:translateY(12px) scale(.97); } to { opacity:1; transform:none; } }
+        .fs-modal .pp-card, .fs-modal .ach-sum, .fs-modal .ach-item { border:1px solid #edf0f5; }
+        .fs-modal > .fs-panel > .fs-head { background:rgba(255,255,255,.78); }
         .kz-link { color:#1862CF; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
         .notif-body, .info-block, .elem-question { overflow-wrap:anywhere; }
         .article-body img { max-width:100%; border-radius:12px; margin:8px 0; }
@@ -1279,7 +1294,7 @@
         .modal-anim.fs-win.hidden { transform: translateY(26px) scale(.985); transition: opacity .24s ease, transform .26s ease-in, visibility 0s linear .26s; }
         .modal-anim.fs-win.hidden > * { opacity:1 !important; }
 
-        .fs-modal { background: linear-gradient(180deg,#dbeafe 0%,#eaf2ff 30%,#f7faff 100%) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; align-items:stretch !important; justify-content:stretch !important; padding:0 !important; z-index:55; }
+        .fs-modal { background: #ffffff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; align-items:stretch !important; justify-content:stretch !important; padding:0 !important; z-index:55; }
         .fs-modal > .fs-panel { width:100% !important; max-width:none !important; height:100% !important; max-height:none !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; display:flex !important; flex-direction:column; overflow-y:auto !important; padding:0 16px max(24px, env(safe-area-inset-bottom)) !important; margin:0 !important; border:none !important; }
         .fs-modal > .fs-panel > * { width:100%; max-width:640px; margin-left:auto !important; margin-right:auto !important; }
         .fs-head { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:max(14px, env(safe-area-inset-top)) 0 12px !important; flex-shrink:0; }
@@ -1289,7 +1304,57 @@
         .fs-modal .fs-panel > * { flex-shrink:0; }
         .fs-modal .fs-panel [class*="overflow-y-auto"] { overflow:visible !important; flex:none !important; max-height:none !important; }
         .fs-panel .fs-card { background:#fff; border-radius:28px; padding:20px; box-shadow:0 6px 24px rgba(24,98,207,.07); }
-    </style>
+    
+        /* ===== Друзья / Перекличка / Шака ===== */
+        @media (min-width: 768px) { .desk-only { display:flex !important; } }
+        .fr-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e6ebf3;border-radius:999px;padding:0 16px;height:46px;box-shadow:0 2px 10px rgba(24,98,207,.05)}
+        .fr-search i{color:#94a3b8}
+        .fr-search input{flex:1;border:none;outline:none;background:transparent;font-size:1rem;min-width:0;height:100%}
+        .fr-seg{position:relative;display:flex;margin:14px 0 12px;background:#eaf0fa;border-radius:999px;padding:4px}
+        .fr-seg button{flex:1;position:relative;z-index:1;padding:9px 6px;border-radius:999px;font-weight:700;font-size:.85rem;color:#64748b;transition:color .25s}
+        .fr-seg button.active{color:#1862CF}
+        .fr-seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:999px;box-shadow:0 2px 8px rgba(24,98,207,.15);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+        .fr-seg.r .fr-seg-ind{transform:translateX(100%)}
+        .fr-count{display:inline-flex;min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;margin-left:6px;padding:0 5px}
+        .fr-list{display:flex;flex-direction:column;gap:10px}
+        .fr-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #edf0f5;border-radius:20px;padding:12px 14px;cursor:pointer;transition:transform .15s;animation:frIn .3s ease both}
+        .fr-card:active{transform:scale(.985)}
+        @keyframes frIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+        .fr-name{font-weight:800;color:#0f172a;min-width:0;display:flex;align-items:center;gap:8px}
+        .fr-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+        .fr-sub{font-size:.75rem;color:#94a3b8;font-weight:600}
+        .fr-sec{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8;margin:8px 4px 0}
+        .fr-btn{border-radius:999px;padding:8px 14px;font-weight:700;font-size:.8rem;background:#1862CF;color:#fff;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+        .fr-btn.ghost{background:#eff6ff;color:#1862CF}
+        .fr-btn.gray{background:#f1f5f9;color:#64748b}
+        .fr-btn.red{background:#fef2f2;color:#ef4444}
+        .fr-empty{text-align:center;color:#94a3b8;padding:30px 10px;font-weight:600;font-size:.9rem}
+        .shk-ico{object-fit:contain;vertical-align:-3px;flex-shrink:0}
+        .shk-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px 2px 6px;border-radius:999px;background:#fff4dc;color:#b45309;font-weight:800;font-size:.8rem;flex-shrink:0}
+        .shk-chip.gray{background:#eef1f6;color:#64748b}
+        .chat-name{font-weight:800;font-size:1.12rem;color:#0b1b3a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+        .chat-status{font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:6px;margin-top:1px}
+        .on-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+        .chat-menu{width:38px;height:38px;border-radius:50%;color:#64748b;flex-shrink:0}
+        #chatModal .chat-msgs{flex:1 1 auto !important;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px 2px;-webkit-overflow-scrolling:touch}
+        .cm{display:flex;flex-direction:column;max-width:70%}
+        .cm.me{align-self:flex-end;align-items:flex-end}
+        .cm.fr{align-self:flex-start;align-items:flex-start}
+        .cm-st{width:104px;height:104px;object-fit:contain;animation:cmPop .35s cubic-bezier(.22,1,.36,1)}
+        .cm-t{font-size:.68rem;color:#94a3b8;font-weight:600;margin-top:2px}
+        .cm-sys{align-self:center;max-width:90%;text-align:center;font-size:.78rem;font-weight:700;color:#64748b;background:#f1f5f9;border-radius:999px;padding:6px 14px}
+        @keyframes cmPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+        .chat-bar{flex-shrink:0;padding:10px 0 max(14px, env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+        .chat-main{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:999px;background:#1862CF;color:#fff;font-weight:800;font-size:1rem;box-shadow:0 6px 18px rgba(24,98,207,.28);transition:transform .15s}
+        .chat-main:active{transform:scale(.97)}
+        .chat-sec{display:flex;align-items:center;justify-content:center;width:100%;padding:13px;border-radius:999px;background:#eff6ff;color:#1862CF;font-weight:800}
+        .chat-two{display:flex;gap:8px}
+        .chat-hint{text-align:center;font-size:.78rem;font-weight:600;color:#94a3b8}
+        .shk-days{font-weight:900;font-size:1.5rem;color:#0b1b3a;margin-top:12px}
+        .shk-info{font-size:.85rem;color:#64748b;font-weight:600;margin-top:6px;line-height:1.45}
+        .shk-who{display:flex;justify-content:center;gap:14px;margin-top:10px;font-weight:800;color:#94a3b8}
+        .shk-who .ok{color:#16a34a}
+</style>
 </head>
 <body class="bg-gray-50 font-sans md:pb-0 pb-20">
 
@@ -1496,13 +1561,18 @@
 
 <!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
 <div id="mainApp" class="hidden min-h-screen flex flex-col">
-    <div class="white-header py-2 px-4 sticky top-0 z-20 bg-white" id="mainHeader" style="display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:72px;">
+    <div class="white-header px-4 sticky top-0 z-20 bg-white" id="mainHeader" style="display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:86px;padding-top:max(10px, env(safe-area-inset-top));padding-bottom:22px;">
         <canvas id="headerSnow" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;"></canvas>
-        <div></div>
-        <img id="mainLogo" src="img1/logo.png" alt="Логотип" class="logo-img w-auto object-contain" style="justify-self:center;height:34px;max-width:100%;" onerror="this.onerror=null; this.style.display='none'">
+        <!-- Профиль -->
+        <button id="headerProfileBtn" type="button" class="hdr-round" aria-label="Профиль" style="padding:2px;">
+            <div id="headerAvatar" class="hdr-av"><i class="fas fa-user"></i></div>
+            <span id="headerProfileDot" class="hidden" style="position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;"></span>
+        </button>
+        <!-- Логотип: по нажатию — наверх -->
+        <img id="mainLogo" src="img1/logo.png" alt="Логотип" class="logo-img w-auto object-contain" style="justify-self:center;height:28px;max-width:100%;cursor:pointer;position:relative;z-index:1;" onerror="this.onerror=null; this.style.display='none'">
+        <!-- Уведомления -->
         <div style="display:flex;justify-content:flex-end;">
-            <!-- Колокольчик для учителя в шапке -->
-            <button id="headerNotifBtn" class="mentor-only hidden relative w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all">
+            <button id="headerNotifBtn" type="button" class="hdr-round" aria-label="Уведомления">
                 <i class="fas fa-bell text-lg"></i>
                 <span id="headerNotifBadge" class="hidden absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center" style="font-size:9px;"></span>
             </button>
@@ -1531,24 +1601,12 @@
                     <i class="fas fa-key"></i> Войти по коду
                 </button>
                 <button id="sortTasksBtn" class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-blue-300 text-blue-600 font-bold py-3 rounded-full hover:bg-blue-50 transition-all text-sm">
-                    <i class="fas fa-arrow-down-wide-short"></i> Сортировать по
+                    <i class="fas fa-sort"></i> Сортировать по
                 </button>
             </div>
             <div id="tasksListContainer" class="space-y-3"></div>
         </div>
-        <div id="notificationsPanel" class="tab-content hidden w-full">
-            <div class="flex items-center justify-between mt-2 mb-4">
-                <h2 class="text-xl font-extrabold text-gray-900">Уведомления</h2>
-                <button id="markAllReadBtn" class="text-xs text-blue-700 font-semibold py-1 px-3 bg-blue-50 rounded-full hover:bg-blue-100 transition-all">Всё прочитано</button>
-            </div>
-            <!-- Кнопка отправить уведомление — для учителей -->
-            <button id="sendNotifFromFeedBtn" class="mentor-only hidden w-full mb-4 flex items-center justify-center gap-2 bg-blue-600 text-white font-bold py-2.5 rounded-2xl hover:bg-blue-700 transition-all">
-                <i class="fas fa-paper-plane"></i> Отправить уведомление
-            </button>
-            <div id="notificationsListContainer" class="space-y-3">
-                <div class="text-center text-gray-400 py-10">Загрузка...</div>
-            </div>
-        </div>
+
 
         <div id="schoolPanel" class="tab-content hidden w-full">
             <!-- Шапка школы -->
@@ -1664,51 +1722,29 @@
             </div>
             <div class="bg-white rounded-2xl p-4"><h3 class="font-bold text-lg mb-3">Мои задания</h3><div id="myPublishedTasks" class="space-y-2"></div></div>
         </div>
-        <div id="profilePanel" class="tab-content hidden w-full">
-            <div class="bg-white rounded-2xl p-5 relative overflow-hidden">
-                <!-- Карандаш: настройки -->
-                <button id="openSettingsBtn" type="button" title="Настройки" class="w-9 h-9 rounded-full bg-white/90 text-gray-600 shadow flex items-center justify-center hover:bg-white" style="position:absolute;top:10px;right:10px;z-index:4;">
-                    <i class="fas fa-pencil-alt"></i>
-                    <span id="settingsDot" class="hidden" style="position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;"></span>
-                </button>
-                <!-- Баннер: сверху, к аватарке и имени плавно растворяется в белый -->
-                <div id="profileBanner" class="hidden" style="position:absolute;top:0;left:0;right:0;height:150px;pointer-events:none;">
-                    <img id="profileBannerImg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
-                    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,0.12) 35%,rgba(255,255,255,0.78) 74%,#fff 100%);"></div>
+        <div id="friendsPanel" class="tab-content hidden w-full">
+            <div class="mt-2 mb-3"><h2 class="text-xl font-extrabold text-gray-900">Друзья</h2></div>
+            <div class="fr-search"><i class="fas fa-search"></i><input id="friendSearchInput" type="search" autocomplete="off" placeholder="Найти по имени" maxlength="40"></div>
+            <div id="friendSearchResults" class="hidden fr-list" style="margin-top:10px;"></div>
+            <div id="friendsMainBlock">
+                <div class="fr-seg" id="friendsSeg">
+                    <div class="fr-seg-ind" id="friendsSegInd"></div>
+                    <button type="button" data-frtab="friends" class="active">Мои друзья</button>
+                    <button type="button" data-frtab="requests">Заявки в друзья<span id="friendReqCount" class="fr-count hidden"></span></button>
                 </div>
-                <input type="file" id="bannerFileInput" accept="image/*" class="hidden">
-                <!-- Аватар + выйти в одну строку -->
-                <div id="profileHeaderRow" class="flex items-center gap-4 mb-4" style="position:relative;z-index:1;">
-                    <div class="relative flex-shrink-0">
-                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center text-2xl font-bold text-blue-700 overflow-hidden" id="profileAvatar"></div>
-                        <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <h2 id="profileName" class="text-lg font-bold leading-tight" style="overflow-wrap:anywhere;"></h2>
-                        <p class="text-xs mt-1 text-gray-500"><span id="profileRole"></span> · <span id="profileClass"></span></p>
-                        <div id="profileSchoolBadge" class="hidden mt-1"><span class="school-badge"><i class="fas fa-school text-xs"></i><span id="profileSchoolName"></span></span></div>
-                    </div>
-                </div>
-
-                <!-- Кнопки простолюдина -->
-                <div class="student-only hidden grid grid-cols-2 gap-2 mb-4" style="position:relative;z-index:1;">
-                    <button id="awardsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
-                        <i class="fas fa-trophy text-xl"></i>
-                        <span class="text-xs font-bold">Достижения</span>
-                    </button>
-                    <button id="myClassBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
-                        <i class="fas fa-users text-xl"></i>
-                        <span class="text-xs font-bold">Мой класс</span>
-                    </button>
-                </div>
-
-                <!-- Баннер -->
-                <div class="rounded-2xl overflow-hidden">
-                    <img src="img1/contact_banner.png" alt="Казбэк Learn" style="width:100%;height:auto;display:block;aspect-ratio:1983/793;object-fit:cover;" onerror="this.parentElement.style.display='none'">
-                </div>
-                <div class="mt-3 text-xs text-gray-400 text-center">Сайт создан в развлекательных и юмористических целях и не несёт негативный характер. Данной организации не существует.</div>
+                <div id="friendsList" class="fr-list"></div>
+                <div id="friendRequestsList" class="fr-list hidden"></div>
             </div>
         </div>
+        <div id="morePanel" class="tab-content hidden w-full">
+            <div class="mt-2 mb-3"><h2 class="text-xl font-extrabold text-gray-900">Прочее</h2></div>
+            <div class="bg-white rounded-2xl p-6 text-center" style="border:1px solid #edf0f5;">
+                <div style="width:56px;height:56px;border-radius:18px;background:#eff6ff;color:#1862CF;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.4rem;"><i class="fas fa-ellipsis-h"></i></div>
+                <div class="font-extrabold text-gray-900 mb-1">Здесь пока пусто</div>
+                <div class="text-sm text-gray-500">Новые разделы появятся в этой вкладке позже.</div>
+            </div>
+        </div>
+
     </div>
     <!-- Фильтр преломления для «жидкого стекла» нижнего меню (размеры задаёт скрипт) -->
     <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true" focusable="false">
@@ -1721,17 +1757,108 @@
     </svg>
     <div class="bottom-nav fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-gray-100 flex justify-around items-center py-2 px-4 z-20" id="bottomNav" style="display:none;">
         <div id="navIndicator"></div>
-        <button data-nav="tasks" class="nav-item flex flex-col items-center py-1 px-3 rounded-full text-gray-600"><i class="fas fa-tasks text-xl"></i><span class="text-xs mt-1">Задания</span></button>
+        <button data-nav="tasks" class="nav-item flex flex-col items-center py-1 px-3 rounded-full text-gray-600"><i class="fas fa-home text-xl"></i><span class="text-xs mt-1">Главная</span></button>
         <button data-nav="school" class="nav-item flex flex-col items-center py-1 px-3 rounded-full text-gray-600"><i class="fas fa-school text-xl"></i><span class="text-xs mt-1">Школа</span></button>
         <button data-nav="constructor" class="nav-item mentor-only flex flex-col items-center py-1 px-3 rounded-full text-gray-600"><i class="fas fa-pen-ruler text-xl"></i><span class="text-xs mt-1">Конструктор</span></button>
-        <button data-nav="notifications" class="nav-item student-only flex flex-col items-center py-1 px-3 rounded-full text-gray-600 relative">
+        <button data-nav="friends" class="nav-item student-only flex flex-col items-center py-1 px-3 rounded-full text-gray-600 relative">
             <span class="relative inline-block">
-                <i class="fas fa-bell text-xl"></i>
-                <span id="navNotifBadge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center" style="font-size:9px;"></span>
+                <i class="fas fa-user-friends text-xl"></i>
+                <span id="navFriendsBadge" class="hidden absolute -top-1 -right-2 bg-red-500 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center" style="font-size:9px;"></span>
             </span>
-            <span class="text-xs mt-1">Сводки</span>
+            <span class="text-xs mt-1">Друзья</span>
         </button>
-        <button data-nav="profile" class="nav-item flex flex-col items-center py-1 px-3 rounded-full text-gray-600"><i class="fas fa-user-circle text-xl"></i><span class="text-xs mt-1">Профиль</span></button>
+        <button data-nav="more" class="nav-item flex flex-col items-center py-1 px-3 rounded-full text-gray-600"><i class="fas fa-ellipsis-h text-xl"></i><span class="text-xs mt-1">Прочее</span></button>
+        <!-- Только на компьютере: в боковом меню нет шапки, поэтому профиль и уведомления здесь -->
+        <button data-act="profile" class="nav-item desk-only flex flex-col items-center py-1 px-3 rounded-full text-gray-600"><i class="fas fa-user-circle text-xl"></i><span class="text-xs mt-1">Профиль</span></button>
+        <button data-act="notifs" class="nav-item desk-only flex flex-col items-center py-1 px-3 rounded-full text-gray-600 relative"><span class="relative inline-block"><i class="fas fa-bell text-xl"></i><span id="deskNotifBadge" class="hidden absolute -top-1 -right-2 bg-red-500 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center" style="font-size:9px;"></span></span><span class="text-xs mt-1">Уведомления</span></button>
+    </div>
+</div>
+
+<!-- ОКНО: ПРОФИЛЬ -->
+<div id="profileModal" class="modal-anim fixed inset-0 z-50 hidden">
+    <div>
+        <h2>Профиль</h2>
+        <div class="relative overflow-hidden" id="profileCard" style="border-radius:24px;">
+            <!-- Баннер профиля (свой, не контактный) -->
+            <div id="profileBanner" class="hidden" style="position:absolute;top:0;left:0;right:0;height:150px;pointer-events:none;">
+                <img id="profileBannerImg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
+                <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,0.12) 35%,rgba(255,255,255,0.78) 74%,#fff 100%);"></div>
+            </div>
+            <input type="file" id="bannerFileInput" accept="image/*" class="hidden">
+            <div id="profileHeaderRow" class="flex items-center gap-4 mb-4" style="position:relative;z-index:1;">
+                <div class="relative flex-shrink-0">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center text-2xl font-bold text-blue-700 overflow-hidden" id="profileAvatar"></div>
+                    <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 id="profileName" class="text-lg font-bold leading-tight" style="overflow-wrap:anywhere;"></h3>
+                    <p class="text-xs mt-1 text-gray-500"><span id="profileRole"></span> · <span id="profileClass"></span></p>
+                    <div id="profileSchoolBadge" class="hidden mt-1"><span class="school-badge"><i class="fas fa-school text-xs"></i><span id="profileSchoolName"></span></span></div>
+                </div>
+            </div>
+            <!-- Одна длинная кнопка: открывает «Аккаунт» -->
+            <button id="openSettingsBtn" type="button" class="w-full flex items-center justify-center gap-2 font-bold rounded-2xl py-3 mb-4" style="position:relative;z-index:1;background:#eff6ff;color:#1862CF;">
+                <i class="fas fa-pencil-alt"></i>Изменить
+                <span id="settingsDot" class="hidden" style="position:absolute;top:6px;right:10px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;"></span>
+            </button>
+            <!-- Кнопки простолюдина -->
+            <div class="student-only hidden grid grid-cols-3 gap-2" style="position:relative;z-index:1;">
+                <button id="awardsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
+                    <i class="fas fa-trophy text-xl"></i>
+                    <span class="text-xs font-bold">Достижения</span>
+                </button>
+                <button id="statsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
+                    <i class="fas fa-chart-bar text-xl"></i>
+                    <span class="text-xs font-bold">Статистика</span>
+                </button>
+                <button id="myClassBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
+                    <i class="fas fa-users text-xl"></i>
+                    <span class="text-xs font-bold">Мой класс</span>
+                </button>
+            </div>
+            <div class="mt-5 text-xs text-gray-400 text-center">Сайт создан в развлекательных и юмористических целях и не несёт негативный характер. Данной организации не существует.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ОКНО: УВЕДОМЛЕНИЯ -->
+<div id="notifModal" class="modal-anim fixed inset-0 z-50 hidden">
+    <div>
+        <h2>Уведомления</h2>
+        <div class="flex items-center justify-end mb-3">
+            <button id="markAllReadBtn" class="text-xs text-blue-700 font-semibold py-1.5 px-3 bg-blue-50 rounded-full hover:bg-blue-100 transition-all">Всё прочитано</button>
+        </div>
+        <button id="sendNotifFromFeedBtn" class="mentor-only hidden w-full mb-4 flex items-center justify-center gap-2 bg-blue-600 text-white font-bold py-2.5 rounded-2xl hover:bg-blue-700 transition-all">
+            <i class="fas fa-paper-plane"></i> Отправить уведомление
+        </button>
+        <div id="notificationsListContainer" class="space-y-3">
+            <div class="text-center text-gray-400 py-10">Загрузка...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ОКНО: ПЕРЕКЛИЧКА -->
+<div id="chatModal" class="modal-anim fixed inset-0 z-50 hidden fs-modal fs-win">
+    <div class="fs-panel" style="overflow:hidden !important;padding-bottom:0 !important;">
+        <div class="fs-head" style="gap:10px;">
+            <button type="button" id="chatBackBtn" class="glass-back" aria-label="Назад"><i class="fas fa-arrow-left"></i></button>
+            <span id="chatAva" style="cursor:pointer;display:inline-flex;"></span>
+            <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;"><span id="chatName" class="chat-name"></span><span id="chatShk" style="display:inline-flex;"></span></div>
+                <div id="chatStatus" class="chat-status"></div>
+            </div>
+            <button type="button" id="chatMenuBtn" class="chat-menu" aria-label="Удалить из друзей"><i class="fas fa-user-minus"></i></button>
+        </div>
+        <div id="chatMsgs" class="chat-msgs"></div>
+        <div id="chatBar" class="chat-bar"></div>
+    </div>
+</div>
+
+<!-- ОКНО: ШАКА -->
+<div id="shakaModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4" style="z-index:70;">
+    <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6 text-center">
+        <div id="shakaBody"></div>
+        <button id="shakaCloseBtn" type="button" class="mt-5 w-full py-3 rounded-2xl bg-gray-100 text-gray-600 font-bold">Закрыть</button>
     </div>
 </div>
 
@@ -1895,11 +2022,11 @@
 <div id="sortModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6">
         <div class="flex items-center justify-between mb-4">
-            <h3 class="font-extrabold text-lg text-gray-900"><i class="fas fa-arrow-down-wide-short"></i> Сортировать по</h3>
+            <h3 class="font-extrabold text-lg text-gray-900"><i class="fas fa-sort"></i> Сортировать по</h3>
             <button id="closeSortBtn" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500">&times;</button>
         </div>
         <div id="sortOptions" class="space-y-2">
-            <button type="button" class="sort-opt" data-sort="new"><i class="fas fa-clock-rotate-left"></i><span>Сначала новые</span><i class="fas fa-check sort-ck"></i></button>
+            <button type="button" class="sort-opt" data-sort="new"><i class="fas fa-clock"></i><span>Сначала новые</span><i class="fas fa-check sort-ck"></i></button>
             <button type="button" class="sort-opt" data-sort="old"><i class="fas fa-hourglass-start"></i><span>Сначала старые</span><i class="fas fa-check sort-ck"></i></button>
             <button type="button" class="sort-opt" data-sort="done"><i class="fas fa-circle-check"></i><span>Сначала выполненные</span><i class="fas fa-check sort-ck"></i></button>
             <button type="button" class="sort-opt" data-sort="undone"><i class="fas fa-circle-dot"></i><span>Сначала невыполненные</span><i class="fas fa-check sort-ck"></i></button>
@@ -1925,7 +2052,7 @@
 </div>
 
 <!-- ОКНО: МОЙ КЛАСС (на весь экран) -->
-<div id="classScreen" class="modal-anim fs-win fixed inset-0 hidden flex flex-col" style="z-index:45;background:linear-gradient(180deg,#f3f6fc 0%,#eef2fa 100%);">
+<div id="classScreen" class="modal-anim fs-win fixed inset-0 hidden flex flex-col" style="z-index:45;background:#fff;">
     <div class="flex items-center gap-3 px-4 pt-4 pb-3 flex-shrink-0">
         <button id="closeClassScreenBtn" title="Назад" class="glass-back"><i class="fas fa-arrow-left"></i></button>
         <div class="min-w-0">
@@ -1991,7 +2118,7 @@
 <div id="settingsModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
-            <h2 class="font-extrabold text-xl text-gray-900"><i class="fas fa-gear"></i> Настройки</h2>
+            <h2 class="font-extrabold text-xl text-gray-900"><i class="fas fa-id-card"></i> Аккаунт</h2>
             <button id="closeSettingsBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
         </div>
         <div class="flex-1 overflow-y-auto px-5 pb-8 space-y-3">
@@ -2044,7 +2171,7 @@
                     </div>
                 </div>
             </div>
-            <button id="logoutAllBtn" type="button" class="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 active:scale-[0.99] transition-all text-white font-bold rounded-2xl py-3.5"><i class="fas fa-sign-out-alt"></i>Выйти</button>
+            <button id="logoutAllBtn" type="button" class="w-full flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 active:scale-[0.99] transition-all text-red-500 font-semibold rounded-2xl py-3"><i class="fas fa-sign-out-alt"></i>Выйти</button>
         </div>
     </div>
 </div>
@@ -2069,6 +2196,16 @@
     <button id="qrScanCloseBtn" type="button" style="margin-top:16px;padding:12px 32px;border-radius:16px;background:rgba(255,255,255,0.15);color:#fff;font-weight:700;border:none;cursor:pointer;">Отмена</button>
 </div>
 
+<div id="statsModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+    <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
+        <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
+            <h2 class="font-extrabold text-xl text-gray-900"><i class="fas fa-chart-bar"></i> Статистика</h2>
+            <button id="closeStatsBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
+        </div>
+        <div id="statsContent" class="flex-1 overflow-y-auto px-5 pb-8"></div>
+    </div>
+</div>
+
 <div id="awardsModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-end justify-center">
     <div class="bg-white rounded-t-3xl w-full max-w-lg animate-fade-slide-up" style="max-height:85vh;display:flex;flex-direction:column;">
         <div class="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
@@ -2089,9 +2226,9 @@
             <button id="closeCertBtn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200">&times;</button>
         </div>
         <div class="p-5">
-            <p class="text-gray-600 text-sm mb-4">Введите ваше полное имя — оно появится на сертификате.</p>
-            <input id="certNameInput" type="text" placeholder="Иванов Иван Иванович" maxlength="60"
-                class="w-full border-2 border-blue-200 rounded-xl p-3 text-base font-medium focus:outline-none focus:border-blue-500 mb-4">
+            <p class="text-gray-600 text-sm mb-3">На сертификате будет имя из вашего профиля. Изменить его здесь нельзя.</p>
+            <input id="certNameInput" type="text" readonly tabindex="-1" maxlength="60"
+                class="w-full border-2 border-gray-200 bg-gray-50 text-gray-700 rounded-xl p-3 text-base font-bold mb-4 cursor-default select-none" style="outline:none;">
             <!-- Превью сертификата -->
             <canvas id="certCanvas" style="width:100%;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.12);display:block;"></canvas>
             <div class="flex gap-3 mt-4">
@@ -2486,6 +2623,7 @@
                 showMainApp(user);
             }
         } else {
+            if (window.friendsStop) window.friendsStop();
             currentUserObj = null; userRole = null; userClass = null;
             userDisplayName = "Пользователь"; userSchool = null; currentTab = null;
             completedTasksData.clear(); mentorStudentsList = [];
@@ -2575,6 +2713,7 @@
         await Promise.all(preload);
 
         // Теперь данные готовы — рисуем задания
+        if (userRole !== "mentor" && window.friendsStart) window.friendsStart();
         switchNav("tasks");
         const tasks = [ loadTasks(), checkUnreadNotifs() ];
 
@@ -2615,7 +2754,7 @@
     feedbackModal?.addEventListener("click", (e) => { if (e.target === feedbackModal) feedbackModal.classList.add("hidden"); });
 
     /* ===== НАВИГАЦИЯ ===== */
-    const TAB_ORDER = ['tasks', 'school', 'notifications', 'constructor', 'profile'];
+    const TAB_ORDER = ['tasks', 'school', 'constructor', 'friends', 'more'];
     let currentTab = 'tasks';
 
     function switchNav(tab) {
@@ -2660,7 +2799,7 @@
         document.querySelector(`[data-nav="${tab}"]`)?.classList.add("active");
         document.getElementById("greetingContainer").classList.toggle("hidden", tab !== "tasks");
         if (tab === "constructor" && userRole === "mentor") setTimeout(renderConstructorUI, 120);
-        if (tab === "notifications") setTimeout(loadNotifications, 120);
+        if (tab === "friends") setTimeout(() => { if (window.friendsOnShow) window.friendsOnShow(); }, 120);
         if (tab === "school") setTimeout(loadSchoolPage, 120);
 
         lastNavSwitch = Date.now();
@@ -2975,7 +3114,7 @@
     function updateNotifBadge(count) {
         unreadNotifCount = count;
         const label = count > 99 ? "99+" : String(count);
-        const ids = ["navNotifBadge", "headerNotifBadge", "profileNotifBadge"];
+        const ids = ["navNotifBadge", "headerNotifBadge", "profileNotifBadge", "deskNotifBadge"];
         ids.forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
@@ -3136,7 +3275,7 @@
         if (userRole === "mentor") {
             document.getElementById("sendNotifModal").classList.remove("hidden");
         } else {
-            switchNav("notifications");
+            window.openNotifModal();
         }
     });
 
@@ -3342,7 +3481,7 @@
                 main = `<button data-id="${t.id}" class="task-start tbtn soft">Мои ответы</button>`;
             }
             let extra = '';
-            if (!isOlympiad && hasCompleted && attemptsCount > 1) extra += `<button data-id="${t.id}" class="attempts-history-btn tmini" style="background:#eef0f6;color:#64748b;"><i class="fas fa-clock-rotate-left"></i>История попыток</button>`;
+            if (!isOlympiad && hasCompleted && attemptsCount > 1) extra += `<button data-id="${t.id}" class="attempts-history-btn tmini" style="background:#eef0f6;color:#64748b;"><i class="fas fa-clock"></i>История попыток</button>`;
             if (isOlympiad && hasCompleted && userRole === 'student') extra += `<button data-id="${t.id}" class="cert-btn tmini" style="background:#fef3c7;color:#92400e;"><i class="fas fa-award"></i>Сертификат</button>`;
             if (userRole === 'mentor') extra += `<button data-id="${t.id}" class="invite-code-btn tmini" style="background:#e8f9ee;color:#15803d;"><i class="fas fa-qrcode"></i>Код приглашения</button>`;
 
@@ -3927,7 +4066,35 @@
     document.getElementById("customizeBtnMentor")?.addEventListener("click", openCustomize);
 
     /* ===== КОЛОКОЛЬЧИК УЧИТЕЛЯ В ШАПКЕ ===== */
-    document.getElementById("headerNotifBtn")?.addEventListener("click", () => switchNav("notifications"));
+    /* ===== Окна «Профиль» и «Уведомления», кнопки шапки ===== */
+    (function setupHeaderButtons() {
+        const $h = id => document.getElementById(id);
+        window.openProfileModal = () => { vib(8); $h("profileModal").classList.remove("hidden"); };
+        window.openNotifModal = () => { vib(8); $h("notifModal").classList.remove("hidden"); loadNotifications(); };
+        $h("headerProfileBtn")?.addEventListener("click", window.openProfileModal);
+        $h("headerNotifBtn")?.addEventListener("click", window.openNotifModal);
+        document.querySelectorAll('[data-act="profile"]').forEach(b => b.addEventListener("click", window.openProfileModal));
+        document.querySelectorAll('[data-act="notifs"]').forEach(b => b.addEventListener("click", window.openNotifModal));
+        // логотип — прокрутка к самому верху
+        $h("mainLogo")?.addEventListener("click", () => {
+            vib(6);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            document.querySelectorAll("#mainApp > .flex-1").forEach(el => el.scrollTo && el.scrollTo({ top: 0, behavior: "smooth" }));
+        });
+        // аватар в шапке повторяет аватар профиля (без рамки)
+        const src = $h("profileAvatar"), dst = $h("headerAvatar");
+        const syncAv = () => {
+            if (!src || !dst) return;
+            const img = src.querySelector("img");
+            if (img && img.getAttribute("src")) dst.innerHTML = '<img src="' + img.getAttribute("src") + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">';
+            else { const t = (src.textContent || "").trim(); dst.textContent = t || ""; if (!t) dst.innerHTML = '<i class="fas fa-user"></i>'; }
+        };
+        if (src) { new MutationObserver(syncAv).observe(src, { childList: true, characterData: true, subtree: true }); syncAv(); }
+        // красная точка «привяжите почту» дублируется на аватарке
+        const dot = $h("settingsDot"), hdot = $h("headerProfileDot");
+        if (dot && hdot) { const syncDot = () => hdot.classList.toggle("hidden", dot.classList.contains("hidden")); new MutationObserver(syncDot).observe(dot, { attributes: true, attributeFilter: ["class"] }); syncDot(); }
+        // «Всё прочитано», карандаш и т.п. в окнах работают по прежним id
+    })();
 
     /* ===== КОД ЗАДАНИЯ ===== */
     function generateInviteCode() {
@@ -4321,13 +4488,12 @@
         certTaskTitle = currentTask?.title || 'Олимпиада';
         document.getElementById("certNameInput").value = userDisplayName || '';
         document.getElementById("certModal").classList.remove("hidden");
-        renderCertPreview(document.getElementById("certNameInput").value);
+        renderCertPreview(userDisplayName);
     }
 
     document.getElementById("closeCertBtn")?.addEventListener("click", () => document.getElementById("certModal").classList.add("hidden"));
     document.getElementById("certModal")?.addEventListener("click", (e) => { if (e.target===document.getElementById("certModal")) document.getElementById("certModal").classList.add("hidden"); });
-    document.getElementById("certNameInput")?.addEventListener("input", (e) => renderCertPreview(e.target.value));
-    document.getElementById("certPreviewBtn")?.addEventListener("click", () => renderCertPreview(document.getElementById("certNameInput").value));
+    document.getElementById("certPreviewBtn")?.addEventListener("click", () => renderCertPreview(userDisplayName));
 
     async function renderCertPreview(name) {
         const canvas = document.getElementById("certCanvas");
@@ -4350,7 +4516,7 @@
     }
 
     document.getElementById("certDownloadBtn")?.addEventListener("click", async () => {
-        const name = (document.getElementById("certNameInput").value || "").trim() || "Участник";
+        const name = (userDisplayName || "").trim() || "Участник";
         await renderCertPreview(name);
         const canvas = document.getElementById("certCanvas");
         const link = document.createElement("a");
@@ -5848,7 +6014,7 @@
                         <div style="${avatarStyle}">${avatarInner}</div>
                         <h3 style="font-weight:900;font-size:1.25rem;color:#0f172a;text-align:center;line-height:1.25;overflow-wrap:anywhere;" class="pp-name">${escapeHtml(name)}${badgeEmoji?' '+escapeHtml(badgeEmoji):''}</h3>
                         ${titleText?`<div style="font-size:0.85rem;color:#8b5cf6;font-weight:700;margin-top:4px;text-align:center;overflow-wrap:anywhere;">${titleText}</div>`:''}
-                        <div class="pp-sub" style="font-size:0.85rem;color:#64748b;margin-top:6px;text-align:center;">${uData.role==='mentor'?'<i class="fas fa-chalkboard-user"></i> Наставник':'<i class="fas fa-graduation-cap"></i> Простолюдин'}${classesStr?' · '+escapeHtml(classesStr):''}</div>
+                        <div class="pp-sub" style="font-size:0.85rem;color:#64748b;margin-top:6px;text-align:center;">${uData.role==='mentor'?'<i class="fas fa-user-tie"></i> Наставник':'<i class="fas fa-graduation-cap"></i> Простолюдин'}${classesStr?' · '+escapeHtml(classesStr):''}</div>
                     </div>
                 </div>
                 ${uData.school?`<div class="pp-card" style="display:flex;align-items:center;gap:14px;text-align:left;">
@@ -5860,6 +6026,7 @@
                     <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">${chips}</div>
                 </div>` : ''}
             `;
+            if (window.friendsAfterProfile) window.friendsAfterProfile(content, uid, name);
         } catch(err) { content.innerHTML = `<div style="color:#ef4444;padding:2rem;text-align:center;">Ошибка: ${err.message}</div>`; }
     }
 
@@ -6182,9 +6349,359 @@
  
 
 
+    /* ===== ДРУЗЬЯ · ПЕРЕКЛИЧКА · ШАКА ===== */
+    (function friendsModule() {
+        const $f = id => document.getElementById(id);
+        const FV = firebase.firestore.FieldValue;
+        const SHAKA = "img1/shaka.png", SHAKA_GRAY = "img1/shaka-gray.png";
+        const TZ_MS = 4 * 3600 * 1000, DAY_MS = 86400000;        // сутки считаем по UTC+4 (Самара), одинаково у обоих друзей
+        const dayKey = ms => Math.floor((ms + TZ_MS) / DAY_MS);
+        const pairOf = (a, b) => [a, b].sort().join("_");
+        const ONLINE_MS = 330000, BEAT_MS = 240000;
+        let me = null, myName = "";
+        let friends = new Map(), chats = new Map(), incoming = [], outgoing = [];
+        let unsubs = [], beatTimer = null, students = null, studentsAt = 0, lastErr = null;
+        let frTab = "friends", chatWith = null, unsubMsgs = null, unsubPres = null, statusTimer = null, lastSeen = 0, sendLock = false;
+        const avPending = {};
+
+        const plural = n => (n % 10 === 1 && n % 100 !== 11) ? "день" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "дня" : "дней";
+        const shakaImg = (gray, size) => `<img src="${gray ? SHAKA_GRAY : SHAKA}" alt="" class="shk-ico" style="width:${size}px;height:${size}px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🤙',style:'font-size:${Math.round(size * 0.85)}px;line-height:1;${gray ? 'filter:grayscale(1);opacity:.6;' : ''}'}))">`;
+        const errHtml = e => {
+            const denied = e && (e.code === "permission-denied" || /permission/i.test(e.message || ""));
+            return `<div class="fr-empty">${denied ? "Нет доступа к данным. Администратору нужно добавить правила Firestore для друзей." : "Не удалось загрузить: " + escapeHtml((e && (e.message || e.code)) || "ошибка")}</div>`;
+        };
+
+        /* ---- аватарки ---- */
+        async function avatarUrl(uid) {
+            if (avatarCache.has(uid)) return avatarCache.get(uid);
+            if (!avPending[uid]) avPending[uid] = loadAvatar(uid).then(u => { avatarCache.set(uid, u); return u; });
+            return avPending[uid];
+        }
+        function avHtml(uid, name, size) {
+            const url = avatarCache.has(uid) ? avatarCache.get(uid) : null;
+            return `<span class="fr-av" data-uid="${escapeHtml(uid)}" data-name="${escapeHtml(name)}" data-size="${size}" style="display:inline-flex;flex-shrink:0;">${avatarCircleHtml(url, (name || "?").charAt(0).toUpperCase(), null, size)}</span>`;
+        }
+        function fillAvs(root) {
+            root.querySelectorAll(".fr-av[data-uid]").forEach(async el => {
+                const url = await avatarUrl(el.dataset.uid);
+                if (url && !el.dataset.done) { el.innerHTML = avatarCircleHtml(url, (el.dataset.name || "?").charAt(0).toUpperCase(), null, +el.dataset.size); el.dataset.done = "1"; }
+            });
+        }
+
+        /* ---- состояние Шаки ---- */
+        function shakaInfo(ch) {
+            const sh = (ch && ch.shaka) || { status: "none" };
+            const today = dayKey(Date.now());
+            if (sh.status === "pending") return { state: "pending", by: sh.requestedBy };
+            if (sh.status === "active") {
+                if (today - sh.doneDay >= 2) return { state: "none", dead: true };       // сутки без шаки — серия сгорела
+                return { state: "active", days: sh.days || 1, colored: sh.doneDay === today, sent: sh.lastSent || {}, today };
+            }
+            return { state: "none" };
+        }
+        const friendName = uid => (friends.get(uid) || {}).name || "Друг";
+
+        /* ---- запуск / остановка ---- */
+        function start() {
+            if (!currentUserObj) return;
+            stop();
+            me = currentUserObj.uid; myName = userDisplayName;
+            const onErr = e => { lastErr = e; console.error("friends:", e); renderAll(); };
+            unsubs.push(db.collection("friendRequests").where("to", "==", me).onSnapshot(s => { incoming = s.docs.map(d => Object.assign({ id: d.id }, d.data())); lastErr = null; renderAll(); }, onErr));
+            unsubs.push(db.collection("friendRequests").where("from", "==", me).onSnapshot(s => { outgoing = s.docs.map(d => Object.assign({ id: d.id }, d.data())); renderAll(); }, onErr));
+            unsubs.push(db.collection("friendships").where("users", "array-contains", me).onSnapshot(s => {
+                friends = new Map();
+                s.docs.forEach(d => { const x = d.data(); const other = (x.users || []).find(u => u !== me); if (other) friends.set(other, { uid: other, name: (x.names || {})[other] || "Друг", pair: d.id }); });
+                if (chatWith && !friends.has(chatWith)) closeChat();
+                renderAll();
+            }, onErr));
+            unsubs.push(db.collection("chats").where("users", "array-contains", me).onSnapshot(s => {
+                chats = new Map(); s.docs.forEach(d => chats.set(d.id, d.data()));
+                renderAll(); if (chatWith) { renderChatHead(); renderChatBar(); }
+            }, onErr));
+            beat(); beatTimer = setInterval(beat, BEAT_MS);
+        }
+        function stop() {
+            unsubs.forEach(u => { try { u(); } catch (_) {} }); unsubs = [];
+            clearInterval(beatTimer); beatTimer = null;
+            closeChat(true);
+            me = null; friends = new Map(); chats = new Map(); incoming = []; outgoing = []; students = null; lastErr = null;
+            try { $f("friendsList").innerHTML = ""; $f("friendRequestsList").innerHTML = ""; } catch (_) {}
+        }
+        function beat() { if (me && !document.hidden) db.collection("users").doc(me).set({ lastSeen: Date.now() }, { merge: true }).catch(() => {}); }
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) beat(); });
+
+        /* ---- списки ---- */
+        function renderAll() {
+            if (!$f("friendsList")) return;
+            renderFriends(); renderRequests(); updateBadges();
+            if ($f("friendSearchInput").value.trim()) runSearch();
+        }
+        function updateBadges() {
+            const shakaReq = [...friends.values()].filter(f => { const i = shakaInfo(chats.get(f.pair)); return i.state === "pending" && i.by && i.by !== me; }).length;
+            const n = incoming.length + shakaReq;
+            const b = $f("navFriendsBadge"); if (b) { b.textContent = n > 9 ? "9+" : n; b.classList.toggle("hidden", n === 0); }
+            const c = $f("friendReqCount"); if (c) { c.textContent = incoming.length; c.classList.toggle("hidden", incoming.length === 0); }
+        }
+        function renderFriends() {
+            const box = $f("friendsList");
+            if (lastErr) { box.innerHTML = errHtml(lastErr); return; }
+            const arr = [...friends.values()].sort((a, b) => a.name.localeCompare(b.name, "ru"));
+            if (!arr.length) { box.innerHTML = '<div class="fr-empty">Пока нет друзей.<br>Найдите кого-нибудь через поиск выше.</div>'; return; }
+            box.innerHTML = arr.map(f => {
+                const info = shakaInfo(chats.get(f.pair));
+                const sh = info.state === "active" ? `<span class="shk-chip ${info.colored ? "" : "gray"}">${shakaImg(!info.colored, 16)}${info.days}</span>` : "";
+                const req = info.state === "pending" && info.by !== me ? '<div class="fr-sub" style="color:#1862CF;">Предлагает Шаку</div>' : "";
+                return `<div class="fr-card" data-chat="${escapeHtml(f.uid)}"><span data-prof="${escapeHtml(f.uid)}" class="fr-ava">${avHtml(f.uid, f.name, 46)}</span><div style="min-width:0;flex:1;"><div class="fr-name"><span class="fr-nm">${escapeHtml(f.name)}</span>${sh}</div>${req}</div><i class="fas fa-chevron-right" style="color:#cbd5e1;"></i></div>`;
+            }).join("");
+            fillAvs(box);
+        }
+        function renderRequests() {
+            const box = $f("friendRequestsList");
+            if (lastErr) { box.innerHTML = errHtml(lastErr); return; }
+            let h = "";
+            if (!incoming.length && !outgoing.length) h = '<div class="fr-empty">Заявок нет</div>';
+            if (incoming.length) h += incoming.map(r => `<div class="fr-card" style="cursor:default;"><span data-prof="${escapeHtml(r.from)}" class="fr-ava">${avHtml(r.from, r.fromName || "Друг", 46)}</span><div style="min-width:0;flex:1;"><div class="fr-name"><span class="fr-nm">${escapeHtml(r.fromName || "Друг")}</span></div><div class="fr-sub">хочет дружить</div></div><button class="fr-btn" data-accept="${escapeHtml(r.id)}">Принять</button><button class="fr-btn red" data-decline="${escapeHtml(r.id)}" aria-label="Отклонить"><i class="fas fa-times"></i></button></div>`).join("");
+            if (outgoing.length) h += `<div class="fr-sec">Отправленные</div>` + outgoing.map(r => `<div class="fr-card" style="cursor:default;"><span data-prof="${escapeHtml(r.to)}" class="fr-ava">${avHtml(r.to, r.toName || "Друг", 46)}</span><div style="min-width:0;flex:1;"><div class="fr-name"><span class="fr-nm">${escapeHtml(r.toName || "Друг")}</span></div><div class="fr-sub">ждёт ответа</div></div><button class="fr-btn gray" data-cancel="${escapeHtml(r.id)}">Отозвать</button></div>`).join("");
+            box.innerHTML = h; fillAvs(box);
+        }
+        function setFrTab(t) {
+            frTab = t; vib(6);
+            $f("friendsSeg").classList.toggle("r", t === "requests");
+            $f("friendsSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.frtab === t));
+            $f("friendsList").classList.toggle("hidden", t !== "friends");
+            $f("friendRequestsList").classList.toggle("hidden", t !== "requests");
+        }
+
+        /* ---- действия с заявками ---- */
+        async function sendRequest(uid, name) {
+            if (!me || uid === me) return;
+            if (friends.has(uid)) return;
+            const inc = incoming.find(r => r.from === uid);
+            if (inc) { acceptRequest(inc.id); return; }
+            if (outgoing.some(r => r.to === uid)) return;
+            try {
+                await db.collection("friendRequests").doc(me + "_" + uid).set({ from: me, to: uid, fromName: myName, toName: name, createdAt: FV.serverTimestamp() });
+                vib(10); showToast("Заявка отправлена");
+            } catch (e) { showToast("Не удалось отправить: " + (e.code || e.message), true); }
+        }
+        async function acceptRequest(id) {
+            const r = incoming.find(x => x.id === id); if (!r) return;
+            const pid = pairOf(me, r.from);
+            try {
+                const batch = db.batch();
+                batch.set(db.collection("friendships").doc(pid), { users: [me, r.from], names: { [me]: myName, [r.from]: r.fromName || "Друг" }, createdAt: FV.serverTimestamp() });
+                batch.set(db.collection("chats").doc(pid), { users: [me, r.from], shaka: { status: "none", days: 0 } });
+                batch.delete(db.collection("friendRequests").doc(id));
+                await batch.commit();
+                vib(12); showToast("Теперь вы друзья");
+            } catch (e) { showToast("Не удалось принять: " + (e.code || e.message), true); }
+        }
+        async function deleteRequest(id, msg) {
+            try { await db.collection("friendRequests").doc(id).delete(); if (msg) showToast(msg); } catch (e) { showToast("Ошибка: " + (e.code || e.message), true); }
+        }
+
+        /* ---- поиск ---- */
+        async function ensureStudents() {
+            if (students && Date.now() - studentsAt < 300000) return;
+            const snap = await db.collection("users").where("role", "==", "student").get();
+            students = snap.docs.map(d => { const x = d.data(); return { uid: d.id, name: x.displayName || (x.email || "").split("@")[0] || "Пользователь", cls: Array.isArray(x.class) ? x.class.join(", ") : (x.class || "") }; });
+            studentsAt = Date.now();
+        }
+        let searchSeq = 0;
+        async function runSearch() {
+            const q = $f("friendSearchInput").value.trim().toLowerCase();
+            const res = $f("friendSearchResults"), main = $f("friendsMainBlock");
+            const seq = ++searchSeq;
+            if (!q) { res.classList.add("hidden"); main.classList.remove("hidden"); return; }
+            main.classList.add("hidden"); res.classList.remove("hidden");
+            if (!students || Date.now() - studentsAt >= 300000) {
+                res.innerHTML = '<div class="fr-empty"><i class="fas fa-spinner fa-spin"></i></div>';
+                try { await ensureStudents(); } catch (e) { if (seq === searchSeq) res.innerHTML = errHtml(e); return; }
+            }
+            if (seq !== searchSeq) return;
+            const found = students.filter(s => s.uid !== me && s.name.toLowerCase().includes(q)).slice(0, 20);
+            if (!found.length) { res.innerHTML = '<div class="fr-empty">Никого не нашли</div>'; return; }
+            res.innerHTML = found.map(s => {
+                let btn;
+                if (friends.has(s.uid)) btn = '<span class="fr-btn gray" style="pointer-events:none;">В друзьях</span>';
+                else if (outgoing.some(r => r.to === s.uid)) btn = '<span class="fr-btn gray" style="pointer-events:none;">Отправлено</span>';
+                else if (incoming.some(r => r.from === s.uid)) btn = `<button class="fr-btn" data-add="${escapeHtml(s.uid)}">Принять</button>`;
+                else btn = `<button class="fr-btn" data-add="${escapeHtml(s.uid)}">Добавить</button>`;
+                return `<div class="fr-card" style="cursor:default;"><span data-prof="${escapeHtml(s.uid)}" class="fr-ava">${avHtml(s.uid, s.name, 46)}</span><div style="min-width:0;flex:1;"><div class="fr-name"><span class="fr-nm">${escapeHtml(s.name)}</span></div>${s.cls ? `<div class="fr-sub">${escapeHtml(s.cls)}</div>` : ""}</div>${btn}</div>`;
+            }).join("");
+            fillAvs(res);
+        }
+
+        /* ---- перекличка ---- */
+        function fmtTime(ms) {
+            const d = new Date(ms), hm = d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+            const dk = dayKey(ms), t = dayKey(Date.now());
+            if (dk === t) return hm; if (dk === t - 1) return "вчера, " + hm;
+            return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) + ", " + hm;
+        }
+        function openChat(uid) {
+            const f = friends.get(uid); if (!f) return;
+            closeChat(true);
+            chatWith = uid; vib(8);
+            $f("chatName").textContent = f.name;
+            $f("chatAva").innerHTML = avHtml(uid, f.name, 42); fillAvs($f("chatAva"));
+            $f("chatMsgs").innerHTML = '<div class="fr-empty"><i class="fas fa-spinner fa-spin"></i></div>';
+            renderStatus(); renderChatHead(); renderChatBar();
+            $f("chatModal").classList.remove("hidden");
+            if (typeof applyLens === "function") applyLens($f("chatBackBtn"), "backLens46");
+            unsubMsgs = db.collection("chats").doc(f.pair).collection("messages").orderBy("createdAt", "desc").limit(60).onSnapshot(snap => {
+                const arr = snap.docs.map(d => { const x = d.data({ serverTimestamps: "estimate" }); return { from: x.from, kind: x.kind, ms: x.createdAt ? x.createdAt.toMillis() : Date.now() }; }).reverse();
+                renderMsgs(arr);
+            }, e => { $f("chatMsgs").innerHTML = errHtml(e); });
+            unsubPres = db.collection("users").doc(uid).onSnapshot(d => { lastSeen = ((d.data() || {}).lastSeen) || 0; renderStatus(); }, () => { lastSeen = 0; renderStatus(); });
+            statusTimer = setInterval(renderStatus, 30000);
+        }
+        function closeChat(silent) {
+            if (unsubMsgs) { try { unsubMsgs(); } catch (_) {} unsubMsgs = null; }
+            if (unsubPres) { try { unsubPres(); } catch (_) {} unsubPres = null; }
+            clearInterval(statusTimer); statusTimer = null;
+            chatWith = null; lastSeen = 0;
+            const m = $f("chatModal"); if (m && !m.classList.contains("hidden")) m.classList.add("hidden");
+        }
+        function renderStatus() {
+            const el = $f("chatStatus"); if (!el || !chatWith) return;
+            const on = lastSeen && Date.now() - lastSeen < ONLINE_MS;
+            el.innerHTML = on ? '<span class="on-dot"></span>в сети' : "не в сети";
+            el.style.color = on ? "#16a34a" : "#94a3b8";
+        }
+        function renderChatHead() {
+            const el = $f("chatShk"); if (!el || !chatWith) return;
+            const f = friends.get(chatWith); if (!f) return;
+            const i = shakaInfo(chats.get(f.pair));
+            el.innerHTML = i.state === "active" ? `<button type="button" class="shk-chip ${i.colored ? "" : "gray"}" data-ca="shaka" aria-label="Шака">${shakaImg(!i.colored, 18)}${i.days}</button>` : "";
+        }
+        function renderChatBar() {
+            const bar = $f("chatBar"); if (!bar || !chatWith) return;
+            const f = friends.get(chatWith); if (!f) return;
+            const i = shakaInfo(chats.get(f.pair)), nm = escapeHtml(f.name);
+            let h = "";
+            if (i.state === "none") h = `<button class="chat-main" data-ca="req">${shakaImg(false, 22)}<span>Начать Шаку</span></button><div class="chat-hint">${i.dead ? "Серия сгорела. Можно начать заново" : "Предложите другу вести серию: шаку нужно отправлять каждый день"}</div>`;
+            else if (i.state === "pending" && i.by === me) h = `<div class="chat-hint">Заявка отправлена. Ждём ответа</div><button class="chat-sec" data-ca="cancel">Отменить заявку</button>`;
+            else if (i.state === "pending") h = `<div class="chat-hint"><b>${nm}</b> предлагает начать Шаку</div><div class="chat-two"><button class="chat-main" data-ca="accept">Принять</button><button class="chat-sec" data-ca="decline">Отклонить</button></div>`;
+            else h = `<button class="chat-main" data-ca="send">${shakaImg(false, 24)}<span>Отправить шаку</span></button><div class="chat-hint">${i.colored ? "Серия на сегодня выполнена, можно слать ещё" : `Сегодня: вы ${i.sent[me] === i.today ? "✓" : "—"} · ${nm} ${i.sent[chatWith] === i.today ? "✓" : "—"}`}</div>`;
+            if (bar.dataset.h !== h) { bar.innerHTML = h; bar.dataset.h = h; }
+        }
+        function renderMsgs(arr) {
+            const box = $f("chatMsgs"); if (!box) return;
+            const near = box.scrollHeight - box.scrollTop - box.clientHeight < 140 || !box.dataset.init;
+            if (!arr.length) { box.innerHTML = '<div class="fr-empty">Здесь пока пусто</div>'; return; }
+            const nm = escapeHtml(friendName(chatWith));
+            box.innerHTML = arr.map(m => {
+                const mine = m.from === me;
+                if (m.kind === "shaka") return `<div class="cm ${mine ? "me" : "fr"}">${shakaImgSticker()}<div class="cm-t">${fmtTime(m.ms)}</div></div>`;
+                const t = m.kind === "shaka_req" ? (mine ? "Заявка на Шаку отправлена" : nm + " предлагает начать Шаку") : m.kind === "shaka_start" ? "Шака началась" : m.kind === "shaka_decline" ? "Заявка на Шаку отклонена" : "";
+                return t ? `<div class="cm-sys">${t}</div>` : "";
+            }).join("");
+            if (near) { box.scrollTop = box.scrollHeight; box.dataset.init = "1"; }
+        }
+        const shakaImgSticker = () => `<img src="${SHAKA}" alt="" class="cm-st" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🤙',style:'font-size:72px;line-height:1;'}))">`;
+
+        async function shakaTx(mutator, msgKind) {
+            const f = friends.get(chatWith); if (!f) return null;
+            const ref = db.collection("chats").doc(f.pair), mref = ref.collection("messages").doc(), other = chatWith;
+            return db.runTransaction(async tx => {
+                const snap = await tx.get(ref);
+                const sh = (snap.exists && snap.data().shaka) || { status: "none", days: 0 };
+                const today = dayKey(Date.now());
+                const out = mutator(sh, today, other);
+                if (!out || out.err) return out || { err: "none" };
+                tx.set(ref, { users: [me, other], shaka: out.shaka });
+                if (msgKind || out.msg) tx.set(mref, { from: me, kind: out.msg || msgKind, createdAt: FV.serverTimestamp() });
+                return out;
+            });
+        }
+        async function chatAction(act) {
+            if (!chatWith) return;
+            try {
+                if (act === "req") {
+                    const r = await shakaTx((sh, today) => (sh.status === "active" && today - sh.doneDay < 2) || sh.status === "pending" ? { err: "busy" } : { shaka: { status: "pending", requestedBy: me, days: 0 }, msg: "shaka_req" });
+                    if (r && r.err) showToast("Заявка уже есть или серия идёт", true); else vib(10);
+                } else if (act === "accept") {
+                    const r = await shakaTx((sh, today) => sh.status === "pending" && sh.requestedBy !== me ? { shaka: { status: "active", days: 1, doneDay: today, startedDay: today, lastSent: {} }, msg: "shaka_start" } : { err: "state" });
+                    if (r && r.err) showToast("Заявка уже недействительна", true); else { vib([15, 40, 15]); showToast("Шака началась"); }
+                } else if (act === "decline") {
+                    await shakaTx(sh => sh.status === "pending" ? { shaka: { status: "none", days: 0 }, msg: "shaka_decline" } : { err: "state" });
+                } else if (act === "cancel") {
+                    await shakaTx(sh => sh.status === "pending" && sh.requestedBy === me ? { shaka: { status: "none", days: 0 } } : { err: "state" });
+                } else if (act === "send") {
+                    if (sendLock) return; sendLock = true; setTimeout(() => sendLock = false, 450);
+                    const r = await shakaTx((sh, today, other) => {
+                        if (sh.status !== "active" || today - sh.doneDay >= 2) return { err: "dead" };
+                        const ls = Object.assign({}, sh.lastSent || {}); ls[me] = today;
+                        let days = sh.days || 1, doneDay = sh.doneDay, completed = false;
+                        if (ls[me] === today && ls[other] === today && doneDay < today) { days++; doneDay = today; completed = true; }
+                        return { shaka: Object.assign({}, sh, { lastSent: ls, days, doneDay }), msg: "shaka", completed, days };
+                    });
+                    if (r && r.err) showToast("Серия закончилась. Начните заново", true);
+                    else { vib(r && r.completed ? [20, 50, 20] : 12); if (r && r.completed) showToast("Шака продлена: день " + r.days); }
+                }
+            } catch (e) { showToast("Не получилось: " + (e.code || e.message), true); }
+        }
+        function openShakaModal() {
+            const f = friends.get(chatWith); if (!f) return;
+            const i = shakaInfo(chats.get(f.pair)); if (i.state !== "active") return;
+            vib(8);
+            const mine = (currentUserObj && userDisplayName) || myName;
+            const ava = (uid, name) => { const url = avatarCache.get(uid) || null; return `<span class="fr-av" data-uid="${escapeHtml(uid)}" data-name="${escapeHtml(name)}" data-size="64" style="display:inline-flex;">${avatarCircleHtml(url, (name || "?").charAt(0).toUpperCase(), null, 64)}</span>`; };
+            const left = Math.max(0, (i.today + 1) * DAY_MS - TZ_MS - Date.now()), hh = Math.floor(left / 3600000), mm = Math.floor(left % 3600000 / 60000);
+            const sentMe = i.sent[me] === i.today, sentFr = i.sent[chatWith] === i.today;
+            const info = i.colored
+                ? "На сегодня серия выполнена. Завтра обоим нужно снова отправить хотя бы одну шаку."
+                : `Серия под угрозой: сегодня каждому нужно отправить хотя бы одну шаку.<br>Осталось ${hh} ч ${mm} мин.<div class="shk-who"><span class="${sentMe ? "ok" : ""}">${sentMe ? "✓" : "—"} вы</span><span class="${sentFr ? "ok" : ""}">${sentFr ? "✓" : "—"} ${escapeHtml(f.name)}</span></div>`;
+            $f("shakaBody").innerHTML = `<div style="display:flex;align-items:center;justify-content:center;gap:14px;">${ava(me, mine)}<div style="position:relative;width:96px;height:96px;">${shakaImg(!i.colored, 96)}</div>${ava(chatWith, f.name)}</div><div class="shk-days">${i.days} ${plural(i.days)}</div><div class="shk-info">${info}</div>`;
+            fillAvs($f("shakaBody"));
+            $f("shakaModal").classList.remove("hidden");
+        }
+        async function removeFriend() {
+            const f = friends.get(chatWith); if (!f) return;
+            if (!confirm("Удалить " + f.name + " из друзей?")) return;
+            try { await db.collection("friendships").doc(f.pair).delete(); closeChat(); showToast("Удалён из друзей"); }
+            catch (e) { showToast("Не удалось удалить: " + (e.code || e.message), true); }
+        }
+
+        /* ---- события ---- */
+        $f("friendSearchInput")?.addEventListener("input", (() => { let t; return () => { clearTimeout(t); t = setTimeout(runSearch, 160); }; })());
+        $f("friendsSeg")?.addEventListener("click", e => { const b = e.target.closest("[data-frtab]"); if (b) setFrTab(b.dataset.frtab); });
+        $f("friendsPanel")?.addEventListener("click", e => {
+            const t = e.target;
+            const acc = t.closest("[data-accept]"), dec = t.closest("[data-decline]"), can = t.closest("[data-cancel]"), add = t.closest("[data-add]");
+            if (acc) { acceptRequest(acc.dataset.accept); return; }
+            if (dec) { deleteRequest(dec.dataset.decline); return; }
+            if (can) { deleteRequest(can.dataset.cancel, "Заявка отозвана"); return; }
+            if (add) { const s = (students || []).find(x => x.uid === add.dataset.add); sendRequest(add.dataset.add, s ? s.name : "Друг"); return; }
+            const pr = t.closest("[data-prof]"); if (pr) { e.stopPropagation(); vib(6); openPublicProfile(pr.dataset.prof); return; }
+            const ch = t.closest("[data-chat]"); if (ch) openChat(ch.dataset.chat);
+        });
+        $f("chatBackBtn")?.addEventListener("click", () => { vib(6); closeChat(); });
+        $f("chatAva")?.addEventListener("click", () => { if (chatWith) openPublicProfile(chatWith); });
+        $f("chatMenuBtn")?.addEventListener("click", removeFriend);
+        $f("chatModal")?.addEventListener("click", e => {
+            const b = e.target.closest("[data-ca]"); if (!b) return;
+            if (b.dataset.ca === "shaka") openShakaModal(); else chatAction(b.dataset.ca);
+        });
+        const shakaClose = () => $f("shakaModal").classList.add("hidden");
+        $f("shakaCloseBtn")?.addEventListener("click", shakaClose);
+        $f("shakaModal")?.addEventListener("click", e => { if (e.target === $f("shakaModal")) shakaClose(); });
+
+        window.friendsStart = start; window.friendsStop = stop;
+        window.friendsOnShow = () => { renderAll(); };
+        window.friendsAfterProfile = (content, uid, name) => {
+            if (!me || !friends.has(uid)) return;
+            content.insertAdjacentHTML("beforeend", `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;"><button type="button" data-pp="stats" class="fr-btn ghost" style="padding:12px;"><i class="fas fa-chart-bar"></i> Статистика</button><button type="button" data-pp="chat" class="fr-btn" style="padding:12px;"><i class="fas fa-comments"></i> Перекличка</button></div>`);
+            content.querySelector('[data-pp="stats"]').onclick = () => { vib(6); $f("statsModal").classList.remove("hidden"); loadStats(uid, name); };
+            content.querySelector('[data-pp="chat"]').onclick = () => { $f("publicProfileModal").classList.add("hidden"); openChat(uid); };
+        };
+    })();
+
     /* ===== Полноэкранные окна + стеклянная кнопка «назад» ===== */
     (function setupFullscreenModals() {
-        const ids = ["aboutModal","mentorTaskModal","sendNotifModal","customizeModal","attemptsHistoryModal","publicProfileModal","settingsModal","awardsModal","certModal","qrShowModal"];
+        const ids = ["profileModal","notifModal","aboutModal","mentorTaskModal","sendNotifModal","customizeModal","attemptsHistoryModal","publicProfileModal","settingsModal","awardsModal","statsModal","certModal","qrShowModal"];
         const isCloseBtn = b => {
             const t = (b.textContent || "").trim();
             return /close/i.test(b.id || "") || /^[×✕✖xX]$/.test(t) || !!b.querySelector(".fa-times, .fa-xmark");
@@ -6306,6 +6823,47 @@
         if (window.ResizeObserver) new ResizeObserver(resize).observe(hd); else window.addEventListener("resize", resize);
         raf = requestAnimationFrame(frame);
     })();
+
+    /* ===== Статистика профиля ===== */
+    const _taskTypeCache = {};
+    async function loadStats(uidArg, nameArg) {
+        const box = document.getElementById("statsContent");
+        if (!box || !currentUserObj) return;
+        box.innerHTML = '<div class="text-center py-8 text-gray-400"><i class="fas fa-spinner fa-spin text-2xl"></i></div>';
+        try {
+            const snap = await db.collection("results").where("studentId", "==", uidArg || currentUserObj.uid).get();
+            const best = new Map(); let attempts = 0;
+            snap.forEach(doc => { const d = doc.data(); attempts++; const p = Number(d.percent) || 0; if (!best.has(d.taskId) || p > best.get(d.taskId)) best.set(d.taskId, p); });
+            let hw = 0, ol = 0;
+            await Promise.all([...best.keys()].map(async id => {
+                if (!(id in _taskTypeCache)) { try { const t = await db.collection("tasks").doc(id).get(); _taskTypeCache[id] = t.exists ? (t.data().taskType === "olympiad") : false; } catch (_) { _taskTypeCache[id] = false; } }
+                if (_taskTypeCache[id]) ol++; else hw++;
+            }));
+            const vals = [...best.values()];
+            const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+            const min = vals.length ? Math.min(...vals) : null, max = vals.length ? Math.max(...vals) : null;
+            const fmt = v => v === null ? "—" : v + "%";
+            const created = auth.currentUser && auth.currentUser.metadata && auth.currentUser.metadata.creationTime ? new Date(auth.currentUser.metadata.creationTime) : null;
+            const firstLogin = created && !isNaN(created) ? created.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) : "неизвестно";
+            const card = (i, ic, bg, fg, v, l) => `<div class="stat-card" style="animation-delay:${i * 0.06}s"><div class="stat-ic" style="background:${bg};color:${fg}"><i class="fas ${ic}"></i></div><div class="stat-v">${v}</div><div class="stat-l">${l}</div></div>`;
+            box.innerHTML = `<div class="stat-grid">
+                ${card(0, "fa-book-open", "#eaf1ff", "#1862CF", hw, "заданий пройдено")}
+                ${card(1, "fa-trophy", "#fef3c7", "#b45309", ol, "олимпиад пройдено")}
+                ${card(2, "fa-chart-line", "#e8f9ee", "#15803d", fmt(avg), "средний балл")}
+                ${card(3, "fa-rotate-right", "#eef2ff", "#4338ca", attempts, "всего попыток")}
+                ${card(4, "fa-arrow-up", "#e8f9ee", "#15803d", fmt(max), "максимальный балл")}
+                ${card(5, "fa-arrow-down", "#fde8e8", "#dc2626", fmt(min), "минимальный балл")}
+                <div class="stat-card wide" style="animation-delay:.36s"><div class="stat-ic" style="background:#f1f5f9;color:#475569"><i class="fas fa-calendar-check"></i></div><div><div class="stat-l" style="margin:0 0 2px">Первый вход в аккаунт</div><div class="stat-v">${firstLogin}</div></div></div>
+            </div>
+            <p class="text-xs text-gray-400 mt-4 text-center">Баллы считаются в процентах по лучшей попытке каждого задания.</p>`;
+            if (uidArg && uidArg !== currentUserObj.uid) {
+                box.querySelector(".stat-card.wide")?.remove();
+                box.insertAdjacentHTML("afterbegin", `<div class="text-center font-extrabold text-gray-900 mb-3">${escapeHtml(nameArg || "")}</div>`);
+            }
+        } catch (e) { box.innerHTML = `<div class="text-red-400 text-center py-4">Ошибка: ${escapeHtml(e.message || "")}</div>`; }
+    }
+    document.getElementById("statsBtn")?.addEventListener("click", () => { document.getElementById("statsModal").classList.remove("hidden"); loadStats(); });
+    document.getElementById("closeStatsBtn")?.addEventListener("click", () => document.getElementById("statsModal").classList.add("hidden"));
 
     /* ===== ВХОД ПО QR (только телефоны) ===== */
     async function qrSignIn(token) {
