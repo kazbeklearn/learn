@@ -1738,11 +1738,16 @@
         </div>
         <div id="morePanel" class="tab-content hidden w-full">
             <div class="mt-2 mb-3"><h2 class="text-xl font-extrabold text-gray-900">Прочее</h2></div>
-            <div class="bg-white rounded-2xl p-6 text-center" style="border:1px solid #edf0f5;">
-                <div style="width:56px;height:56px;border-radius:18px;background:#eff6ff;color:#1862CF;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.4rem;"><i class="fas fa-ellipsis-h"></i></div>
-                <div class="font-extrabold text-gray-900 mb-1">Здесь пока пусто</div>
-                <div class="text-sm text-gray-500">Новые разделы появятся в этой вкладке позже.</div>
+            <div class="student-only hidden flex flex-col gap-2 mb-5">
+                <button id="awardsBtn" type="button" class="w-full flex items-center gap-3 bg-blue-50 text-blue-700 py-3.5 px-4 rounded-2xl font-bold transition-all hover:bg-blue-100 text-left"><i class="fas fa-trophy text-lg" style="width:24px;text-align:center;"></i><span>Достижения</span><i class="fas fa-chevron-right ml-auto text-sm opacity-50"></i></button>
+                <button id="statsBtn" type="button" class="w-full flex items-center gap-3 bg-blue-50 text-blue-700 py-3.5 px-4 rounded-2xl font-bold transition-all hover:bg-blue-100 text-left"><i class="fas fa-chart-bar text-lg" style="width:24px;text-align:center;"></i><span>Статистика</span><i class="fas fa-chevron-right ml-auto text-sm opacity-50"></i></button>
+                <button id="myClassBtn" type="button" class="w-full flex items-center gap-3 bg-blue-50 text-blue-700 py-3.5 px-4 rounded-2xl font-bold transition-all hover:bg-blue-100 text-left"><i class="fas fa-users text-lg" style="width:24px;text-align:center;"></i><span>Мой класс</span><i class="fas fa-chevron-right ml-auto text-sm opacity-50"></i></button>
             </div>
+            <div class="rounded-2xl overflow-hidden">
+                <img src="img1/contact_banner.png" alt="Казбэк Learn" style="width:100%;height:auto;display:block;aspect-ratio:1983/793;object-fit:cover;" onerror="this.parentElement.style.display='none'">
+            </div>
+            <div class="mt-3 text-xs text-gray-400 text-center">Сайт создан в развлекательных и юмористических целях и не несёт негативный характер. Данной организации не существует.</div>
+        </div>
         </div>
 
     </div>
@@ -1801,22 +1806,6 @@
                 <i class="fas fa-pencil-alt"></i>Изменить
                 <span id="settingsDot" class="hidden" style="position:absolute;top:6px;right:10px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;"></span>
             </button>
-            <!-- Кнопки простолюдина -->
-            <div class="student-only hidden grid grid-cols-3 gap-2" style="position:relative;z-index:1;">
-                <button id="awardsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
-                    <i class="fas fa-trophy text-xl"></i>
-                    <span class="text-xs font-bold">Достижения</span>
-                </button>
-                <button id="statsBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
-                    <i class="fas fa-chart-bar text-xl"></i>
-                    <span class="text-xs font-bold">Статистика</span>
-                </button>
-                <button id="myClassBtn" class="flex flex-col items-center justify-center gap-1.5 bg-blue-50 text-blue-700 py-3 px-2 rounded-2xl font-semibold transition-all hover:bg-blue-100" style="min-height:70px;">
-                    <i class="fas fa-users text-xl"></i>
-                    <span class="text-xs font-bold">Мой класс</span>
-                </button>
-            </div>
-            <div class="mt-5 text-xs text-gray-400 text-center">Сайт создан в развлекательных и юмористических целях и не несёт негативный характер. Данной организации не существует.</div>
         </div>
     </div>
 </div>
@@ -2624,6 +2613,7 @@
             }
         } else {
             if (window.friendsStop) window.friendsStop();
+            document.querySelectorAll(".modal-anim").forEach(m => m.classList.add("hidden"));
             currentUserObj = null; userRole = null; userClass = null;
             userDisplayName = "Пользователь"; userSchool = null; currentTab = null;
             completedTasksData.clear(); mentorStudentsList = [];
@@ -6026,7 +6016,7 @@
                     <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">${chips}</div>
                 </div>` : ''}
             `;
-            if (window.friendsAfterProfile) window.friendsAfterProfile(content, uid, name);
+            if (window.friendsAfterProfile) window.friendsAfterProfile(content, uid, name, uData);
         } catch(err) { content.innerHTML = `<div style="color:#ef4444;padding:2rem;text-align:center;">Ошибка: ${err.message}</div>`; }
     }
 
@@ -6434,7 +6424,7 @@
         /* ---- списки ---- */
         function renderAll() {
             if (!$f("friendsList")) return;
-            renderFriends(); renderRequests(); updateBadges();
+            renderFriends(); renderRequests(); updateBadges(); ppBlock();
             if ($f("friendSearchInput").value.trim()) runSearch();
         }
         function updateBadges() {
@@ -6691,12 +6681,37 @@
 
         window.friendsStart = start; window.friendsStop = stop;
         window.friendsOnShow = () => { renderAll(); };
-        window.friendsAfterProfile = (content, uid, name) => {
-            if (!me || !friends.has(uid)) return;
-            content.insertAdjacentHTML("beforeend", `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;"><button type="button" data-pp="stats" class="fr-btn ghost" style="padding:12px;"><i class="fas fa-chart-bar"></i> Статистика</button><button type="button" data-pp="chat" class="fr-btn" style="padding:12px;"><i class="fas fa-comments"></i> Перекличка</button></div>`);
-            content.querySelector('[data-pp="stats"]').onclick = () => { vib(6); $f("statsModal").classList.remove("hidden"); loadStats(uid, name); };
-            content.querySelector('[data-pp="chat"]').onclick = () => { $f("publicProfileModal").classList.add("hidden"); openChat(uid); };
-        };
+        let ppCtx = null;
+        const toArr = v => (Array.isArray(v) ? v : [v]).map(x => String(x || "").trim()).filter(Boolean);
+        function ppBlock() {
+            if (!ppCtx) return;
+            const { content, uid, name, uData } = ppCtx;
+            let box = content.querySelector("#ppFriendBox");
+            if (!box) {
+                box = document.createElement("div"); box.id = "ppFriendBox";
+                const first = content.querySelector(".pp-card");
+                if (first) first.insertAdjacentElement("afterend", box); else content.appendChild(box);
+            }
+            if (!me || uid === me || uData.role === "mentor") { box.innerHTML = ""; return; }
+            const sameClass = toArr(userClass).some(c => toArr(uData.class).includes(c));
+            const sameSchool = !!(userSchool && uData.school && userSchool === uData.school);
+            const tag = sameClass ? "Ваш одноклассник" : sameSchool ? "Из вашей школы" : "";
+            let act;
+            if (friends.has(uid)) act = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><button type="button" data-pp="stats" class="fr-btn ghost" style="padding:12px;"><i class="fas fa-chart-bar"></i> Статистика</button><button type="button" data-pp="chat" class="fr-btn" style="padding:12px;"><i class="fas fa-comments"></i> Перекличка</button></div>`;
+            else if (outgoing.some(r => r.to === uid)) act = `<button type="button" data-pp="cancel" class="fr-btn gray" style="width:100%;padding:12px;"><i class="fas fa-undo"></i> Отозвать заявку</button>`;
+            else if (incoming.some(r => r.from === uid)) act = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><button type="button" data-pp="accept" class="fr-btn" style="padding:12px;"><i class="fas fa-check"></i> Принять</button><button type="button" data-pp="decline" class="fr-btn red" style="padding:12px;"><i class="fas fa-times"></i> Отклонить</button></div>`;
+            else act = `<button type="button" data-pp="add" class="fr-btn" style="width:100%;padding:12px;"><i class="fas fa-user-plus"></i> Добавить в друзья</button>`;
+            box.innerHTML = `${tag ? `<div style="text-align:center;margin:10px 0 2px;"><span class="fr-btn ghost" style="pointer-events:none;"><i class="fas fa-${sameClass ? "users" : "school"}"></i> ${tag}</span></div>` : ""}<div style="margin-top:12px;">${act}</div>`;
+            const on = (k, fn) => { const b = box.querySelector(`[data-pp="${k}"]`); if (b) b.onclick = () => { vib(8); fn(); }; };
+            on("stats", () => { $f("statsModal").classList.remove("hidden"); loadStats(uid, name); });
+            on("chat", () => { $f("publicProfileModal").classList.add("hidden"); openChat(uid); });
+            on("add", () => sendRequest(uid, name));
+            on("cancel", () => deleteRequest(me + "_" + uid, "Заявка отозвана"));
+            on("accept", () => acceptRequest(uid + "_" + me));
+            on("decline", () => deleteRequest(uid + "_" + me));
+        }
+        window.friendsAfterProfile = (content, uid, name, uData) => { ppCtx = { content, uid, name, uData: uData || {} }; ppBlock(); };
+        window.friendsRefreshProfile = ppBlock;
     })();
 
     /* ===== Полноэкранные окна + стеклянная кнопка «назад» ===== */
