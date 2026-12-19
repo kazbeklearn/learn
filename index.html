@@ -1371,11 +1371,13 @@
     <!-- Экран загрузки — показывается пока Firebase проверяет сессию -->
     <div id="loadingScreen" style="position:fixed;inset:0;z-index:9999;background:#eaf3ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
         <img src="img1/logo.png" style="height:36px;width:auto;max-width:80vw;object-fit:contain;" onerror="this.style.display='none'">
-        <div style="display:flex;gap:8px;">
+        <img src="img1/loading.gif" alt="" width="200" height="200" style="width:200px;height:200px;object-fit:contain;" onerror="this.style.display='none';document.getElementById('loadDots').style.display='flex'">
+        <div id="loadDots" style="display:none;gap:8px;">
             <div style="width:10px;height:10px;border-radius:50%;background:#1862CF;animation:loadDot 1.2s ease-in-out infinite;"></div>
             <div style="width:10px;height:10px;border-radius:50%;background:#1862CF;animation:loadDot 1.2s ease-in-out 0.2s infinite;"></div>
             <div style="width:10px;height:10px;border-radius:50%;background:#1862CF;animation:loadDot 1.2s ease-in-out 0.4s infinite;"></div>
         </div>
+        <p style="max-width:300px;margin:0;padding:0 16px;text-align:center;font-size:.8rem;line-height:1.45;color:#94a3b8;font-weight:600;">Проверьте, не включен ли VPN на вашем устройстве. Без него сайт работает лучше. Если он выключен, не обращайте внимания на это сообщение</p>
     </div>
     <style>
         @keyframes loadDot { 0%,80%,100%{opacity:0.2;transform:scale(0.8)} 40%{opacity:1;transform:scale(1)} }
@@ -1840,6 +1842,18 @@
         </div>
         <div id="chatMsgs" class="chat-msgs"></div>
         <div id="chatBar" class="chat-bar"></div>
+    </div>
+</div>
+
+<!-- ОКНО: ШАКА СДОХЛА -->
+<div id="shakaDeadModal" class="modal-anim fixed inset-0 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4" style="z-index:70;">
+    <div class="bg-white rounded-3xl w-full max-w-sm animate-scale-in p-6 text-center">
+        <div id="shakaDeadIcon" style="display:flex;justify-content:center;margin-bottom:12px;"></div>
+        <div id="shakaDeadText" class="font-extrabold text-gray-900" style="font-size:1.05rem;line-height:1.4;"></div>
+        <div class="mt-5 flex flex-col gap-2">
+            <button id="shakaDeadGo" type="button" class="w-full py-3 rounded-2xl bg-blue-600 text-white font-bold">В перекличку</button>
+            <button id="shakaDeadLater" type="button" class="w-full py-3 rounded-2xl bg-gray-100 text-gray-600 font-bold">Позже</button>
+        </div>
     </div>
 </div>
 
@@ -6416,6 +6430,7 @@
             clearInterval(beatTimer); beatTimer = null;
             closeChat(true);
             me = null; friends = new Map(); chats = new Map(); incoming = []; outgoing = []; students = null; lastErr = null;
+            deadQueue = []; deadShown = null;
             try { $f("friendsList").innerHTML = ""; $f("friendRequestsList").innerHTML = ""; } catch (_) {}
         }
         function beat() { if (me && !document.hidden) db.collection("users").doc(me).set({ lastSeen: Date.now() }, { merge: true }).catch(() => {}); }
@@ -6424,7 +6439,7 @@
         /* ---- списки ---- */
         function renderAll() {
             if (!$f("friendsList")) return;
-            renderFriends(); renderRequests(); updateBadges(); ppBlock();
+            renderFriends(); renderRequests(); updateBadges(); ppBlock(); checkDead();
             if ($f("friendSearchInput").value.trim()) runSearch();
         }
         function updateBadges() {
@@ -6654,6 +6669,38 @@
             try { await db.collection("friendships").doc(f.pair).delete(); closeChat(); showToast("Удалён из друзей"); }
             catch (e) { showToast("Не удалось удалить: " + (e.code || e.message), true); }
         }
+
+        /* ---- «Шака сдохла»: сообщаем один раз о каждой сгоревшей серии ---- */
+        const DEAD_KEY = "kz-shaka-dead-seen";
+        const deadSeen = () => { try { return JSON.parse(localStorage.getItem(DEAD_KEY) || "[]"); } catch (_) { return []; } };
+        const markDead = k => { try { const a = deadSeen(); if (!a.includes(k)) { a.push(k); localStorage.setItem(DEAD_KEY, JSON.stringify(a.slice(-100))); } } catch (_) {} };
+        let deadQueue = [], deadShown = null;
+        function checkDead() {
+            if (!me || !chats.size || !friends.size) return;
+            const seen = deadSeen();
+            friends.forEach(f => {
+                const ch = chats.get(f.pair); if (!ch || !ch.shaka) return;
+                const i = shakaInfo(ch);
+                if (!i.dead) return;
+                const key = f.pair + ":" + ch.shaka.doneDay;
+                if (seen.includes(key) || deadQueue.some(q => q.key === key) || (deadShown && deadShown.key === key)) return;
+                deadQueue.push({ key, uid: f.uid, name: f.name });
+            });
+            showNextDead();
+        }
+        function showNextDead() {
+            if (deadShown || !deadQueue.length) return;
+            if (!$f("shakaDeadModal").classList.contains("hidden")) return;
+            deadShown = deadQueue.shift();
+            markDead(deadShown.key);
+            $f("shakaDeadIcon").innerHTML = shakaImg(true, 84);
+            $f("shakaDeadText").innerHTML = `Ваша шака с ${escapeHtml(deadShown.name)} сдохла!<br><span style="font-weight:600;color:#64748b;font-size:.9rem;">Вы можете начать её заново</span>`;
+            $f("shakaDeadModal").classList.remove("hidden");
+            vib([30, 60, 30]);
+        }
+        const closeDead = () => { $f("shakaDeadModal").classList.add("hidden"); deadShown = null; setTimeout(showNextDead, 350); };
+        $f("shakaDeadLater")?.addEventListener("click", closeDead);
+        $f("shakaDeadGo")?.addEventListener("click", () => { const u = deadShown && deadShown.uid; closeDead(); if (u) { switchNav("friends"); openChat(u); } });
 
         /* ---- события ---- */
         $f("friendSearchInput")?.addEventListener("input", (() => { let t; return () => { clearTimeout(t); t = setTimeout(runSearch, 160); }; })());
